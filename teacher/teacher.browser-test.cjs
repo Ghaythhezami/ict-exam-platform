@@ -7,13 +7,14 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace(/<script src="https:[^"]+" defer><\/script>/g, '');
 const row = (o) => ({ grade: 9, ex: 'O', cls: '9A', name: 'Ali Ahmed', total: 16, sm: 5, st: 4, so: 3, sp: 4, exits: 0, away: 0, fast: 0, src: 'auto', edited: false, total20: 20, at: '20/12/2026, 10:42:00', ts: 1, ...o, id: '9|' + (o.id || o.name || 'Ali Ahmed') });
 
-function open({ storage = {}, rows }) {
+function open({ storage = {}, session = {}, rows }) {
   const errors = [], intervals = [];
   const vc = new VirtualConsole(); vc.on('jsdomError', e => errors.push(e));
   const dom = new JSDOM(html, {
     url: 'https://ict.example/teacher/', runScripts: 'dangerously', virtualConsole: vc, pretendToBeVisual: true,
     beforeParse(w) {
       for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
+      for (const [k, v] of Object.entries(session)) w.sessionStorage.setItem(k, v);
       w.matchMedia = () => ({ matches: false });
       w.Element.prototype.scrollIntoView = () => {};
       w.setInterval = fn => { intervals.push(fn); return intervals.length };
@@ -72,4 +73,22 @@ test('teacher signs in once and stays signed in; new official results pop up', a
   assert.equal(again.dom.window.localStorage.getItem('ict_tc'), null, 'Lock signs out');
   assert.deepEqual(again.errors.map(String), []);
   again.dom.window.close();
+});
+
+test('"See all grades" from an exam page opens every grade without a second sign-in, for this tab only', async () => {
+  const rows = () => [row({}), row({ grade: 11, cls: '11A', name: 'Lina Ben', id: 'Lina Ben' })];
+  const t = open({ session: { ict_tc: '4321' }, rows });
+  await t.tick(); await t.tick();
+  assert.equal(t.doc.querySelector('input[type=password]'), null, 'no second sign-in');
+  assert.equal(t.doc.querySelector('.seg button.on').textContent, 'All grades');
+  assert.deepEqual([...t.doc.querySelectorAll('#tbl tr[data-id]')].map(r => r.querySelector('.n').textContent).sort(), ['Ali Ahmed', 'Lina Ben']);
+  assert.equal(t.dom.window.localStorage.getItem('ict_tc'), null, 'not kept on this device');
+  t.doc.querySelector('#bell').click();
+  assert.match(t.doc.querySelector('.modal .note').textContent, /Signed in for this tab only/);
+  t.doc.querySelector('.modal').click();
+  t.doc.querySelector('#out').click();
+  assert.equal(t.dom.window.sessionStorage.getItem('ict_tc'), null, 'Lock signs out');
+  assert.ok(t.doc.querySelector('input[type=password]'));
+  assert.deepEqual(t.errors.map(String), []);
+  t.dom.window.close();
 });

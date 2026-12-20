@@ -112,12 +112,14 @@ const hm=ts=>new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'
 let EDITING=false;
 let CODE='',ROWS=[],F={g:'all',c:'all',old:false,q:''},SORT={k:'ts',d:-1},timer=null;
 let KNOWN=null,HL=new Set(),HL_UNTIL=0,SCROLL_TO=null;
-// The code stays on this device (also after closing the app) until "Lock" is pressed or the code changes in Vercel.
+// Signing in here keeps the code on this device (also after closing the app) until "Lock" is pressed or the code changes in Vercel.
+// "See all grades" on an exam page's teacher panel hands its code over for this tab only (sessionStorage), so a student's computer never stays signed in.
 const KEY='ict_tc';
-const store={get(){try{return localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||''}catch(e){return ''}},
+const store={get(){try{return sessionStorage.getItem(KEY)||localStorage.getItem(KEY)||''}catch(e){return ''}},
  set(c){try{localStorage.setItem(KEY,c);sessionStorage.removeItem(KEY)}catch(e){}},
- clear(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}};
-CODE=store.get();if(CODE)store.set(CODE);
+ clear(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}},
+ kept(){try{return !!localStorage.getItem(KEY)}catch(e){return true}}};
+CODE=store.get();
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a==='text')e.textContent=v;else if(a.startsWith('on'))e[a]=v;else e.setAttribute(a,v)}k.forEach(x=>x!=null&&e.append(x));return e};
 {const q=new URLSearchParams(location.search).get('r');if(q){HL=new Set([q]);HL_UNTIL=Date.now()+15000;SCROLL_TO=q;history.replaceState(null,'',location.pathname)}}
 
@@ -198,7 +200,7 @@ function pushSheet(){
  if(st==='on')act.append(B('Send a test',async()=>{msg.style.color='';msg.textContent='Sending…';const r=await testPush();msg.style.color=r==='ok'?'var(--g)':'';msg.textContent=r==='ok'?'Sent: it should appear in a few seconds.':'Test failed: '+r}),B('Turn off',async()=>{await disablePush();close();pushSheet()},'btn l'));
  if(INSTALL&&!STANDALONE())act.append(B('📲 Install app',install));
  act.append(B('Close',close,'btn l'));
- box.append(el('h2',{text:'🔔 Notifications'}),el('p',{text:text}),msg,act,el('p',{class:'note',text:'You stay signed in on this device. “Lock” signs you out.'}));
+ box.append(el('h2',{text:'🔔 Notifications'}),el('p',{text:text}),msg,act,el('p',{class:'note',text:store.kept()?'You stay signed in on this device. “Lock” signs you out.':'Signed in for this tab only. “Lock” signs you out.'}));
  m.onclick=e=>{if(e.target===m)close()};m.onkeydown=e=>{if(e.key==='Escape')close()};document.body.append(m);
 }
 function note(t){const n=el('div',{class:'toast msg',text:t});$('#toasts').prepend(n);setTimeout(()=>{n.classList.add('out');setTimeout(()=>n.remove(),400)},4500)}

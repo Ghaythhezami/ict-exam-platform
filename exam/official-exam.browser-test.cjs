@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
-async function openGrade(grade, name) {
+async function openPage(grade) {
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', error => errors.push(error));
@@ -26,20 +26,26 @@ async function openGrade(grade, name) {
       window.scrollTo = () => {};
       window.fetch = async (url, init = {}) => {
         if (init.method === 'POST' && String(url).endsWith('/api/results')) posts.push(JSON.parse(init.body));
+        if (String(url).endsWith('/api/login')) return { ok: true, json: async () => ({ ok: JSON.parse(init.body).code === '4321' }) };
         return { ok: true, json: async () => ({ ok: true }) };
       };
       window.Element.prototype.requestFullscreen = () => Promise.resolve();
     }
   });
   await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
-  const { document, Event } = dom.window;
-  assert.ok(document.querySelector('#jf'), `Grade ${grade} join screen`);
+  assert.ok(dom.window.document.querySelector('#jf'), `Grade ${grade} join screen`);
+  return { dom, errors, posts, advance: ms => { now += ms; intervals.forEach(fn => fn()); } };
+}
+
+async function openGrade(grade, name) {
+  const page = await openPage(grade);
+  const { document, Event } = page.dom.window;
   document.querySelector('.cls button').click();
   document.querySelector('#jn').value = name;
   document.querySelector('#jf').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
   assert.ok(document.querySelector('#st'), `Grade ${grade} cover screen`);
-  const state = JSON.parse(dom.window.localStorage.getItem(`ict${grade}_official_exam_v1`));
-  return { dom, state, errors, posts, start: () => document.querySelector('#st').click(), advance: ms => { now += ms; intervals.forEach(fn => fn()); } };
+  const state = JSON.parse(page.dom.window.localStorage.getItem(`ict${grade}_official_exam_v1`));
+  return { ...page, state, start: () => document.querySelector('#st').click() };
 }
 
 for (const grade of [8, 9, 10, 11, 12]) {
@@ -104,6 +110,33 @@ for (const grade of [8, 9, 10, 11, 12]) {
     } finally {
       first.dom.window.close();
       second.dom.window.close();
+    }
+  });
+}
+
+for (const grade of [8, 9, 10, 11, 12]) {
+  test(`grade ${grade}: "See all grades" opens the teacher results without signing in again`, async () => {
+    const page = await openPage(grade);
+    const { document, Event, sessionStorage, localStorage } = page.dom.window;
+    try {
+      document.querySelector('#tl').click();
+      const pin = [...document.querySelectorAll('#tf .pin input')];
+      [...'4321'].forEach((digit, i) => { pin[i].value = digit; pin[i].dispatchEvent(new Event('input')); });
+      await new Promise(resolve => setTimeout(resolve, 20));
+      const all = document.querySelector('#rsec #rall');
+      assert.ok(all, 'the teacher panel shows the results with the link');
+      assert.equal(all.getAttribute('href'), '/teacher/');
+      assert.match(all.textContent, /See all grades/);
+      page.dom.window.addEventListener('click', e => e.preventDefault()); // jsdom cannot open another page
+      all.click();
+      assert.equal(sessionStorage.getItem('ict_tc'), '4321', 'the teacher page opens straight to all grades');
+      assert.equal(localStorage.getItem('ict_tc'), null, 'this device does not stay signed in');
+      document.querySelector('#lo').click();
+      assert.equal(sessionStorage.getItem('ict_tc'), null, 'Lock panel signs out of the teacher page too');
+      assert.ok(document.querySelector('#jf'), 'back to the student join screen');
+      assert.deepEqual(page.errors.map(String), []);
+    } finally {
+      page.dom.window.close();
     }
   });
 }

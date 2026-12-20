@@ -514,11 +514,12 @@ async function delRes(r){const db=await getDB();if(!db){RROWS=RROWS.filter(x=>re
 function renderTeacher(){renderTeacherOld();if(V.teacher)mountResults()}
 async function mountResults(){
  const tp=$('.tp');if(!tp)return;let sec=$('#rsec');
- if(!sec){sec=document.createElement('section');sec.className='card rsec';sec.id='rsec';sec.innerHTML=`<div class="rhead"><div><h3 style="font-size:26px">📊 Results</h3><p class="mut" style="margin:2px 0 0">Results arrive here automatically when students submit. <a href="/teacher/" style="font-weight:800">See all grades →</a></p></div><div class="row"><button class="btn sm sun" id="rcsv">⬇ Download CSV</button></div></div>
+ if(!sec){sec=document.createElement('section');sec.className='card rsec';sec.id='rsec';sec.innerHTML=`<div class="rhead"><div><h3 style="font-size:26px">📊 Results</h3><p class="mut" style="margin:2px 0 0">Results arrive here automatically when students submit. <a href="/teacher/" id="rall" style="font-weight:800">See all grades →</a></p></div><div class="row"><button class="btn sm sun" id="rcsv">⬇ Download CSV</button></div></div>
   <div class="rmsg msg" id="rmsg" hidden></div><div class="rstats" id="rstats"></div><div class="rbars" id="rbars"></div>
   <div class="rfil"><div class="seg2" id="rfc"></div><div class="seg2" id="rfe"></div></div><div class="rtbl" id="rtbl"></div>`;
   tp.prepend(sec);
   $('#rcsv').onclick=dlCSV;
+  $('#rall').onclick=()=>{try{if(TC)sessionStorage.setItem('ict_tc',TC)}catch(e){}};
   const vf=$('#vf');if(vf){const hh=vf.parentElement.querySelector('h3');if(hh)hh.textContent='Add a result by code';const btn=vf.querySelector('button');if(btn)btn.textContent='Verify & save';
    vf.onsubmit=async e=>{e.preventDefault();const n=$('#vn').value.trim().replace(/\s+/g,' '),c=$('#vc').value.trim().toUpperCase(),m=$('#vm');const mm=/^([AB])(\d{2})-([0-9A-Z]{4})$/.exec(c);
     if(!n||!mm){m.className='msg warn';m.textContent='Type the full name and a code like A13-7KQ2.';return}
@@ -1124,7 +1125,7 @@ function renderTeacherOld(){
  <div class="msg" id="vm" style="margin-top:12px">Codes are valid on the day of the exam.</div></section>
  <section class="card" style="display:none"><h3 style="font-size:24px">Present a lesson on the projector</h3><p class="mut" style="margin:4px 0 0">Opens the lesson in presenter mode with all the animations. Use “Exit presenter” to come back.</p>
  <div class="lbtns">${L.map((l,i)=>`<button data-l="${i}" style="background:${l.c}"><small>Lesson ${i+1}</small>${l.t}</button>`).join('')}</div></section></main>`;
- $('#lo').onclick=()=>{V.teacher=false;go('join')};
+ $('#lo').onclick=()=>{V.teacher=false;TC='';try{sessionStorage.removeItem('ict_tc')}catch(e){}go('join')};
  $('#rv').onclick=()=>{const ec=$('#ec');const on=ec.textContent!=='••••';ec.textContent=on?'••••':examCode();$('#rv').textContent=on?'👁 Show code':'🙈 Hide code'};
  $$('.lbtns button').forEach(b=>b.onclick=()=>go('lesson',{li:+b.dataset.l,presenter:true}));
  $('#vf').onsubmit=e=>{e.preventDefault();const n=$('#vn').value.trim().replace(/\s+/g,' '),c=$('#vc').value.trim().toUpperCase(),m=$('#vm');const mm=/^([AB])(\d{2})-([0-9A-Z]{4})$/.exec(c);

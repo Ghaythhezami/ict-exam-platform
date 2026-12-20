@@ -87,6 +87,7 @@ Create a repository (private is fine) and upload **everything in this folder** (
 
 ## Teacher page (`/teacher/`)
 - All grades in one table, filtered by grade, class and name. Refreshes by itself every 5 seconds.
+- **See all grades →** in a grade's teacher panel (on its exam page) opens this table straight away, without typing the code again. That sign-in lasts for the browser tab only, so a student's computer never stays signed in. **Lock panel** signs out of both.
 - **✎ Edit marks:** change MCQ, True/False, Opinion and Practical (steps of 0.25). The new /20 total is shown before you save. Edited rows show an "edited" tag, and a student re-submitting can't overwrite your mark.
 - **📄 Download PDF:** the results you are filtering (e.g. Grade 9 · 9A), sorted by grade, class and name, with the average. Names in Arabic letters open a print window instead: choose **Save as PDF**.
 - **⬇ CSV** for Excel (raw /16 and converted /20).
