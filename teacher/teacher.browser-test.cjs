@@ -40,16 +40,22 @@ test('teacher signs in once and stays signed in; new official results pop up', a
   first.doc.querySelector('.login .btn').click();
   await first.tick(); await first.tick();
   assert.equal(first.dom.window.localStorage.getItem('ict_tc'), '4321', 'code kept after the app is closed');
-  const cells = [...first.doc.querySelectorAll('#tbl tr')].map(r => r.textContent);
-  assert.ok(cells.some(t => t.includes('Ali Ahmed') && t.includes('Official')));
-  assert.ok(cells.some(t => t.includes('Sara') && t.includes('Revision A')));
+  const names = () => [...first.doc.querySelectorAll('#tbl tr[data-id]')].map(r => r.querySelector('.n').textContent);
+  assert.deepEqual(names(), ['Ali Ahmed'], 'only the official exam is listed');
+  assert.equal(first.doc.querySelector('#tbl th:nth-child(4)').textContent, 'MCQ /5', 'no exam column');
+  const older = first.doc.querySelector('.older');
+  assert.match(older.textContent, /1 older result saved before the official exam is hidden/);
+  older.querySelector('button').click();
+  assert.deepEqual(names().sort(), ['Ali Ahmed', 'Saraolder']);
+  first.doc.querySelector('.older button').click();
+  assert.deepEqual(names(), ['Ali Ahmed']);
   first.dom.window.close();
 
   // Reopening the app goes straight to the results.
   const again = open({ storage: { ict_tc: '4321' }, rows: () => data });
   await again.tick(); await again.tick();
   assert.equal(again.doc.querySelector('input[type=password]'), null);
-  assert.equal(again.doc.querySelectorAll('#tbl tr[data-id]').length, 2);
+  assert.equal(again.doc.querySelectorAll('#tbl tr[data-id]').length, 1);
   assert.equal(again.doc.querySelectorAll('.toast').length, 0, 'no pop-up for results already there');
 
   data = [row({ name: 'Omar Ali', cls: '9B', total20: 13.75, total: 11, ts: 2 }), ...data];
@@ -60,9 +66,8 @@ test('teacher signs in once and stays signed in; new official results pop up', a
   assert.match(card.textContent, /Grade 9 · 9B/);
   assert.match(card.textContent, /13\.75\/20/);
   assert.ok(again.doc.querySelector('tr.hl'), 'and highlights the row');
-
-  [...again.doc.querySelectorAll('.seg button')].find(b => b.textContent === 'Official').click();
   assert.equal(again.doc.querySelectorAll('#tbl tr[data-id]').length, 2);
+  assert.equal([...again.doc.querySelectorAll('.seg button')].some(b => /Official|Revision|Exam/.test(b.textContent)), false, 'no exam filter');
   again.doc.querySelector('#out').click();
   assert.equal(again.dom.window.localStorage.getItem('ict_tc'), null, 'Lock signs out');
   assert.deepEqual(again.errors.map(String), []);

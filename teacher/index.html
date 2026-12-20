@@ -58,7 +58,7 @@ tr.hl td{background:#FFF3C4!important}
 td.n{font-weight:800}
 .tot{display:inline-block;background:#E3F6EC;color:var(--g);font-weight:800;border-radius:999px;padding:2px 10px}
 .tot.low{background:#FDECEC;color:var(--warn)}.tot.mid{background:#FFF6E0;color:#8A5A00}
-.ex{font-size:12px;font-weight:800;color:var(--mut)}.ex.o{display:inline-block;background:#E3F6EC;color:var(--g);border-radius:999px;padding:2px 9px}
+.older{margin:10px 2px 0;color:var(--mut);font-weight:700;font-size:13px}.older button{border:0;background:none;color:var(--g);font-weight:800;cursor:pointer;text-decoration:underline;padding:0 4px}
 .flag{color:var(--warn);font-weight:800}
 .del{border:1px solid var(--line);background:#fff;color:var(--warn);border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:800}
 .empty{padding:30px;text-align:center;color:var(--mut);font-weight:700}
@@ -106,10 +106,11 @@ const GC={8:'#0B8A86',9:'#6A3FD9',10:'#E8730C',11:'#0A7FC2',12:'#C72A86'};
 const CLS={8:['8A','8B'],9:['9A','9B','9C'],10:['10A','10B'],11:['11A','11B'],12:['12A','12B']};
 const T20=r=>r.total20!=null?r.total20:Math.round(r.total/16*2000)/100;
 const fx=v=>v==null?'–':String(+(+v).toFixed(2));
-const exName=r=>r.ex==='O'?'Official':'Revision '+r.ex;
+// There is one exam: the official exam (stored as "O"). Results saved before it existed are hidden unless asked for.
+const isOld=r=>r.ex!=='O';
 const hm=ts=>new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 let EDITING=false;
-let CODE='',ROWS=[],F={g:'all',c:'all',e:'all',q:''},SORT={k:'ts',d:-1},timer=null;
+let CODE='',ROWS=[],F={g:'all',c:'all',old:false,q:''},SORT={k:'ts',d:-1},timer=null;
 let KNOWN=null,HL=new Set(),HL_UNTIL=0,SCROLL_TO=null;
 // The code stays on this device (also after closing the app) until "Lock" is pressed or the code changes in Vercel.
 const KEY='ict_tc';
@@ -214,7 +215,7 @@ function announce(rows){
  KNOWN=new Map(rows.map(r=>[r.id,r.ts]));
  if(fresh.length){fresh.slice(0,4).reverse().forEach(toast);fresh.forEach(r=>HL.add(r.id));HL_UNTIL=Date.now()+15000}
 }
-function focusRow(id){F={g:'all',c:'all',e:'all',q:''};HL=new Set([id]);HL_UNTIL=Date.now()+15000;SCROLL_TO=id;if($('#tbl'))draw()}
+function focusRow(id){F={g:'all',c:'all',old:F.old,q:''};HL=new Set([id]);HL_UNTIL=Date.now()+15000;SCROLL_TO=id;if($('#tbl'))draw()}
 function clearTray(){try{navigator.clearAppBadge&&navigator.clearAppBadge().catch(()=>{})}catch(e){}
  if(PUSH_OK)navigator.serviceWorker.getRegistration('/teacher/').then(r=>r&&r.getNotifications()).then(ns=>(ns||[]).forEach(n=>n.close())).catch(()=>{})}
 if('serviceWorker' in navigator){
@@ -250,7 +251,7 @@ function dash(){
  pushInfo().then(syncPush).catch(()=>{}).then(renderPush);clearTray();
 }
 function seg(items,cur,on){const s=el('div',{class:'seg'});items.forEach(([v,l])=>s.append(el('button',{class:v===cur?'on':'',text:l,onclick:()=>on(v)})));return s}
-function filtered(){const q=F.q.trim().toLowerCase();return ROWS.filter(r=>(F.g==='all'||r.grade===+F.g)&&(F.c==='all'||r.cls===F.c)&&(F.e==='all'||(F.e==='O'?r.ex==='O':r.ex!=='O'))&&(!q||r.name.toLowerCase().includes(q)))}
+function filtered(){const q=F.q.trim().toLowerCase();return ROWS.filter(r=>(F.old||!isOld(r))&&(F.g==='all'||r.grade===+F.g)&&(F.c==='all'||r.cls===F.c)&&(!q||r.name.toLowerCase().includes(q)))}
 function draw(){
  const rows=filtered().sort((a,b)=>{const x=a[SORT.k],y=b[SORT.k];return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*SORT.d});
  if(Date.now()>HL_UNTIL)HL.clear();
@@ -264,18 +265,19 @@ function draw(){
  const bar=$('#bar');const focus=document.activeElement&&document.activeElement.id==='q';bar.textContent='';
  bar.append(seg([['all','All grades'],...[8,9,10,11,12].map(g=>[String(g),'Grade '+g])],F.g,v=>{F.g=v;F.c='all';draw()}));
  const cl=F.g==='all'?[]:CLS[F.g];if(cl.length)bar.append(seg([['all','All classes'],...cl.map(c=>[c,c])],F.c,v=>{F.c=v;draw()}));
- bar.append(seg([['all','All exams'],['O','Official'],['R','Revision']],F.e,v=>{F.e=v;draw()}));
  const q=el('input',{id:'q',type:'search',placeholder:'Search a name…',value:F.q});q.oninput=()=>{F.q=q.value;draw()};bar.append(q,el('span',{class:'sp'}),el('button',{class:'btn',text:'📄 Download PDF',onclick:()=>pdf(rows)}),el('button',{class:'btn y',text:'⬇ CSV',onclick:()=>csv(rows)}));
  if(focus){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
  // table
  const t=$('#tbl');t.textContent='';
- const H=[['grade','Grade'],['cls','Class'],['name','Name'],['ex','Exam'],['sm','MCQ /5'],['st','T/F /4'],['so','Opinion /3'],['sp','Practical /4'],['total','Total /20'],['exits','Exits'],['away','Left page'],['fast','Fast'],['ts','Saved'],['','']];
+ const H=[['grade','Grade'],['cls','Class'],['name','Name'],['sm','MCQ /5'],['st','T/F /4'],['so','Opinion /3'],['sp','Practical /4'],['total','Total /20'],['exits','Exits'],['away','Left page'],['fast','Fast'],['ts','Saved'],['','']];
  const tr=el('tr');H.forEach(([k,l])=>tr.append(el('th',{text:l+(SORT.k===k&&k?(SORT.d>0?' ▲':' ▼'):''),onclick:()=>{if(!k)return;SORT={k,d:SORT.k===k?-SORT.d:(k==='ts'||k==='total'?-1:1)};draw()}})));t.append(tr);
- if(!rows.length){const e=el('tr');e.append(el('td',{colspan:String(H.length),class:'empty',text:ROWS.length?'No results match these filters.':'No results yet. They appear here automatically when students submit.'}));t.append(e);return}
+ const tw=t.parentNode;const prev=tw.nextElementSibling;if(prev&&prev.classList.contains('older'))prev.remove();
+ const nOld=ROWS.filter(isOld).length;
+ if(nOld)tw.after(el('p',{class:'older'},(F.old?nOld+' older result'+(nOld>1?'s':'')+' (saved before the official exam) are shown.':nOld+' older result'+(nOld>1?'s':'')+' saved before the official exam '+(nOld>1?'are':'is')+' hidden.'),el('button',{text:F.old?'Hide':'Show',onclick:()=>{F.old=!F.old;draw()}})));
+ if(!rows.length){const e=el('tr');e.append(el('td',{colspan:String(H.length),class:'empty',text:ROWS.some(r=>!isOld(r))||F.old&&ROWS.length?'No results match these filters.':'No results yet. They appear here automatically when students submit the official exam.'}));t.append(e);return}
  rows.forEach(r=>{const x=el('tr',{'data-id':r.id});if(HL.has(r.id))x.className='hl';const pct=T20(r)/20;
   const gp=el('span',{class:'gp',text:String(r.grade)});gp.style.background=GC[r.grade]||'#555';
-  x.append(el('td',{},gp),el('td',{text:r.cls}),el('td',{class:'n'},r.name,r.edited?el('span',{class:'etag',text:'edited'}):null),
-   el('td',{},el('span',{class:r.ex==='O'?'ex o':'ex',text:exName(r)})),
+  x.append(el('td',{},gp),el('td',{text:r.cls}),el('td',{class:'n'},r.name,r.edited?el('span',{class:'etag',text:'edited'}):null,isOld(r)?el('span',{class:'etag',text:'older'}):null),
    ...['sm','st','so','sp'].map(k=>el('td',{text:fx(r[k])})),
    el('td',{},el('span',{class:'tot'+(pct<.5?' low':pct<.75?' mid':''),text:fx(T20(r))+' / 20'})),
    el('td',{class:r.exits?'flag':'',text:String(r.exits??0)}),el('td',{class:r.away?'flag':'',text:String(r.away??0)}),el('td',{text:String(r.fast??0)}),
@@ -285,12 +287,12 @@ function draw(){
 async function del(r){if(!confirm('Delete the result of '+r.name+' ('+r.cls+')?'))return;
  await fetch('/api/results?id='+encodeURIComponent(r.id),{method:'DELETE',headers:{'x-teacher-code':CODE}});ROWS=ROWS.filter(x=>x.id!==r.id);draw()}
 function csv(rows){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
- const out=[['Grade','Class','Name','Exam','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (16)','Total (20)','Edited','Full-screen exits','Left page','Fast answers','Saved'],...rows.map(r=>[r.grade,r.cls,r.name,exName(r),r.sm,r.st,r.so,r.sp,r.total,T20(r),r.edited?'yes':'',r.exits,r.away,r.fast,r.at])];
+ const out=[['Grade','Class','Name','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (16)','Total (20)','Edited','Full-screen exits','Left page','Fast answers','Saved'],...rows.map(r=>[r.grade,r.cls,r.name,r.sm,r.st,r.so,r.sp,r.total,T20(r),r.edited?'yes':'',r.exits,r.away,r.fast,r.at])];
  const b=new Blob(['\ufeff'+out.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const a=el('a',{href:URL.createObjectURL(b),download:'ICT results'+(F.g==='all'?'':' grade '+F.g)+'.csv'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 function edit(r){
  const MAX={sm:['Multiple choice',5],st:['True / False',4],so:['Opinion',3],sp:['Practical',4]};
  const m=el('div',{class:'modal'});const box=el('div',{class:'mbox'});m.append(box);
- box.append(el('h2',{text:'✎ Edit marks'}),el('p',{text:r.name+' · Grade '+r.grade+' · '+r.cls+' · '+exName(r)}));
+ box.append(el('h2',{text:'✎ Edit marks'}),el('p',{text:r.name+' · Grade '+r.grade+' · '+r.cls}));
  const ins={};
  for(const[k,[l,mx]]of Object.entries(MAX)){const i=el('input',{type:'number',min:'0',max:String(mx),step:'0.25',value:String(+(r[k]??0)),'aria-label':l});ins[k]=i;
   box.append(el('div',{class:'mrow'},el('div',{},el('label',{text:l}),el('br'),el('small',{text:'out of '+mx})),i))}
@@ -307,7 +309,7 @@ function edit(r){
  m.onclick=e=>{if(e.target===m)close()};m.onkeydown=e=>{if(e.key==='Escape')close()};
  document.body.append(m);EDITING=true;calc();ins.sm.focus();ins.sm.select();
 }
-function filterLabel(){return (F.g==='all'?'All grades':'Grade '+F.g)+(F.c!=='all'?' · '+F.c:'')+(F.e==='O'?' · Official exam':F.e==='R'?' · Revision exams':'')+(F.q?' · "'+F.q+'"':'')}
+function filterLabel(){return (F.g==='all'?'All grades':'Grade '+F.g)+(F.c!=='all'?' · '+F.c:'')+(F.q?' · "'+F.q+'"':'')}
 function pdfRows(rows){return rows.slice().sort((a,b)=>a.grade-b.grade||a.cls.localeCompare(b.cls)||a.name.localeCompare(b.name)||a.ex.localeCompare(b.ex))}
 function pdf(rows){
  rows=pdfRows(rows);if(!rows.length){alertBox('There are no results to put in the PDF.');return}
@@ -320,10 +322,10 @@ function pdf(rows){
  d.text(new Date().toLocaleString('en-GB'),W-14,18,{align:'right'});
  const avg=Math.round(rows.reduce((s,r)=>s+T20(r),0)/rows.length*100)/100;
  d.setTextColor(18,48,42);d.setFontSize(10);d.text(rows.length+' results  ·  average '+avg+' / 20  ·  best '+Math.max(...rows.map(T20))+' / 20',14,31);
- d.autoTable({startY:35,head:[['#','Name','Grade','Class','Exam','MCQ /5','T/F /4','Opinion /3','Practical /4','Total /20','Exits','Left page']],
-  body:rows.map((r,i)=>[i+1,r.name+(r.edited?' *':''),r.grade,r.cls,exName(r),fx(r.sm),fx(r.st),fx(r.so),fx(r.sp),fx(T20(r)),r.exits??0,r.away??0]),
+ d.autoTable({startY:35,head:[['#','Name','Grade','Class','MCQ /5','T/F /4','Opinion /3','Practical /4','Total /20','Exits','Left page']],
+  body:rows.map((r,i)=>[i+1,r.name+(r.edited?' *':''),r.grade,r.cls,fx(r.sm),fx(r.st),fx(r.so),fx(r.sp),fx(T20(r)),r.exits??0,r.away??0]),
   styles:{fontSize:9,cellPadding:2.2,textColor:[18,48,42]},headStyles:{fillColor:[20,89,74],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[243,248,245]},
-  columnStyles:{0:{cellWidth:10},1:{cellWidth:58,fontStyle:'bold'},9:{fontStyle:'bold'}},margin:{left:14,right:14},
+  columnStyles:{0:{cellWidth:10},1:{cellWidth:62,fontStyle:'bold'},8:{fontStyle:'bold'}},margin:{left:14,right:14},
   didDrawPage:()=>{d.setFontSize(8);d.setTextColor(92,122,114);d.text('* mark changed by the teacher',14,d.internal.pageSize.getHeight()-7);d.text('Page '+d.internal.getNumberOfPages(),W-14,d.internal.pageSize.getHeight()-7,{align:'right'})}});
  d.save('ICT results '+filterLabel().replace(/[^A-Za-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf');
 }
@@ -331,7 +333,7 @@ function printPDF(rows){
  const w=window.open('','_blank');if(!w){alertBox('Allow pop-ups to make the PDF.');return}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const avg=Math.round(rows.reduce((s,r)=>s+T20(r),0)/rows.length*100)/100;
- w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>ICT results</title><style>body{font:12px Arial,sans-serif;color:#12302A;margin:24px}h1{font-size:20px;margin:0}p{margin:4px 0 12px;color:#5C7A72}table{width:100%;border-collapse:collapse}th{background:#14594A;color:#fff;text-align:left;padding:6px}td{padding:5px 6px;border-bottom:1px solid #D9E8E1}tr:nth-child(even) td{background:#F3F8F5}@page{size:A4 landscape;margin:12mm}</style></head><body><h1>ICT Exam results</h1><p>Mr Ghayth Khezami · ${esc(filterLabel())} · ${rows.length} results · average ${avg} / 20 · ${esc(new Date().toLocaleString('en-GB'))}</p><table><tr><th>#</th><th>Name</th><th>Grade</th><th>Class</th><th>Exam</th><th>MCQ /5</th><th>T/F /4</th><th>Opinion /3</th><th>Practical /4</th><th>Total /20</th><th>Exits</th><th>Left page</th></tr>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.name)}</b>${r.edited?' *':''}</td><td>${r.grade}</td><td>${esc(r.cls)}</td><td>${esc(exName(r))}</td><td>${fx(r.sm)}</td><td>${fx(r.st)}</td><td>${fx(r.so)}</td><td>${fx(r.sp)}</td><td><b>${fx(T20(r))}</b></td><td>${r.exits??0}</td><td>${r.away??0}</td></tr>`).join('')}</table><p>* mark changed by the teacher. Choose “Save as PDF” in the print window.</p></body></html>`);
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>ICT results</title><style>body{font:12px Arial,sans-serif;color:#12302A;margin:24px}h1{font-size:20px;margin:0}p{margin:4px 0 12px;color:#5C7A72}table{width:100%;border-collapse:collapse}th{background:#14594A;color:#fff;text-align:left;padding:6px}td{padding:5px 6px;border-bottom:1px solid #D9E8E1}tr:nth-child(even) td{background:#F3F8F5}@page{size:A4 landscape;margin:12mm}</style></head><body><h1>ICT Exam results</h1><p>Mr Ghayth Khezami · ${esc(filterLabel())} · ${rows.length} results · average ${avg} / 20 · ${esc(new Date().toLocaleString('en-GB'))}</p><table><tr><th>#</th><th>Name</th><th>Grade</th><th>Class</th><th>MCQ /5</th><th>T/F /4</th><th>Opinion /3</th><th>Practical /4</th><th>Total /20</th><th>Exits</th><th>Left page</th></tr>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.name)}</b>${r.edited?' *':''}</td><td>${r.grade}</td><td>${esc(r.cls)}</td><td>${fx(r.sm)}</td><td>${fx(r.st)}</td><td>${fx(r.so)}</td><td>${fx(r.sp)}</td><td><b>${fx(T20(r))}</b></td><td>${r.exits??0}</td><td>${r.away??0}</td></tr>`).join('')}</table><p>* mark changed by the teacher. Choose “Save as PDF” in the print window.</p></body></html>`);
  w.document.close();w.focus();setTimeout(()=>w.print(),300);
 }
 function alertBox(msg){const m=el('div',{class:'modal'},el('div',{class:'mbox'},el('h2',{text:'ICT results'}),el('p',{text:msg}),el('div',{class:'mact'},el('button',{class:'btn',text:'OK',onclick:()=>m.remove()}))));document.body.append(m)}

@@ -399,7 +399,7 @@ const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const pracOk=()=>(S.practice||0)>=PRACTICE||S.unlocked;
 function pracChip(){if(V.presenter||!S.name)return'';const p=Math.min(PRACTICE,S.practice||0),ok=pracOk(),f=ok?1:p/PRACTICE;
  return `<span class="pchip ${ok?'ok':''}" id="pchip" title="Practise at least 10 minutes in the lessons to unlock the exam"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="4"/><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="75.4" stroke-dashoffset="${75.4*(1-f)}"/></svg><span>${ok?'Exam unlocked':'Practice '+fmtT(p)+' / 10:00'}</span></span>`}
-setInterval(()=>{if(V.screen!=='lesson'||V.presenter||!S.name||document.hidden||Date.now()-lastAct>90000)return;const was=pracOk();S.practice=(S.practice||0)+1;if(S.practice%5===0)save();const c=document.getElementById('pchip');if(c)c.outerHTML=pracChip();if(!was&&pracOk()){save();toast('🎉 10 minutes done! The exam is now unlocked. Click “📝 Exam” when you are ready.')}},1000);
+setInterval(()=>{if(V.screen!=='lesson'||V.presenter||!S.name||document.hidden||Date.now()-lastAct>90000)return;const was=pracOk();S.practice=(S.practice||0)+1;if(S.practice%5===0)save();const c=document.getElementById('pchip');if(c)c.outerHTML=pracChip();},1000);
 function toast(t){const d=document.createElement('div');d.className='slow';d.innerHTML=`<div class="card"><div class="turtle">🎉</div><p style="font-weight:800;font-size:17px">${esc(t)}</p><button class="btn">OK</button></div>`;d.querySelector('button').onclick=()=>d.remove();document.body.append(d)}
 
 /* ---- lesson: text stepper, demo tabs, autoplay, hints ---- */
@@ -518,7 +518,7 @@ async function saveRes(r){const db=await getDB();const row={...r,name:r.name.tri
  if(!db){let L2=[];try{L2=JSON.parse(localStorage.getItem(LS+'_results')||'[]')}catch(e){}L2=L2.filter(x=>resId(x)!==resId(row));L2.push(row);try{localStorage.setItem(LS+'_results',JSON.stringify(L2))}catch(e){}RROWS=L2;drawRes();return 'local'}
  try{await db.collection('results').doc(resId(row)).set(row);return 'ok'}catch(e){return e&&e.code||'error'}}
 async function delRes(r){const db=await getDB();if(!db){RROWS=RROWS.filter(x=>resId(x)!==resId(r));try{localStorage.setItem(LS+'_results',JSON.stringify(RROWS))}catch(e){}drawRes();return}try{await db.collection('results').doc(resId(r)).delete()}catch(e){}}
-function renderTeacher(){renderTeacherOld();if(V.teacher)mountResults()}
+function renderTeacher(){renderTeacherOld()}
 async function mountResults(){
  const tp=$('.tp');if(!tp)return;let sec=$('#rsec');
  if(!sec){sec=document.createElement('section');sec.className='card rsec';sec.id='rsec';sec.innerHTML=`<div class="rhead"><div><h3 style="font-size:26px">📊 Results</h3><p class="mut" style="margin:2px 0 0">Results arrive here automatically when students submit. <a href="/teacher/" style="font-weight:800">See all grades →</a></p></div><div class="row"><button class="btn sm sun" id="rcsv">⬇ Download CSV</button></div></div>
@@ -916,7 +916,7 @@ const resultCode=(name,cls,ex,score)=>ex+String(score).padStart(2,'0')+'-'+h(nam
 /* ================= screens ================= */
 const app=$('#app');
 function go(screen,extra={}){clearTimers();clearInterval(tick);V={...V,screen,...extra};render();window.scrollTo(0,0)}
-function render(){({join:renderJoin,tlogin:renderTLogin,teacher:renderTeacher,lesson:renderLesson,gate:renderGate,cover:renderCover,exam:renderExam,result:renderResult})[V.screen]()}
+function render(){if(/^(gate|cover|exam|result)$/.test(V.screen)){V.screen='lesson';V.li=V.li||0}({join:renderJoin,tlogin:renderTLogin,teacher:renderTeacher,lesson:renderLesson,gate:renderGate,cover:renderCover,exam:renderExam,result:renderResult})[V.screen]()}
 function heroSvg(){const r=rng(11);let dots='';for(let i=0;i<40;i++)dots+=`<circle cx="${(r()*100).toFixed(1)}%" cy="${(r()*100).toFixed(1)}%" r="${2+r()*4}" fill="${['#FF6B6B','#FFC23D','#7CC4FF','#B9A6FF','#7FE0B5'][i%5]}" opacity=".5"/>`;
  const blk=(x,y,c,t)=>`<g transform="translate(${x} ${y})"><rect width="120" height="86" rx="16" fill="${c}"/><rect x="12" y="14" width="70" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="12" y="32" width="96" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="12" y="48" width="56" height="8" rx="4" fill="#fff" opacity=".5"/><text x="12" y="76" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#fff">${t}</text></g>`;
  return `<svg preserveAspectRatio="xMidYMin slice" viewBox="0 0 600 700">${dots}
@@ -927,7 +927,7 @@ function heroSvg(){const r=rng(11);let dots='';for(let i=0;i<40;i++)dots+=`<circ
  <polyline points="380,470 420,440 460,455 520,400" fill="none" stroke="#7FE0B5" stroke-width="6" stroke-linecap="round"/></g></svg>`}
 function renderJoin(){
  app.innerHTML=`<div class="join"><div class="hero">${heroSvg()}<h1>Welcome Grade 10 to<br>ICT Exam Revision</h1><p>with <b>Mr Ghayth KHEZAMI</b> · Introduction to Cryptocurrency</p></div>
- <form class="jform" id="jf"><h2 style="font-size:34px;color:var(--g)">Join the revision</h2><p class="mut" style="margin:6px 0 0">6 animated lessons, then two 25-minute practice exams with a real spreadsheet.</p>
+ <form class="jform" id="jf"><h2 style="font-size:34px;color:var(--g)">Join the revision</h2><p class="mut" style="margin:6px 0 0">6 animated lessons to revise before the official exam.</p>
  <div class="lbl">1 · Choose your class</div><div class="cls">${CLASSES.map(c=>`<button type="button" data-c="${c}" aria-pressed="${S.cls===c}">${c}</button>`).join('')}</div>
  <div class="lbl">2 · Your full name</div><input class="field" id="jn" maxlength="40" placeholder="e.g. Ali Ahmed" autocomplete="off">
  <p id="je" style="color:#C62828;font-weight:700;min-height:24px;margin:8px 0"></p><button class="btn" style="width:100%;font-size:18px">Join →</button>
@@ -941,18 +941,15 @@ function renderJoin(){
   if(S.name!==n||S.cls!==cls)S={name:n,cls,salt:Math.floor(Math.random()*1e9),exams:{},seen:{}};save();resume()};
 }
 function resume(){
- for(const k of['A','B']){const E=S.exams&&S.exams[k];if(E&&E.startedAt&&!E.submittedAt){V.ex=k;V.q=0;return go(Date.now()-E.startedAt>=DUR?'result':'exam')}}
- if(S.exams&&S.exams.B&&S.exams.B.submittedAt)return go('result',{ex:'B'});
- if(S.exams&&S.exams.A&&S.exams.A.submittedAt)return go('result',{ex:'A'});
  go('lesson',{li:S.li||0,presenter:false});
 }
 function topBar(){const seen=S.seen||{};
  return `<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Exam Revision<div class="mut" style="font-size:13px;font-weight:600">Grade 10 · Mr Ghayth KHEZAMI</div></div></div>
- ${pracChip()}<nav class="steps" aria-label="Lessons">${L.map((l,i)=>`<button data-l="${i}" class="${V.screen==='lesson'&&V.li===i?'on':seen[i]?'done':''}" title="${esc(l.t)}">${i+1}</button>`).join('')}<button data-x="1" class="${V.screen==='gate'?'on':''}" style="padding:0 12px">📝 Exam</button></nav>
+ <nav class="steps" aria-label="Lessons">${L.map((l,i)=>`<button data-l="${i}" class="${V.screen==='lesson'&&V.li===i?'on':seen[i]?'done':''}" title="${esc(l.t)}">${i+1}</button>`).join('')}</nav>
  ${V.presenter?`<button class="btn sm ghost" id="exitp">Exit presenter</button>`:`<div class="who">Signed in as <b>${esc(S.name)}</b> · ${esc(S.cls)} · <button class="link" id="chg" style="font-size:13px">Not you?</button></div>`}</div>`}
 function wireTop(){
  $$('.steps [data-l]').forEach(b=>b.onclick=()=>go('lesson',{li:+b.dataset.l}));
- const x=$('.steps [data-x]');if(x)x.onclick=()=>V.presenter?go('teacher'):go('gate');
+ const x=$('.steps [data-x]');if(x)x.onclick=()=>V.presenter?go('teacher'):go('lesson',{li:0});
  const c=$('#chg');if(c)c.onclick=()=>{S={};save();go('join')};
  const e=$('#exitp');if(e)e.onclick=()=>go('teacher');
 }
@@ -963,11 +960,11 @@ function renderLesson(){
  <div class="lgrid"><div class="card txt">${l.txt}
  <div class="qc"><b>⚡ Quick check: ${esc(l.qc.q)}</b><div class="row">${shuf(l.qc.o.map((o,j)=>({o,j})),rng(i+3)).map(x=>`<button data-j="${x.j}">${esc(x.o)}</button>`).join('')}</div><div class="fb"></div></div></div>
  <div class="card stage">${l.demo}</div></div>
- <div class="lnav"><button class="btn ghost" id="pv" ${i===0?'disabled':''}>← Previous lesson</button>${i<L.length-1?`<button class="btn" id="nx">Next lesson →</button>`:V.presenter?`<button class="btn" id="nx">Back to teacher panel</button>`:`<button class="btn sun" id="nx">📝 Go to exam preparation</button>`}</div></main>`;
+ <div class="lnav"><button class="btn ghost" id="pv" ${i===0?'disabled':''}>← Previous lesson</button>${i<L.length-1?`<button class="btn" id="nx">Next lesson →</button>`:V.presenter?`<button class="btn" id="nx">Back to teacher panel</button>`:`<button class="btn sun" id="nx">🔁 Back to lesson 1</button>`}</div></main>`;
  wireTop();enhanceLesson();l.mount($('.stage'));afterMount();
  $$('.qc .row button').forEach(b=>b.onclick=()=>{const ok=b.dataset.j==='0';$$('.qc .row button').forEach(x=>x.className='');b.className=ok?'ok':'no';const fb=$('.qc .fb');fb.textContent=(ok?'✅ Correct! ':'❌ Not quite. ')+l.qc.ex;fb.style.color=ok?'#13603D':'#A32A2A'});
  $('#pv').onclick=()=>go('lesson',{li:i-1});
- $('#nx').onclick=()=>i<L.length-1?go('lesson',{li:i+1}):V.presenter?go('teacher'):go('gate');
+ $('#nx').onclick=()=>i<L.length-1?go('lesson',{li:i+1}):V.presenter?go('teacher'):go('lesson',{li:0});
 }
 function wirePin(form,cb){const ins=$$(form+' .pin input');
  ins.forEach((inp,i)=>{inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);if(inp.value&&ins[i+1])ins[i+1].focus();if(ins.every(x=>x.value))cb(ins.map(x=>x.value).join(''))};inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&ins[i-1])ins[i-1].focus()}});
@@ -995,10 +992,10 @@ function renderTeacherOld(){
  if(!V.teacher)return go('tlogin');document.documentElement.style.setProperty('--ac','#14594A');
  app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Teacher Panel<div class="mut" style="font-size:13px;font-weight:600">Grade 10 · Introduction to Cryptocurrency</div></div></div><div style="margin-left:auto" class="row"><span class="chip">Mr Ghayth</span><button class="btn sm ghost" id="lo">Lock panel</button></div></div>
  <main class="tp wrap">
- <section class="card"><h3 style="font-size:24px">Teacher unlock code</h3><p class="mut" style="margin:4px 0 12px">Exam A unlocks after a student practises for <b>10 minutes</b>. To unlock it early, type this code on the student’s exam screen (Teacher: unlock now). It changes every day.</p>
+ <section class="card" style="display:none"><h3 style="font-size:24px">Teacher unlock code</h3><p class="mut" style="margin:4px 0 12px">Exam A unlocks after a student practises for <b>10 minutes</b>. To unlock it early, type this code on the student’s exam screen (Teacher: unlock now). It changes every day.</p>
  <div class="code4" id="ec">••••</div><div class="row" style="margin-top:14px"><button class="btn sun" id="rv">👁 Show code</button></div>
  <div class="hint" style="margin-top:16px">Each exam lasts <b>25 minutes</b> and keeps running even if a student refreshes. Exam B unlocks after Exam A. Every student gets different questions, a different order, and different coins and numbers in the spreadsheet task.</div></section>
- <section class="card"><h3 style="font-size:24px">Check a result</h3><p class="mut" style="margin:4px 0 12px">Each student's results screen shows a result code. Type their name and code to confirm the score is real.</p>
+ <section class="card" style="display:none"><h3 style="font-size:24px">Check a result</h3><p class="mut" style="margin:4px 0 12px">Each student's results screen shows a result code. Type their name and code to confirm the score is real.</p>
  <form id="vf"><input class="field" id="vn" placeholder="Student full name" autocomplete="off" style="margin-bottom:10px"><input class="field mono" id="vc" placeholder="Result code, e.g. A13-7KQ2" autocomplete="off" style="margin-bottom:10px;text-transform:uppercase"><button class="btn" style="width:100%">Verify</button></form>
  <div class="msg" id="vm" style="margin-top:12px">Codes are valid on the day of the exam.</div></section>
  <section class="card" style="grid-column:1/-1"><h3 style="font-size:24px">Present a lesson on the projector</h3><p class="mut" style="margin:4px 0 0">Opens the lesson in presenter mode with all the animations. Use “Exit presenter” to come back.</p>
@@ -1086,7 +1083,7 @@ async function apiPost(body,teacher,tries){for(let i=0;i<tries;i++){try{const r=
 const pendGet=()=>{try{return JSON.parse(localStorage.getItem(PENDING)||'[]')}catch(e){return []}};
 const pendSet=a=>{try{a.length?localStorage.setItem(PENDING,JSON.stringify(a)):localStorage.removeItem(PENDING)}catch(e){}};
 async function flushPending(){const a=pendGet();if(!a.length)return;const left=[];for(const b of a){if(await apiPost(b,false,2)!=='ok')left.push(b)}pendSet(left)}
-setTimeout(flushPending,1500);window.addEventListener('online',flushPending);
+try{localStorage.removeItem(PENDING)}catch(e){}
 function web_getDB(){return Promise.resolve({collection:()=>({
  doc:id=>({set:async row=>{const s=await apiPost({grade:GNUM,row},true,3);if(s!=='ok')throw{code:s}},
   delete:async()=>{await fetch(API+'/api/results?id='+encodeURIComponent(GNUM+'|'+id),{method:'DELETE',headers:{'x-teacher-code':TC}})}}),

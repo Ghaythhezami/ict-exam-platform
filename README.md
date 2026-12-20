@@ -36,7 +36,7 @@ Reading, editing or deleting results needs the teacher code. Configure a strong 
 
 Each grade has one fixed paper and a 30-minute timer. Students can review their current answers with **View my exam paper**, return to any question, and submit **after 20 minutes** (during the final 10 minutes). The exam submits automatically when time runs out. The paper review is an on-screen preview, not a downloadable PDF.
 
-Official exam results are saved as exam **"Official"**. Practice exams on the revision sites are saved separately as **"Revision A/B"**, so a practice exam taken later can never overwrite a student's official mark. The teacher page can filter by exam type.
+There is **only one exam: the official exam**. The revision sites (`/revision/`) have the animated lessons only, with no practice exams. On the teacher page, results saved before this update are hidden (a **Show** link lists them).
 
 ## Teacher app on your phone + instant notifications
 
@@ -45,7 +45,7 @@ Official exam results are saved as exam **"Official"**. Practice exams on the re
 Each time a student submits the **official exam**, every device that turned notifications on gets one, even when the app is closed, for example:
 > 🏆 Ali Ahmed got 20/20 · From Grade 9 · 9A · at 10:42 · MCQ 5/5 · T/F 4/4 · Opinion 3/3 · Practical 4/4
 
-A retry of the same result never sends a second notification. Practice (revision) exams do not notify.
+A retry of the same result never sends a second notification.
 
 - **Android (Chrome):** open `https://YOUR-SITE.vercel.app/teacher/` → **Install** (or ⋮ → *Add to Home screen*) → open the app → sign in → **Turn on** notifications.
 - **iPhone (iOS 16.4+):** open the link in Safari → Share → **Add to Home Screen** → open *ICT Results* from the Home Screen → sign in → **Turn on**. (On iPhone, notifications only work in the installed app.)
