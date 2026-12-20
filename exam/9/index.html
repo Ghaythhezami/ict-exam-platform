@@ -392,7 +392,7 @@ const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const pracOk=()=>(S.practice||0)>=PRACTICE||S.unlocked;
 function pracChip(){if(EXAM_ONLY)return'';if(V.presenter||!S.name)return'';const p=Math.min(PRACTICE,S.practice||0),ok=pracOk(),f=ok?1:p/PRACTICE;
  return `<span class="pchip ${ok?'ok':''}" id="pchip" title="Practise at least 10 minutes in the lessons to unlock the exam"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="4"/><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="75.4" stroke-dashoffset="${75.4*(1-f)}"/></svg><span>${ok?'Exam unlocked':'Practice '+fmtT(p)+' / 10:00'}</span></span>`}
-setInterval(()=>{if(V.screen!=='lesson'||V.presenter||!S.name||document.hidden||Date.now()-lastAct>90000)return;const was=pracOk();S.practice=(S.practice||0)+1;if(S.practice%5===0)save();const c=document.getElementById('pchip');if(c)c.outerHTML=pracChip();if(!was&&pracOk()){save();toast('🎉 10 minutes done! The exam is now unlocked. Click “📝 Exam” when you are ready.')}},1000);
+setInterval(()=>{if(V.screen!=='lesson'||V.presenter||!S.name||document.hidden||Date.now()-lastAct>90000)return;const was=pracOk();S.practice=(S.practice||0)+1;if(S.practice%5===0)save();const c=document.getElementById('pchip');if(c)c.outerHTML=pracChip();},1000);
 function toast(t){const d=document.createElement('div');d.className='slow';d.innerHTML=`<div class="card"><div class="turtle">🎉</div><p style="font-weight:800;font-size:17px">${esc(t)}</p><button class="btn">OK</button></div>`;d.querySelector('button').onclick=()=>d.remove();document.body.append(d)}
 
 /* ---- lesson: text stepper, demo tabs, autoplay, hints ---- */
@@ -1034,7 +1034,7 @@ const fileName=()=>'Grade9_'+((S.name||'YourName').split(' ')[0].replace(/[^A-Za
 /* ================= screens ================= */
 const app=$('#app');
 function go(screen,extra={}){clearTimers();clearInterval(tick);V={...V,screen,...extra};render();window.scrollTo(0,0)}
-function render(){if(V.screen==='lesson'&&!V.presenter)V.screen='gate';({join:renderJoin,tlogin:renderTLogin,teacher:renderTeacher,lesson:renderLesson,gate:renderGate,cover:renderCover,exam:renderExam,result:renderResult})[V.screen]()}
+function render(){if(/^(lesson|gate)$/.test(V.screen)&&!V.presenter){buildExams();V.ex='A';V.screen=S.exams.A.submittedAt?'result':'cover'}({join:renderJoin,tlogin:renderTLogin,teacher:renderTeacher,lesson:renderLesson,gate:renderGate,cover:renderCover,exam:renderExam,result:renderResult})[V.screen]()}
 function heroSvg(){const r=rng(9);let bits='';for(let i=0;i<34;i++){bits+=`<text x="${(r()*100).toFixed(1)}%" y="${(r()*100).toFixed(1)}%" font-family="JetBrains Mono" font-weight="700" font-size="${12+r()*14|0}" fill="${['#FF6B6B','#FFC23D','#7CC4FF','#B9A6FF','#7FE0B5'][i%5]}" opacity=".5">${r()>.5?1:0}</text>`}
  const code=[['for','#FF9F43'],[' i ','#fff'],['in','#FF9F43'],[' range','#D6A6FF'],['(5):','#fff']];
  return `<svg preserveAspectRatio="xMidYMin slice" viewBox="0 0 600 700">${bits}
@@ -1069,7 +1069,7 @@ function resume(){
 }
 function topBar(){const seen=S.seen||{};
  return `<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>ICT Exam<div class="mut" style="font-size:13px;font-weight:600">Grade 9 · Mr Ghayth KHEZAMI</div></div></div>
- ${pracChip()}<nav class="steps" aria-label="Lessons">${L.map((l,i)=>`<button data-l="${i}" class="${V.screen==='lesson'&&V.li===i?'on':seen[i]?'done':''}" title="${esc(l.t)}">${i+1}</button>`).join('')}<button data-x="1" class="${V.screen==='gate'?'on':''}" style="padding:0 12px">📝 Exam</button></nav>
+ 
  ${V.presenter?`<button class="btn sm ghost" id="exitp">Exit presenter</button>`:`<div class="who">Signed in as <b>${esc(S.name)}</b> · ${esc(S.cls)} · <button class="link" id="chg" style="font-size:13px">Not you?</button></div>`}</div>`}
 function wireTop(){
  $$('.steps [data-l]').forEach(b=>b.onclick=()=>go('lesson',{li:+b.dataset.l}));
@@ -1116,13 +1116,13 @@ function renderTeacherOld(){
  if(!V.teacher)return go('tlogin');document.documentElement.style.setProperty('--ac','#14594A');
  app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Teacher Panel<div class="mut" style="font-size:13px;font-weight:600">Grade 9 · Python Programming</div></div></div><div style="margin-left:auto" class="row"><span class="chip">Mr Ghayth</span><button class="btn sm ghost" id="lo">Lock panel</button></div></div>
  <main class="tp wrap">
- <section class="card"><h3 style="font-size:24px">Teacher unlock code</h3><p class="mut" style="margin:4px 0 12px">The official exam is available from the student join screen.</p>
+ <section class="card" style="display:none"><h3 style="font-size:24px">Teacher unlock code</h3><p class="mut" style="margin:4px 0 12px">The official exam is available from the student join screen.</p>
  <div class="code4" id="ec">••••</div><div class="row" style="margin-top:14px"><button class="btn sun" id="rv">👁 Show code</button></div>
  <div class="hint" style="margin-top:16px">The official exam lasts <b>30 minutes</b> and keeps running if a student refreshes. Students can submit after 20 minutes (during the final 10 minutes).</div></section>
  <section class="card"><h3 style="font-size:24px">Check a result</h3><p class="mut" style="margin:4px 0 12px">Each student's results screen shows a result code. Type their name and code to confirm the score is real.</p>
  <form id="vf"><input class="field" id="vn" placeholder="Student full name" autocomplete="off" style="margin-bottom:10px"><input class="field mono" id="vc" placeholder="Result code, e.g. A13-7KQ2" autocomplete="off" style="margin-bottom:10px;text-transform:uppercase"><button class="btn" style="width:100%">Verify</button></form>
  <div class="msg" id="vm" style="margin-top:12px">Codes are valid on the day of the exam.</div></section>
- <section class="card" style="grid-column:1/-1"><h3 style="font-size:24px">Present a lesson on the projector</h3><p class="mut" style="margin:4px 0 0">Opens the lesson in presenter mode with all the animations. Use “Exit presenter” to come back.</p>
+ <section class="card" style="display:none"><h3 style="font-size:24px">Present a lesson on the projector</h3><p class="mut" style="margin:4px 0 0">Opens the lesson in presenter mode with all the animations. Use “Exit presenter” to come back.</p>
  <div class="lbtns">${L.map((l,i)=>`<button data-l="${i}" style="background:${l.c}"><small>Lesson ${i+1}</small>${l.t}</button>`).join('')}</div></section></main>`;
  $('#lo').onclick=()=>{V.teacher=false;go('join')};
  $('#rv').onclick=()=>{const ec=$('#ec');const on=ec.textContent!=='••••';ec.textContent=on?'••••':examCode();$('#rv').textContent=on?'👁 Show code':'🙈 Hide code'};
@@ -1188,10 +1188,10 @@ function renderResult(){
  <div><span class="chip">Official exam submitted</span><h2 style="font-size:clamp(26px,3vw,36px);margin-top:8px;color:${msg[1]}">${msg[0]}</h2>
  <div class="secs"><div style="background:${SECC[1]}">Multiple choice<b>${g.sm} / 5</b></div><div style="background:${SECC[2]}">True / False<b>${g.st} / 4</b></div><div style="background:${SECC[3]}">Opinion<b>${g.so} / 3</b></div><div style="background:${SECC[4]}">Python<b>${g.sp} / 4</b></div></div>
  <p class="mut" style="margin:14px 0 0;font-weight:700">Your result code:</p><span class="rcode">${code}</span>${integ(E)}<div class="savebox"></div>
- <div class="row" style="margin-top:16px"><button class="btn ghost" id="bl">Back to lessons</button></div></div></div>
+ <div class="row" style="margin-top:16px"></div></div></div>
  <h3 style="font-size:24px;margin:26px 0 10px">Review your answers</h3><div class="card">${rows.map(r=>`<div class="rv"><span class="${r[0]?'ok':'ko'}">${r[0]?'✓':'✗'}</span><div><b>${r[1]}</b><div class="mut" style="font-size:14.5px;margin-top:3px">${r[2]}</div></div></div>`).join('')}</div></main>`;
  const sb=$('#sb');if(sb)sb.onclick=()=>go('cover',{ex:'B'});const vb=$('#vb');if(vb)vb.onclick=()=>go('result',{ex:'B'});const va=$('#va');if(va)va.onclick=()=>go('result',{ex:'A'});
- $('#bl').onclick=()=>go('lesson',{li:0,presenter:false});
+ 
  autoSave(E,g);if(pct>=80&&!E.confetti){E.confetti=1;save();confetti()}
 }
 

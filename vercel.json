@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "functions": { "api/*.js": { "maxDuration": 10 } },
+  "redirects": [
+    { "source": "/revision", "destination": "/", "permanent": false },
+    { "source": "/revision/:path*", "destination": "/", "permanent": false }
+  ],
   "headers": [
     { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
     { "source": "/teacher/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Service-Worker-Allowed", "value": "/teacher/" }] },

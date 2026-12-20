@@ -50,6 +50,8 @@ for (const grade of [8, 9, 10, 11, 12]) {
       assert.deepEqual(first.state.exams.A, second.state.exams.A);
       assert.equal(first.state.exams.B, undefined);
       assert.match(first.dom.window.document.querySelector('.cover').textContent, /SubmissionAfter 20 minutes/);
+      assert.equal(first.dom.window.document.querySelector('.steps'), null, 'no lessons or practice on the exam site');
+      assert.equal(first.dom.window.document.querySelector('#pchip'), null, 'no practice timer');
       first.start();
       const { document } = first.dom.window;
       assert.equal(document.querySelector('#tt').textContent, '30:00');
@@ -80,6 +82,7 @@ for (const grade of [8, 9, 10, 11, 12]) {
       assert.match(document.body.textContent, /Official exam submitted/);
       await new Promise(resolve => setImmediate(resolve));
       assert.match(document.querySelector('.savebox').textContent, /sent/);
+      assert.equal(document.querySelector('#bl'), null, 'no "Back to lessons" after the exam');
       assert.equal(first.posts.length, 1);
       assert.equal(first.posts[0].kind, 'official');
       assert.equal(first.posts[0].grade, grade);

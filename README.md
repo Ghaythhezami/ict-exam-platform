@@ -12,7 +12,7 @@
  │  Static pages (CDN, always on)                Serverless API (always on)           │
  │   /              Exam home                    POST   /api/results  save a result   │
  │   /exam/8…12     Exam-only sites              GET    /api/results  list (teacher)  │
- │   /revision/     Revision home + 5 sites      PATCH  /api/results  edit marks      │
+ │                                               PATCH  /api/results  edit marks      │
  │   /teacher/      All-grades results (app)     DELETE /api/results  delete          │
  │                                               POST   /api/login    check the code  │
  │                                               GET/POST /api/push   notifications   │
@@ -36,7 +36,7 @@ Reading, editing or deleting results needs the teacher code. Configure a strong 
 
 Each grade has one fixed paper and a 30-minute timer. Students can review their current answers with **View my exam paper**, return to any question, and submit **after 20 minutes** (during the final 10 minutes). The exam submits automatically when time runs out. The paper review is an on-screen preview, not a downloadable PDF.
 
-There is **only one exam: the official exam**. The revision sites (`/revision/`) have the animated lessons only, with no practice exams. On the teacher page, results saved before this update are hidden (a **Show** link lists them).
+There is **only one exam for each grade: the official exam** (no Exam A / Exam B, no revision site). Old `/revision/` links go to the exam home. On the teacher page, results saved before this update are hidden (a **Show** link lists them).
 
 ## Teacher app on your phone + instant notifications
 
@@ -54,7 +54,7 @@ A retry of the same result never sends a second notification.
 ## Deploy (about 10 minutes)
 
 ### 1. Put the project on GitHub
-Create a repository (private is fine) and upload **everything in this folder** (`api/`, `exam/`, `revision/`, `teacher/`, `index.html`, `favicon.svg`, `package.json`, `vercel.json`).
+Create a repository (private is fine) and upload **everything in this folder** (`api/`, `exam/`, `teacher/`, `index.html`, `favicon.svg`, `package.json`, `vercel.json`).
 
 ### 2. Create the project on Vercel
 1. vercel.com → **Add New → Project** → import the repository.
@@ -74,7 +74,6 @@ Create a repository (private is fine) and upload **everything in this folder** (
 |---|---|
 | Exam home (students) | `https://YOUR-SITE.vercel.app/` |
 | Grade exams | `/exam/8/` · `/exam/9/` · `/exam/10/` · `/exam/11/` · `/exam/12/` |
-| Revision home | `/revision/` |
 | **Teacher: all results** | `/teacher/` (your configured teacher code) |
 
 ### 5. Test before the exam
