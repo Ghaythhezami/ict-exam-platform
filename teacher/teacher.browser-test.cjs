@@ -1,0 +1,70 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace(/<script src="https:[^"]+" defer><\/script>/g, '');
+const row = (o) => ({ grade: 9, ex: 'O', cls: '9A', name: 'Ali Ahmed', total: 16, sm: 5, st: 4, so: 3, sp: 4, exits: 0, away: 0, fast: 0, src: 'auto', edited: false, total20: 20, at: '20/12/2026, 10:42:00', ts: 1, ...o, id: '9|' + (o.id || o.name || 'Ali Ahmed') });
+
+function open({ storage = {}, rows }) {
+  const errors = [], intervals = [];
+  const vc = new VirtualConsole(); vc.on('jsdomError', e => errors.push(e));
+  const dom = new JSDOM(html, {
+    url: 'https://ict.example/teacher/', runScripts: 'dangerously', virtualConsole: vc, pretendToBeVisual: true,
+    beforeParse(w) {
+      for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
+      w.matchMedia = () => ({ matches: false });
+      w.Element.prototype.scrollIntoView = () => {};
+      w.setInterval = fn => { intervals.push(fn); return intervals.length };
+      w.fetch = async (url, init = {}) => {
+        const u = String(url);
+        if (u === '/api/login') return { ok: true, status: 200, json: async () => ({ ok: JSON.parse(init.body).code === '4321' }) };
+        if (u.startsWith('/api/results')) return init.headers['x-teacher-code'] === '4321' ? { ok: true, status: 200, json: async () => rows() } : { ok: false, status: 401, json: async () => ({}) };
+        if (u === '/api/push') return { ok: true, status: 200, json: async () => ({ enabled: true, publicKey: 'x' }) };
+        throw new Error('unexpected fetch ' + u);
+      };
+    }
+  });
+  const tick = () => new Promise(r => setTimeout(r, 20));
+  return { dom, doc: dom.window.document, errors, tick, poll: async () => { intervals.forEach(fn => fn()); await tick() } };
+}
+
+test('teacher signs in once and stays signed in; new official results pop up', async () => {
+  let data = [row({}), row({ name: 'Sara', ex: 'A', id: 'Sara-practice', total20: 5, total: 4 })];
+  const first = open({ rows: () => data });
+  await first.tick();
+  const code = first.doc.querySelector('input[type=password]');
+  assert.ok(code, 'login screen first');
+  code.value = '4321';
+  first.doc.querySelector('.login .btn').click();
+  await first.tick(); await first.tick();
+  assert.equal(first.dom.window.localStorage.getItem('ict_tc'), '4321', 'code kept after the app is closed');
+  const cells = [...first.doc.querySelectorAll('#tbl tr')].map(r => r.textContent);
+  assert.ok(cells.some(t => t.includes('Ali Ahmed') && t.includes('Official')));
+  assert.ok(cells.some(t => t.includes('Sara') && t.includes('Revision A')));
+  first.dom.window.close();
+
+  // Reopening the app goes straight to the results.
+  const again = open({ storage: { ict_tc: '4321' }, rows: () => data });
+  await again.tick(); await again.tick();
+  assert.equal(again.doc.querySelector('input[type=password]'), null);
+  assert.equal(again.doc.querySelectorAll('#tbl tr[data-id]').length, 2);
+  assert.equal(again.doc.querySelectorAll('.toast').length, 0, 'no pop-up for results already there');
+
+  data = [row({ name: 'Omar Ali', cls: '9B', total20: 13.75, total: 11, ts: 2 }), ...data];
+  await again.poll();
+  const card = again.doc.querySelector('.toast');
+  assert.ok(card, 'a new official result shows a card');
+  assert.match(card.textContent, /Omar Ali/);
+  assert.match(card.textContent, /Grade 9 · 9B/);
+  assert.match(card.textContent, /13\.75\/20/);
+  assert.ok(again.doc.querySelector('tr.hl'), 'and highlights the row');
+
+  [...again.doc.querySelectorAll('.seg button')].find(b => b.textContent === 'Official').click();
+  assert.equal(again.doc.querySelectorAll('#tbl tr[data-id]').length, 2);
+  again.doc.querySelector('#out').click();
+  assert.equal(again.dom.window.localStorage.getItem('ict_tc'), null, 'Lock signs out');
+  assert.deepEqual(again.errors.map(String), []);
+  again.dom.window.close();
+});

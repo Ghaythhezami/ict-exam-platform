@@ -13,8 +13,9 @@
  │   /              Exam home                    POST   /api/results  save a result   │
  │   /exam/8…12     Exam-only sites              GET    /api/results  list (teacher)  │
  │   /revision/     Revision home + 5 sites      PATCH  /api/results  edit marks      │
- │   /teacher/      All-grades results           DELETE /api/results  delete          │
+ │   /teacher/      All-grades results (app)     DELETE /api/results  delete          │
  │                                               POST   /api/login    check the code  │
+ │                                               GET/POST /api/push   notifications   │
  └──────────────────────────────────────────────────────┬─────────────────────────────┘
                                                         │ SQL (TLS)
                                                         ▼
@@ -29,7 +30,26 @@ Why this is "24/7" for free:
 
 On submit, the student's page sends the signed result to `/api/results`, which saves it in Neon. The teacher page refreshes every 5 seconds. If the internet drops, the result is kept on that computer and sent automatically when the connection comes back.
 
-Security: results are signed (a student can't send a fake mark). Reading, editing or deleting results needs the teacher code, which lives only in Vercel's settings, never inside the pages.
+Reading, editing or deleting results needs the teacher code. Configure a strong `TEACHER_CODE` in Vercel; do not use the example default. The exam timer, answers, and scoring run in the student's browser, so they are not a tamper-proof exam system.
+
+## Official exam
+
+Each grade has one fixed paper and a 30-minute timer. Students can review their current answers with **View my exam paper**, return to any question, and submit **after 20 minutes** (during the final 10 minutes). The exam submits automatically when time runs out. The paper review is an on-screen preview, not a downloadable PDF.
+
+Official exam results are saved as exam **"Official"**. Practice exams on the revision sites are saved separately as **"Revision A/B"**, so a practice exam taken later can never overwrite a student's official mark. The teacher page can filter by exam type.
+
+## Teacher app on your phone + instant notifications
+
+`/teacher/` is an installable app (PWA). Sign in once with the teacher code: you stay signed in on that device until you press **Lock** (or change `TEACHER_CODE` in Vercel, which signs out every device and stops their notifications).
+
+Each time a student submits the **official exam**, every device that turned notifications on gets one, even when the app is closed, for example:
+> 🏆 Ali Ahmed got 20/20 · From Grade 9 · 9A · at 10:42 · MCQ 5/5 · T/F 4/4 · Opinion 3/3 · Practical 4/4
+
+A retry of the same result never sends a second notification. Practice (revision) exams do not notify.
+
+- **Android (Chrome):** open `https://YOUR-SITE.vercel.app/teacher/` → **Install** (or ⋮ → *Add to Home screen*) → open the app → sign in → **Turn on** notifications.
+- **iPhone (iOS 16.4+):** open the link in Safari → Share → **Add to Home Screen** → open *ICT Results* from the Home Screen → sign in → **Turn on**. (On iPhone, notifications only work in the installed app.)
+- Tap 🔔 in the app to send yourself a **test** notification or turn them off.
 
 ## Deploy (about 10 minutes)
 
@@ -42,9 +62,10 @@ Create a repository (private is fine) and upload **everything in this folder** (
 3. Click **Deploy**.
 
 ### 3. Add the Neon database (from inside Vercel)
-1. Vercel project → **Storage** → **Create Database** → **Neon** (free) → region close to you (e.g. Frankfurt) → **Connect** to the project. Vercel adds `DATABASE_URL` for you.
+1. Install Neon from the Vercel Marketplace, create a database, and connect it to the project. Vercel adds `DATABASE_URL` for you.
    *(Or create a project on neon.tech, copy the **pooled** connection string, and add it as `DATABASE_URL` in Vercel → Settings → Environment Variables.)*
-2. Vercel → **Settings → Environment Variables** → add `TEACHER_CODE` = `7724`.
+2. Vercel → **Settings → Environment Variables** → add `TEACHER_CODE` with a strong private value.
+   For notifications also add `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY` and `VAPID_SUBJECT` (`mailto:your-email`). Make a key pair with `npx web-push generate-vapid-keys`; keep the private key only in Vercel.
 3. **Deployments → ⋯ → Redeploy** so the variables are used.
 4. Check: open `https://YOUR-SITE.vercel.app/api/health` → `{"ok":true}`.
 
@@ -54,11 +75,11 @@ Create a repository (private is fine) and upload **everything in this folder** (
 | Exam home (students) | `https://YOUR-SITE.vercel.app/` |
 | Grade exams | `/exam/8/` · `/exam/9/` · `/exam/10/` · `/exam/11/` · `/exam/12/` |
 | Revision home | `/revision/` |
-| **Teacher: all results** | `/teacher/` (code 7724) |
+| **Teacher: all results** | `/teacher/` (your configured teacher code) |
 
 ### 5. Test before the exam
 1. Open `/exam/9/`, join as "Test", finish and submit → **"✅ Your result was sent to Mr Ghayth."**
-2. Open `/teacher/` → code `7724` → the row is there.
+2. Open `/teacher/` → enter your configured teacher code → the row is there.
 3. Click ✎ to change a mark, then **Download PDF**. Delete the test row with ✕.
 
 ## Marks out of 20
@@ -66,11 +87,11 @@ Create a repository (private is fine) and upload **everything in this folder** (
 - The total is converted to **/20** everywhere (student result screen, teacher page, CSV, PDF): total ÷ 16 × 20. Example: 11 / 16 → 13.75 / 20.
 
 ## Teacher page (`/teacher/`)
-- All grades in one table, filters by grade, class, Exam A/B and name. Refreshes by itself every 5 seconds.
+- All grades in one table, filtered by grade, class and name. Refreshes by itself every 5 seconds.
 - **✎ Edit marks:** change MCQ, True/False, Opinion and Practical (steps of 0.25). The new /20 total is shown before you save. Edited rows show an "edited" tag, and a student re-submitting can't overwrite your mark.
-- **📄 Download PDF:** the results you are filtering (e.g. Grade 9 · 9A · Exam A), sorted by grade, class and name, with the average. Names in Arabic letters open a print window instead: choose **Save as PDF**.
+- **📄 Download PDF:** the results you are filtering (e.g. Grade 9 · 9A), sorted by grade, class and name, with the average. Names in Arabic letters open a print window instead: choose **Save as PDF**.
 - **⬇ CSV** for Excel (raw /16 and converted /20).
 
 ## Marking
 - **Opinion (3 marks):** one clear sentence is enough for full marks. Very short answers (1–2 words) get 1 mark; empty gets 0.
-- **Practical (4 marks):** small mistakes are accepted (capitals, spaces, typos in headers, formulas in any order, most rows right, any heading level in Word, any button in HTML…). The **"Watch how"** demo stays available in the practical question.
+- **Practical (4 marks):** small mistakes are accepted (capitals, spaces, typos in headers, formulas in any order, most rows right, any heading level in Word, any button in HTML…). Each practical question includes a step-by-step hint tailored to its task, with placeholders for the student's values.

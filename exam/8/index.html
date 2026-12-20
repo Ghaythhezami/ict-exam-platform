@@ -7,7 +7,7 @@
 </head>
 <body>
 <title>ICT exam grade 8</title>
-<meta name="claude:search" content="A classroom revision app for Grade 8 ICT on data models and predictions: distance equals speed times time, patterns, trends, the Excel SORT and TAKE functions, and trendlines with forecasts. Students join with their class and name, play with seven colourful animated lessons, then take two timed 25-minute practice exams with a working spreadsheet and line chart. Works like a quiz platform or exam simulator with a teacher panel. The exam unlocks after 10 minutes of practice and runs in full screen.">
+<meta name="claude:search" content="A classroom revision app for Grade 8 ICT on data models and predictions: distance equals speed times time, patterns, trends, the Excel SORT and TAKE functions, and trendlines with forecasts. Students join with their class and name, play with seven colourful animated lessons, then take one timed 30-minute official exam with a working spreadsheet and line chart. Works like a quiz platform or exam simulator with a teacher panel. The exam unlocks after 10 minutes of practice and runs in full screen.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -349,6 +349,9 @@ tr:nth-child(even) td{background:#F5FBF8}
 
 <div id="app"><div class="center"><p class="mut">Loading ICT revision…</p></div></div>
 
+<link rel="stylesheet" href="/exam/official-exam.css">
+<script src="/exam/practical-hints.js"></script>
+<script src="/exam/official-exam.js"></script>
 <script>
 {
 /* ================= helpers ================= */
@@ -362,9 +365,9 @@ const range=n=>[...Array(n).keys()];
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const examCode=()=>String(1000+h('ict8|'+today())%9000);
-const TEACHER=null,DUR=25*60*1000,CLASSES=['8A','8B'];
+const TEACHER=null,DUR=30*60*1000,CLASSES=['8A','8B'];
 const COLORS=['#FF6B6B','#3D9BF5','#8B6CFF','#F2A10F','#1F8A6A','#E2558F','#14594A'];
-const LS='ict8_exam_v1';
+const LS='ict8_official_exam_v1';
 let S={},V={screen:'join'},timers=[],tick=null;
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
@@ -418,8 +421,8 @@ function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){cons
 /* ---- exam gate: unlocks after 10 minutes of practice ---- */
 function renderGate(){
  document.documentElement.style.setProperty('--ac','#F2A10F');const A=S.exams&&S.exams.A;const p=Math.min(PRACTICE,S.practice||0),ok=pracOk();
- app.innerHTML=topBar()+`<div class="center"><div class="card gatebox">${ok?`<div style="font-size:56px">🎉</div><h2 style="font-size:34px;color:var(--g)">Exam unlocked!</h2><p class="mut" style="font-size:17px">You practised for 10 minutes. <b>Exam A</b> lasts 25 minutes and opens in <b>full screen</b>. Read every question carefully: there is no prize for finishing first.</p>
-  <button class="btn sun" id="gs" style="width:100%;font-size:18px;margin-top:6px">▶ Go to Exam A</button>`:
+ app.innerHTML=topBar()+`<div class="center"><div class="card gatebox">${ok?`<div style="font-size:56px">🎉</div><h2 style="font-size:34px;color:var(--g)">Exam unlocked!</h2><p class="mut" style="font-size:17px">The <b>official exam</b> lasts 30 minutes and opens in <b>full screen</b>. Read every question carefully: there is no prize for finishing first.</p>
+  <button class="btn sun" id="gs" style="width:100%;font-size:18px;margin-top:6px">▶ Go to the exam</button>`:
   `<h2 style="font-size:32px;color:var(--g)">Practise first!</h2><div class="gring"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="none" stroke="#FFF1D0" stroke-width="16"/><circle cx="85" cy="85" r="72" fill="none" stroke="#F2A10F" stroke-width="16" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="${452.4*(1-p/PRACTICE)}"/></svg><div><span>${fmtT(p)}<small>of 10:00</small></span></div></div>
   <p style="font-size:17px">Practise <b>at least 10 minutes</b> in the lessons, then the exam unlocks and you can take it. You need <b>${Math.ceil((PRACTICE-p)/60)} more minute${Math.ceil((PRACTICE-p)/60)>1?'s':''}</b>.</p><p class="mut" style="font-size:14px">Time counts while you read and use the demos (not when the page is left idle).</p>
   <button class="btn" id="gb" style="width:100%;font-size:17px">📚 Back to the lessons</button>
@@ -446,16 +449,16 @@ function examGuards(E){examGuardsOff();
  if(document.fullscreenElement)E.fsOK=true;else if(E.fsOK)lock()}
 function slowDown(icon,title,msg,secs,after){const d=document.createElement('div');d.className='slow';d.innerHTML=`<div class="card"><div class="turtle">${icon}</div><h3 style="font-size:24px;margin:6px 0">${esc(title)}</h3><p>${esc(msg)}</p><div class="bar3"><i></i></div><button class="btn" disabled>Wait ${secs}s</button></div>`;
  document.body.append(d);const b=d.querySelector('button'),bar=d.querySelector('.bar3 i');let t=0;const iv=setInterval(()=>{t+=.1;bar.style.width=Math.min(100,t/secs*100)+'%';if(t>=secs){clearInterval(iv);b.disabled=false;b.textContent='I will take my time ✓'}else b.textContent=`Wait ${Math.ceil(secs-t)}s`},100);b.onclick=()=>{d.remove();after&&after()}}
-const MINT={1:8,2:6,3:40,4:0};
+const MINT={1:0,2:0,3:0,4:0};
 function qHook(E,it,qa){E.tq=E.tq||{};const k=it.k,need=MINT[it.sec]*1000,t0=Date.now(),base=E.tq[k]||0;clearInterval(GX.qt);
  const qn=$('#qn',qa),label=qn?qn.textContent:'';
  const tickQ=()=>{const spent=base+Date.now()-t0;E.tq[k]=spent;const left=Math.ceil((need-spent)/1000);const nav=$('#nav');
   if(left>0){qn.disabled=true;qn.classList.add('qn-wait');qn.textContent=`⏳ Think… ${left}s`;nav&&nav.classList.add('lockd')}else{qn.disabled=false;qn.classList.remove('qn-wait');qn.textContent=label;nav&&nav.classList.remove('lockd');clearInterval(GX.qt)}};
  if(qn&&need>base){tickQ();GX.qt=setInterval(()=>{if(!document.body.contains(qn)){clearInterval(GX.qt);return}tickQ()},250)}
  $$('.opt',qa).forEach(b=>b.addEventListener('click',()=>{const spent=base+Date.now()-t0;E.fastW=E.fastW||{};if(spent<3500&&!E.fastW[k]){E.fastW[k]=1;E.fast=(E.fast||0)+1;save();
-  slowDown('🐢','Slow down!',E.fast>=3?`You have answered ${E.fast} questions in under 4 seconds. Read the whole question and every option before you choose.`:'You answered in less than 4 seconds. Read the question again and check every option before you decide.',E.fast>=3?10:5)}}));
- if(it.sec===4&&typeof DEMO!=='undefined'){const w=document.createElement('button');w.className='watch';w.type='button';w.innerHTML='<i>▶</i><span><b>Watch how to solve a task like this</b><small>An animated demo with different example data</small></span>';w.onclick=openDemo;const h=$('.hint',qa);(h||$('h2',qa)).before(w)}}
-function earlyGuard(E,cont){const left=E.startedAt+DUR-Date.now();if(left>10*60000&&!GX.early){GX.early=1;const m=Math.floor(left/60000);slowDown('⏰',`You still have ${m} minutes!`,'Use this time to check every answer, especially the opinion and the practical question. Rushing costs marks.',10,cont);return true}return false}
+ }}));
+ if(it.sec===4){const w=document.createElement('button');w.className='watch';w.type='button';w.innerHTML='<i>▶</i><span><b>Show a hint for this question</b><small>Step-by-step guidance with placeholders</small></span>';w.onclick=()=>openPracticalDemo(8,E.pr);const h=$('.hint',qa);(h||$('h2',qa)).before(w)}}
+function earlyGuard(E){if(!officialExam.canSubmit(E.startedAt,Date.now())){toast('You can submit after 20 minutes, when 10 minutes remain. You can review and change your answers until then.');return true}return false}
 const integ=E=>`<p class="integ mut">Full-screen exits: <b>${E.exits||0}</b> · Left the page: <b>${E.away||0}</b> · Very fast answers: <b>${E.fast||0}</b></p>`;
 
 /* ---- animated "how to solve" demo ---- */
@@ -512,7 +515,7 @@ async function mountResults(){
     const cls=CLASSES.find(k=>resultCode(n,k,mm[1],+mm[2])===c);
     if(!cls){m.className='msg bad';m.textContent='✖ Not valid. Check the spelling of the name, or the code may be from another day.';return}
     const old=RROWS.find(x=>resId(x)===resId({ex:mm[1],cls,name:n}));const r=old&&old.total===+mm[2]?old:{ex:mm[1],total:+mm[2],cls,name:n,src:'code'};
-    const st=await saveRes(r);m.className='msg '+(st==='ok'||st==='local'?'good':'bad');m.textContent=st==='ok'?`✓ Saved: ${n} · ${cls} · Exam ${mm[1]} · ${to20(+mm[2])} / 20`:st==='local'?`✓ Valid and saved on this device only: ${n} · ${cls} · ${to20(+mm[2])} / 20`:'Could not save. Check the internet connection and try again.';if(st==='ok'||st==='local'){$('#vn').value='';$('#vc').value=''}}}
+    const st=await saveRes(r);m.className='msg '+(st==='ok'||st==='local'?'good':'bad');m.textContent=st==='ok'?`✓ Saved: ${n} · ${cls} · ${to20(+mm[2])} / 20`:st==='local'?`✓ Valid and saved on this device only: ${n} · ${cls} · ${to20(+mm[2])} / 20`:'Could not save. Check the internet connection and try again.';if(st==='ok'||st==='local'){$('#vn').value='';$('#vc').value=''}}}
  }
  const db=await getDB();const msg=$('#rmsg');
  if(!db){msg.hidden=false;msg.className='rmsg msg warn';msg.textContent='Results could not be loaded. Check the internet connection.';try{RROWS=JSON.parse(localStorage.getItem(LS+'_results')||'[]')}catch(e){RROWS=[]}drawRes()}
@@ -521,9 +524,9 @@ async function mountResults(){
  else drawRes();
  if(pendingR){const r=parseRes(pendingR);pendingR=null;msg.hidden=false;
   if(!r){msg.className='rmsg msg bad';msg.textContent='✖ This QR code is not valid.'}
-  else{const st=await saveRes(r);msg.className='rmsg msg '+(st==='ok'||st==='local'?'good':'bad');msg.textContent=st==='ok'?`✓ Scanned and saved: ${r.name} · ${r.cls} · Exam ${r.ex} · ${to20(r.total)} / 20`:st==='local'?`✓ Scanned: ${r.name} · ${to20(r.total)} / 20 (saved on this device only)`:'Could not save this result. Check the internet connection and try again.'}}}
+  else{const st=await saveRes(r);msg.className='rmsg msg '+(st==='ok'||st==='local'?'good':'bad');msg.textContent=st==='ok'?`✓ Scanned and saved: ${r.name} · ${r.cls} · ${to20(r.total)} / 20`:st==='local'?`✓ Scanned: ${r.name} · ${to20(r.total)} / 20 (saved on this device only)`:'Could not save this result. Check the internet connection and try again.'}}}
 function drawRes(){const box=$('#rtbl');if(!box)return;
- const fc=$('#rfc'),fe=$('#rfe');fc.innerHTML=['all',...CLASSES].map(c=>`<button data-c="${c}" class="${RFILT.c===c?'on':''}">${c==='all'?'All classes':c}</button>`).join('');fe.innerHTML=['all','A','B'].map(c=>`<button data-e="${c}" class="${RFILT.e===c?'on':''}">${c==='all'?'Both exams':'Exam '+c}</button>`).join('');
+ const fc=$('#rfc'),fe=$('#rfe');fc.innerHTML=['all',...CLASSES].map(c=>`<button data-c="${c}" class="${RFILT.c===c?'on':''}">${c==='all'?'All classes':c}</button>`).join('');fe.innerHTML='';
  $$('button',fc).forEach(b=>b.onclick=()=>{RFILT.c=b.dataset.c;drawRes()});$$('button',fe).forEach(b=>b.onclick=()=>{RFILT.e=b.dataset.e;drawRes()});
  const rows=RROWS.filter(r=>(RFILT.c==='all'||r.cls===RFILT.c)&&(RFILT.e==='all'||r.ex===RFILT.e)).sort((a,b)=>b.total-a.total||String(a.name).localeCompare(b.name));
  const avg=a=>a.length?Math.round(a.reduce((s,r)=>s+r.total,0)/a.length/16*100):0;
@@ -531,9 +534,9 @@ function drawRes(){const box=$('#rtbl');if(!box)return;
  $('#rbars').innerHTML=CLASSES.map(c=>{const a=RROWS.filter(r=>r.cls===c&&(RFILT.e==='all'||r.ex===RFILT.e));const v=avg(a);return `<div class="rbar"><span>${c}</span><div><i style="width:${v}%"></i></div><b>${a.length?v+'%':'—'}</b><small>${a.length} result${a.length===1?'':'s'}</small></div>`}).join('');
  if(!rows.length){box.innerHTML='<p class="mut" style="text-align:center;padding:18px 0">No results yet. They appear here automatically when students submit.</p>';return}
  const cell=v=>v==null||v===''?'<span class="mut">–</span>':esc(v);
- box.innerHTML=`<table><thead><tr><th>Name</th><th>Class</th><th>Exam</th><th>MCQ</th><th>T/F</th><th>Opinion</th><th>Practical</th><th>Total</th><th>Exits</th><th>Left page</th><th>Fast</th><th>Saved</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Class">${esc(r.cls)}</td><td data-l="Exam">${esc(r.ex)}</td><td data-l="MCQ">${cell(r.sm)}</td><td data-l="T/F">${cell(r.st)}</td><td data-l="Opinion">${cell(r.so)}</td><td data-l="Practical">${cell(r.sp)}</td><td data-l="Total"><span class="tot" style="--p:${Math.round(r.total/16*100)}%">${to20(r.total)} / 20</span></td><td data-l="Exits" class="${r.exits?'warnc':''}">${cell(r.exits)}</td><td data-l="Left page" class="${r.away?'warnc':''}">${cell(r.away)}</td><td data-l="Fast" class="${r.fast>=3?'warnc':''}">${cell(r.fast)}</td><td data-l="Saved" class="mut" style="font-size:12.5px">${esc(r.at||'')}</td><td><button class="rdel" data-i="${i}" title="Delete this result">✕</button></td></tr>`).join('')}</tbody></table>`;
+ box.innerHTML=`<table><thead><tr><th>Name</th><th>Class</th><th>MCQ</th><th>T/F</th><th>Opinion</th><th>Practical</th><th>Total</th><th>Exits</th><th>Left page</th><th>Fast</th><th>Saved</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Class">${esc(r.cls)}</td><td data-l="MCQ">${cell(r.sm)}</td><td data-l="T/F">${cell(r.st)}</td><td data-l="Opinion">${cell(r.so)}</td><td data-l="Practical">${cell(r.sp)}</td><td data-l="Total"><span class="tot" style="--p:${Math.round(r.total/16*100)}%">${to20(r.total)} / 20</span></td><td data-l="Exits" class="${r.exits?'warnc':''}">${cell(r.exits)}</td><td data-l="Left page" class="${r.away?'warnc':''}">${cell(r.away)}</td><td data-l="Fast" class="${r.fast>=3?'warnc':''}">${cell(r.fast)}</td><td data-l="Saved" class="mut" style="font-size:12.5px">${esc(r.at||'')}</td><td><button class="rdel" data-i="${i}" title="Delete this result">✕</button></td></tr>`).join('')}</tbody></table>`;
  $$('.rdel',box).forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.i];if(b.dataset.sure){delRes(r)}else{b.dataset.sure=1;b.textContent='Delete?';setTimeout(()=>{if(document.body.contains(b)){delete b.dataset.sure;b.textContent='✕'}},3000)}})}
-async function dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Name','Class','Exam','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (20)','Full-screen exits','Left page','Fast answers','Saved'],...RROWS.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||b.total-a.total).map(r=>[r.name,r.cls,r.ex,r.sm,r.st,r.so,r.sp,to20(r.total),r.exits,r.away,r.fast,r.at])];
+async function dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Name','Class','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (20)','Full-screen exits','Left page','Fast answers','Saved'],...RROWS.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||b.total-a.total).map(r=>[r.name,r.cls,r.sm,r.st,r.so,r.sp,to20(r.total),r.exits,r.away,r.fast,r.at])];
  const csv=rows.map(r=>r.map(q).join(',')).join('\n');let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
  if(dl){try{await dl.save({filename:GRADE_NAME+' ICT results.csv',data:csv});return}catch(e){if(e&&e.code==='declined')return}}
  const m=document.createElement('div');m.className='slow';m.innerHTML=`<div class="card" style="max-width:640px;text-align:left"><h3 style="font-size:22px">Copy your results</h3><p class="mut">Downloading is not available here. Select all the text below, copy it, and paste it into Excel.</p><textarea class="field" rows="10" style="font:13px ui-monospace,monospace"></textarea><button class="btn" style="margin-top:10px">Close</button></div>`;$('textarea',m).value=csv;$('button',m).onclick=()=>m.remove();document.body.append(m);$('textarea',m).select()}
@@ -921,11 +924,11 @@ const DEMO={title:'How to solve: data model + line chart in Excel',
 /* ================= exams ================= */
 function buildExams(){
  if(S.exams&&S.exams.A)return;if(!S.salt)S.salt=Math.floor(Math.random()*1e9);
- const r=rng(h(S.name+'|'+S.cls+'|'+S.salt));
+ const r=rng(h('official-grade-8-v1'));
  const m=shuf(range(MCQ.length),r),t=shuf(range(TF.length),r),o=shuf(range(OPN.length),r);
  const pr=n=>range(n).map(()=>[ri(r,2,9),ri(r,2,9)]);
  const mk=(ms,ts,op,rows)=>({mcq:ms.map(i=>({i,perm:shuf([0,1,2,3],r)})),tf:ts,op,pr:{rows},ans:{sheet:{}},flags:{},startedAt:null,submittedAt:null});
- S.exams={A:mk(m.slice(0,5),t.slice(0,4),o[0],pr(3)),B:mk(m.slice(5,10),t.slice(4,8),o[1],pr(4))};save();
+ S.exams={A:mk(m.slice(0,5),t.slice(0,4),o[0],pr(3))};save();
 }
 const items=E=>[...E.mcq.map((_,i)=>({k:'m'+i,sec:1,n:i+1})),...E.tf.map((_,i)=>({k:'t'+i,sec:2,n:i+1})),{k:'op',sec:3,n:1},{k:'pr',sec:4,n:1}];
 const answered=(E,k)=>k==='op'?((E.ans.op||'').trim().split(/\s+/).filter(Boolean).length>=8):k==='pr'?Object.keys(E.ans.sheet||{}).filter(x=>x[0]!=='_'&&String(E.ans.sheet[x]).trim()).length>=4:E.ans[k]!=null;
@@ -959,7 +962,7 @@ function heroSvg(){const r=rng(5);let dots='';for(let i=0;i<40;i++)dots+=`<circl
  <rect x="330" y="440" width="190" height="56" rx="14" fill="#F2A10F"/><text x="425" y="476" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#3A2A00">=TAKE()</text></g></svg>`}
 function renderJoin(){
  app.innerHTML=`<div class="join"><div class="hero">${heroSvg()}<h1>Welcome Grade 8 to<br>the ICT Exam</h1><p>with <b>Mr Ghayth KHEZAMI</b> · From Data Models to Predictions</p></div>
- <form class="jform" id="jf"><h2 style="font-size:34px;color:var(--g)">Join the exam</h2><p class="mut" style="margin:6px 0 0">Two 25-minute exams (A then B) in full screen. Your result is saved when you submit.</p>
+ <form class="jform" id="jf"><h2 style="font-size:34px;color:var(--g)">Join the exam</h2><p class="mut" style="margin:6px 0 0">One 30-minute official exam in full screen. Your result is saved when you submit.</p>
  <div class="lbl">1 · Choose your class</div><div class="cls">${CLASSES.map(c=>`<button type="button" data-c="${c}" aria-pressed="${S.cls===c}">${c}</button>`).join('')}</div>
  <div class="lbl">2 · Your full name</div><input class="field" id="jn" maxlength="40" placeholder="e.g. Ali Ahmed" autocomplete="off">
  <p id="je" style="color:#C62828;font-weight:700;min-height:24px;margin:8px 0"></p><button class="btn" style="width:100%;font-size:18px">Join →</button>
@@ -973,9 +976,9 @@ function renderJoin(){
   if(S.name!==n||S.cls!==cls)S={name:n,cls,salt:Math.floor(Math.random()*1e9),exams:{},seen:{}};save();resume()};
 }
 function resume(){
- for(const k of['A','B']){const E=S.exams&&S.exams[k];if(E&&E.startedAt&&!E.submittedAt){V.ex=k;V.q=0;return go(Date.now()-E.startedAt>=DUR?'result':'exam')}}
- if(S.exams&&S.exams.B&&S.exams.B.submittedAt)return go('result',{ex:'B'});
- if(S.exams&&S.exams.A&&S.exams.A.submittedAt)return go('result',{ex:'A'});
+ const E=S.exams&&S.exams.A;
+ if(E&&E.startedAt&&!E.submittedAt){V.ex='A';V.q=0;return go(Date.now()-E.startedAt>=DUR?'result':'exam')}
+ if(E&&E.submittedAt)return go('result',{ex:'A'});
  buildExams();go('cover',{ex:'A'});
 }
 function topBar(){const seen=S.seen||{};
@@ -1008,7 +1011,7 @@ function renderGateOld(){
  document.documentElement.style.setProperty('--ac','#F2A10F');const A=S.exams&&S.exams.A;
  app.innerHTML=topBar()+`<div class="center"><form class="card" id="gf" style="max-width:460px;width:100%;padding:32px;text-align:center">
  <div style="font-size:54px">📝</div><h2 style="font-size:32px;color:var(--g)">Exam preparation</h2>
- <p class="mut">Ask Mr Ghayth for today's <b>exam code</b>, then type it here to start <b>Exam A</b> (25 minutes).</p>
+ <p class="mut">Ask Mr Ghayth for today's <b>exam code</b>, then type it here to start the official exam (30 minutes).</p>
  <div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div>
  <p id="ge" style="color:#C62828;font-weight:700;min-height:24px;margin:0 0 10px"></p><button class="btn sun" style="width:100%">Unlock exam</button>
  ${A&&A.submittedAt?`<button type="button" class="btn ghost" id="seer" style="width:100%;margin-top:10px">See my results</button>`:''}</form></div>`;
@@ -1027,9 +1030,9 @@ function renderTeacherOld(){
  if(!V.teacher)return go('tlogin');document.documentElement.style.setProperty('--ac','#14594A');
  app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Teacher Panel<div class="mut" style="font-size:13px;font-weight:600">Grade 8 · From Data Models to Predictions</div></div></div><div style="margin-left:auto" class="row"><span class="chip">Mr Ghayth</span><button class="btn sm ghost" id="lo">Lock panel</button></div></div>
  <main class="tp wrap">
- <section class="card"><h3 style="font-size:24px">Teacher unlock code</h3><p class="mut" style="margin:4px 0 12px">Exam A unlocks after a student practises for <b>10 minutes</b>. To unlock it early, type this code on the student’s exam screen (Teacher: unlock now). It changes every day.</p>
+ <section class="card"><h3 style="font-size:24px">Teacher unlock code</h3><p class="mut" style="margin:4px 0 12px">The official exam is available from the student join screen.</p>
  <div class="code4" id="ec">••••</div><div class="row" style="margin-top:14px"><button class="btn sun" id="rv">👁 Show code</button></div>
- <div class="hint" style="margin-top:16px">Each exam lasts <b>25 minutes</b> and keeps running even if a student refreshes. Exam B unlocks after Exam A. Every student gets different questions, a different order, and different numbers in the spreadsheet task.</div></section>
+ <div class="hint" style="margin-top:16px">The official exam lasts <b>30 minutes</b> and keeps running if a student refreshes. Students can submit after 20 minutes (during the final 10 minutes).</div></section>
  <section class="card"><h3 style="font-size:24px">Check a result</h3><p class="mut" style="margin:4px 0 12px">Each student's results screen shows a result code. Type their name and code to confirm the score is real.</p>
  <form id="vf"><input class="field" id="vn" placeholder="Student full name" autocomplete="off" style="margin-bottom:10px"><input class="field mono" id="vc" placeholder="Result code, e.g. A13-7KQ2" autocomplete="off" style="margin-bottom:10px;text-transform:uppercase"><button class="btn" style="width:100%">Verify</button></form>
  <div class="msg" id="vm" style="margin-top:12px">Codes are valid on the day of the exam.</div></section>
@@ -1041,26 +1044,27 @@ function renderTeacherOld(){
  $('#vf').onsubmit=e=>{e.preventDefault();const n=$('#vn').value.trim().replace(/\s+/g,' '),c=$('#vc').value.trim().toUpperCase(),m=$('#vm');const mm=/^([AB])(\d{2})-([0-9A-Z]{4})$/.exec(c);
   if(!n||!mm){m.className='msg warn';m.textContent='Type the full name and a code like A13-7KQ2.';return}
   const cls=CLASSES.find(k=>resultCode(n,k,mm[1],+mm[2])===c);
-  if(cls){m.className='msg good';m.textContent=`✓ Valid: ${n} · ${cls} · Exam ${mm[1]} · ${+(+mm[2]*20/16).toFixed(2)} / 20`}else{m.className='msg bad';m.textContent='✖ Not valid. Check the spelling of the name, or the code may be from another day.'}};
+  if(cls){m.className='msg good';m.textContent=`✓ Valid: ${n} · ${cls} · ${+(+mm[2]*20/16).toFixed(2)} / 20`}else{m.className='msg bad';m.textContent='✖ Not valid. Check the spelling of the name, or the code may be from another day.'}};
 }
 function renderCover(){
  const ex=V.ex,E=S.exams[ex];document.documentElement.style.setProperty('--ac','#F2A10F');
- app.innerHTML=topBar()+`<main class="wrap"><div class="card cover"><div class="hd"><div>Student name<b>${esc(S.name)}</b></div><div>Grade / Class<b>8 · ${esc(S.cls)}</b></div><div>Subject<b>ICT · Exam ${ex}</b></div><div>Duration<b>25 minutes</b></div><div>Total mark<b>20</b></div><div>Paper<b>${ex==='A'?'1 of 2':'2 of 2'}</b></div></div>
- <div class="bd"><h2 style="font-size:32px;color:var(--g)">Exam ${ex}: From Data Models to Predictions</h2>
+ app.innerHTML=topBar()+`<main class="wrap"><div class="card cover"><div class="hd"><div>Student name<b>${esc(S.name)}</b></div><div>Grade / Class<b>8 · ${esc(S.cls)}</b></div><div>Subject<b>ICT · Official exam</b></div><div>Duration<b>30 minutes</b></div><div>Total mark<b>20</b></div><div>Submission<b>After 20 minutes</b></div></div>
+ <div class="bd"><h2 style="font-size:32px;color:var(--g)">Official exam: From Data Models to Predictions</h2>
  <div class="qs"><div style="background:${SECC[1]}">Question 1 · Multiple choice<small>5 questions · 5 marks</small></div><div style="background:${SECC[2]}">Question 2 · True or False<small>4 questions · 4 marks</small></div><div style="background:${SECC[3]}">Question 3 · Your opinion<small>2–3 sentences · 3 marks</small></div><div style="background:${SECC[4]}">Question 4 · On the computer (Excel)<small>2 parts · 4 marks</small></div></div>
- <h3 style="font-size:20px;margin-top:6px">Instructions</h3><ul><li>The exam opens in <b>full screen</b>. Leaving full screen or switching tabs pauses the exam and is recorded.</li><li>Each question has a short thinking time before you can move on. Read every question carefully.</li><li>In Question 1, choose only one answer for each question.</li><li>You can flag a question and come back to it.</li><li>In Question 4, type in the spreadsheet, use a <b>formula</b> for the distance, and insert a <b>Line chart</b>.</li><li>Your answers save automatically. When the timer reaches 0, the exam is submitted.</li><li>Your questions and numbers are different from your classmates', so keep your eyes on your own screen.</li></ul>
- <button class="btn sun" id="st" style="width:100%;font-size:19px;margin-top:10px">▶ Start Exam ${ex} · 25:00</button></div></div></main>`;
+ <h3 style="font-size:20px;margin-top:6px">Instructions</h3><ul><li>The exam opens in <b>full screen</b>. Leaving full screen or switching tabs is recorded. The timer continues running.</li><li>You can return to any question and change your answers before submitting.</li><li>In Question 1, choose only one answer for each question.</li><li>You can flag a question and come back to it.</li><li>In Question 4, type in the spreadsheet, use a <b>formula</b> for the distance, and insert a <b>Line chart</b>.</li><li>Your answers save automatically. When the timer reaches 0, the exam is submitted.</li><li>You can submit after 20 minutes (during the final 10 minutes). Use View my exam paper to review your answers at any time.</li></ul>
+ <button class="btn sun" id="st" style="width:100%;font-size:19px;margin-top:10px">▶ Start official exam · 30:00</button></div></div></main>`;
  wireTop();$('#st').onclick=()=>{enterFS();if(!E.startedAt){E.startedAt=Date.now();save()}go('exam',{q:0})};
 }
 function renderExam(){
  const ex=V.ex,E=S.exams[ex],its=items(E);if(E.submittedAt)return go('result');E.ans.sheet=E.ans.sheet||{};
- app.innerHTML=`<div class="xtop wrap"><div class="logo">ICT</div><div><b style="font-size:17px">Exam ${ex} · Grade 8</b><div style="font-size:13px;opacity:.85">${esc(S.name)} · ${esc(S.cls)}</div></div>
- <div class="timer" id="tm"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#E2F4EA" stroke-width="7"/><circle id="tr" cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="157.1"/></svg><b id="tt">25:00</b></div></div>
+ app.innerHTML=`<div class="xtop wrap"><div class="logo">ICT</div><div><b style="font-size:17px">Official exam · Grade 8</b><div style="font-size:13px;opacity:.85">${esc(S.name)} · ${esc(S.cls)}</div></div>
+ <div class="timer" id="tm"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#E2F4EA" stroke-width="7"/><circle id="tr" cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="157.1"/></svg><b id="tt">30:00</b></div></div>
  <div class="prog"><i id="pg"></i></div><main class="xw wrap"><aside class="card nav" id="nav"></aside><section class="card qcard" id="qa"></section></main>`;
+ const syncSubmit=()=>{const b=$('#sub'),note=$('#submit-note');if(!b||!note)return;const wait=officialExam.submitWait(E.startedAt,Date.now());b.disabled=wait>0;note.textContent=wait>0?'Submission opens in '+officialExam.formatTime(wait):'You may submit now.'};
  const nav=()=>{let html='',sec=0;its.forEach((it,i)=>{if(it.sec!==sec){if(sec)html+='</div></div>';sec=it.sec;html+=`<div><h4>${['','Q1 · Multiple choice','Q2 · True / False','Q3 · Opinion','Q4 · Excel'][sec]}</h4><div class="ng">`}
    html+=`<button data-i="${i}" class="${answered(E,it.k)?'a':''} ${E.flags[it.k]?'f':''} ${i===V.q?'c':''}" aria-label="Question ${i+1}">${it.sec>2?(it.sec===3?'Op':'Xl'):it.n}</button>`});
-  html+='</div></div><div class="legend">🟩 answered · 🟨 flagged · ⬜ not yet</div><button class="btn coral sm" id="sub" style="width:100%;margin-top:12px">Submit exam</button>';
-  $('#nav').innerHTML=html;$$('#nav [data-i]').forEach(b=>b.onclick=()=>{V.q=+b.dataset.i;showQ()});$('#sub').onclick=confirmSubmit;
+  html+='</div></div><div class="legend">🟩 answered · 🟨 flagged · ⬜ not yet</div><button class="btn ghost sm" id="paper" style="width:100%;margin-top:12px">View my exam paper</button><button class="btn coral sm" id="sub" style="width:100%;margin-top:8px">Submit exam</button><p class="submit-note" id="submit-note" aria-live="polite"></p>';
+  $('#nav').innerHTML=html;$$('#nav [data-i]').forEach(b=>b.onclick=()=>{V.q=+b.dataset.i;showQ()});$('#sub').onclick=confirmSubmit;$('#paper').onclick=()=>officialExam.openPaper({student:S,grade:8,exam:E,questions:MCQ,trueFalse:TF,opinion:OPN,practical:E.pr,jump:i=>{V.q=i;showQ()}});syncSubmit();
   $('#pg').style.width=(its.filter(it=>answered(E,it.k)).length/its.length*100)+'%'};
  const showQ=()=>{const it=its[V.q];document.documentElement.style.setProperty('--ac',SECC[it.sec]);const qa=$('#qa');let body='';
   if(it.sec===1){const x=E.mcq[it.n-1],Q=MCQ[x.i];body=`<h2>${it.n}. ${esc(Q.q)}</h2>`+x.perm.map((oi,j)=>`<button class="opt ${E.ans[it.k]===oi?'sel':''}" data-v="${oi}"><i>${'ABCD'[j]}</i>${esc(Q.a[oi])}</button>`).join('')}
@@ -1074,12 +1078,12 @@ function renderExam(){
   if(it.sec===4)mountSheet($('#sx'),{data:E.ans.sheet,onChange:()=>{save();nav()},file:'Book1'});
   $('#qp').onclick=()=>{V.q--;showQ()};$('#qf').onclick=()=>{E.flags[it.k]=!E.flags[it.k];save();showQ()};
   $('#qn').onclick=()=>{if(V.q<its.length-1){V.q++;showQ()}else confirmSubmit()};nav();window.scrollTo({top:0,behavior:'smooth'});qHook(E,it,qa)};
- const confirmSubmit=()=>{if(earlyGuard(E,()=>confirmSubmit0()))return;confirmSubmit0()};const confirmSubmit0=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();save();const miss=its.filter(it=>!answered(E,it.k)).map(it=>it.sec>2?(it.sec===3?'Opinion':'Excel'):'Q'+it.sec+'.'+it.n);
-  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h3 style="font-size:26px">Submit Exam ${ex}?</h3><p>${miss.length?`You have <b>${miss.length}</b> unanswered: ${esc(miss.join(', '))}.`:'All questions answered. Well done!'}</p><p class="mut">You cannot change your answers after submitting.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mc">Keep working</button><button class="btn coral" id="mo">Submit</button></div></div>`;
+ const confirmSubmit=()=>{if(earlyGuard(E))return;confirmSubmit0()};const confirmSubmit0=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();save();const miss=its.filter(it=>!answered(E,it.k)).map(it=>it.sec>2?(it.sec===3?'Opinion':'Excel'):'Q'+it.sec+'.'+it.n);
+  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h3 style="font-size:26px">Submit official exam?</h3><p>${miss.length?`You have <b>${miss.length}</b> unanswered: ${esc(miss.join(', '))}.`:'All questions answered. Well done!'}</p><p class="mut">You cannot change your answers after submitting.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mc">Keep working</button><button class="btn coral" id="mo">Submit</button></div></div>`;
   document.body.append(m);$('#mc',m).onclick=()=>m.remove();$('#mo',m).onclick=()=>{m.remove();submit()}};
- const submit=()=>{E.submittedAt=E.submittedAt||Date.now();save();clearInterval(tick);examGuardsOff();exitFS();go('result')};
- const t=()=>{const left=Math.max(0,E.startedAt+DUR-Date.now()),s=Math.ceil(left/1000),tt=$('#tt');if(!tt)return;tt.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#tr').style.strokeDashoffset=157.1*(1-left/DUR);$('#tm').className='timer'+(s<=60?' dead':s<=300?' warn':'');if(left<=0)submit()};
- t();tick=setInterval(t,1000);examGuards(E);showQ();
+ const submit=()=>{$$('.paper-modal,.modal,.dmodal').forEach(m=>m.remove());E.submittedAt=E.submittedAt||Date.now();save();clearInterval(tick);examGuardsOff();exitFS();go('result')};
+ const t=()=>{const left=Math.max(0,E.startedAt+DUR-Date.now()),s=Math.ceil(left/1000),tt=$('#tt');if(!tt)return;tt.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#tr').style.strokeDashoffset=157.1*(1-left/DUR);$('#tm').className='timer'+(s<=60?' dead':s<=300?' warn':'');syncSubmit();if(left<=0)submit()};
+ showQ();examGuards(E);t();if(!E.submittedAt)tick=setInterval(t,1000);
 }
 function confetti(){for(let i=0;i<90;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=COLORS[i%COLORS.length];d.style.animationDelay=Math.random()*.8+'s';d.style.animationDuration=2+Math.random()*1.5+'s';document.body.append(d);setTimeout(()=>d.remove(),4000)}}
 function renderResult(){
@@ -1093,12 +1097,12 @@ function renderResult(){
   [g.o.score===3,`Q3 Opinion: ${g.o.score} / 3 (auto-estimated)`,`${g.o.sent?'✓':'✗'} a clear opinion (one sentence is enough) · ${g.o.word?'✓':'✗'} a reason or a lesson word · ${g.o.ex?'✓':'✗'} an example or more detail. Mr Ghayth may change this mark.`],
   [g.sp===4,`Q4 Excel: ${g.sp} / 4`,`Part 1: ${pr.head?'✓':'✗'} headers in row 1 · ${pr.data?'✓':'✗'} speed & time data<br>Part 2: ${pr.fOK?'✓':'✗'} formulas in C2:C${rws.length+1} · ${pr.chart?'✓':'✗'} Line chart of A1:C${rws.length+1}${D._chart?` (you charted ${esc(D._chart)})`:''}<br><b>Expected:</b>${taskTable(rws,true)}<b>Your sheet:</b>${yours}`]];
  const B=S.exams.B;
- app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Exam ${ex} results<div class="mut" style="font-size:13px;font-weight:600">${esc(S.name)} · ${esc(S.cls)}</div></div></div></div>
+ app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Official exam results<div class="mut" style="font-size:13px;font-weight:600">${esc(S.name)} · ${esc(S.cls)}</div></div></div></div>
  <main class="rs2 wrap"><div class="card rtop"><div class="ring"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="none" stroke="#E2F4EA" stroke-width="16"/><circle cx="85" cy="85" r="72" fill="none" stroke="${pct>=80?'#1F8A6A':pct>=50?'#F2A10F':'#FF6B6B'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="${452.4*(1-pct/100)}"/></svg><div><div><b>${pct}%</b><span class="mut" style="font-weight:800">${+(g.total*20/g.max).toFixed(2)} / 20</span></div></div></div>
- <div><span class="chip">Exam ${ex} submitted</span><h2 style="font-size:clamp(26px,3vw,36px);margin-top:8px;color:${msg[1]}">${msg[0]}</h2>
+ <div><span class="chip">Official exam submitted</span><h2 style="font-size:clamp(26px,3vw,36px);margin-top:8px;color:${msg[1]}">${msg[0]}</h2>
  <div class="secs"><div style="background:${SECC[1]}">Multiple choice<b>${g.sm} / 5</b></div><div style="background:${SECC[2]}">True / False<b>${g.st} / 4</b></div><div style="background:${SECC[3]}">Opinion<b>${g.so} / 3</b></div><div style="background:${SECC[4]}">Excel<b>${g.sp} / 4</b></div></div>
  <p class="mut" style="margin:14px 0 0;font-weight:700">Your result code:</p><span class="rcode">${code}</span>${integ(E)}<div class="savebox"></div>
- <div class="row" style="margin-top:16px">${ex==='A'?(B&&B.submittedAt?`<button class="btn sun" id="vb">See Exam B results</button>`:`<button class="btn sun" id="sb">▶ Start Exam B</button>`):`<button class="btn ghost" id="va">See Exam A results</button>`}<button class="btn ghost" id="bl">Back to lessons</button></div></div></div>
+ <div class="row" style="margin-top:16px"><button class="btn ghost" id="bl">Back to lessons</button></div></div></div>
  <h3 style="font-size:24px;margin:26px 0 10px">Review your answers</h3><div class="card">${rows.map(r=>`<div class="rv"><span class="${r[0]?'ok':'ko'}">${r[0]?'✓':'✗'}</span><div><b>${r[1]}</b><div class="mut" style="font-size:14.5px;margin-top:3px;overflow-x:auto">${r[2]}</div></div></div>`).join('')}</div></main>`;
  const sb=$('#sb');if(sb)sb.onclick=()=>go('cover',{ex:'B'});const vb=$('#vb');if(vb)vb.onclick=()=>go('result',{ex:'B'});const va=$('#va');if(va)va.onclick=()=>go('result',{ex:'A'});
  $('#bl').onclick=()=>go('lesson',{li:0,presenter:false});
@@ -1120,9 +1124,9 @@ const pendSet=a=>{try{a.length?localStorage.setItem(PENDING,JSON.stringify(a)):l
 async function flushPending(){const a=pendGet();if(!a.length)return;const left=[];for(const b of a){if(await apiPost(b,false,2)!=='ok')left.push(b)}pendSet(left)}
 setTimeout(flushPending,1500);window.addEventListener('online',flushPending);
 function web_getDB(){return Promise.resolve({collection:()=>({
- doc:id=>({set:async row=>{const s=await apiPost({grade:GNUM,row},true,3);if(s!=='ok')throw{code:s}},
+ doc:id=>({set:async row=>{const s=await apiPost({grade:GNUM,row,kind:'official'},true,3);if(s!=='ok')throw{code:s}},
   delete:async()=>{await fetch(API+'/api/results?id='+encodeURIComponent(GNUM+'|'+id),{method:'DELETE',headers:{'x-teacher-code':TC}})}}),
- onSnapshot(cb){let on=true;const tick=async()=>{if(!on)return;try{const r=await fetch(API+'/api/results?grade='+GNUM,{headers:{'x-teacher-code':TC},cache:'no-store'});if(!r.ok)return;const rows=await r.json();if(on)cb({metadata:{fromCache:false},docs:rows.map(x=>({data:()=>x}))})}catch(e){}};tick();const iv=setInterval(tick,5000);return()=>{on=false;clearInterval(iv)}}
+ onSnapshot(cb){let on=true;const tick=async()=>{if(!on)return;try{const r=await fetch(API+'/api/results?grade='+GNUM,{headers:{'x-teacher-code':TC},cache:'no-store'});if(!r.ok)return;const rows=(await r.json()).filter(x=>x.ex==='O');if(on)cb({metadata:{fromCache:false},docs:rows.map(x=>({data:()=>x}))})}catch(e){}};tick();const iv=setInterval(tick,5000);return()=>{on=false;clearInterval(iv)}}
 })})}
 async function web_delRes(r){const db=await getDB();await db.collection('results').doc(resId(r)).delete();RROWS=RROWS.filter(x=>resId(x)!==resId(r));drawRes()}
 async function web_autoSave(E,g){
@@ -1131,14 +1135,14 @@ async function web_autoSave(E,g){
   b.style.cssText=`background:${S2[0]};color:${S2[1]};font-weight:800;padding:12px 16px;border-radius:12px;margin:14px 0 0`;b.textContent=S2[2]};
  if(E.autoSaved){mark('ok');return}
  if(web_autoSave.busy===E)return;web_autoSave.busy=E;mark('wait');
- const body={grade:GNUM,hash:resHash(E,g).slice(2)};
+ const body={grade:GNUM,hash:resHash(E,g).slice(2),kind:'official'};
  let s=await apiPost(body,false,6);
  if(s==='error'){const a=pendGet();if(!a.some(x=>x.hash===body.hash))pendSet([...a,body]);mark('bad');
   for(let i=0;i<60&&s!=='ok';i++){await wait(10000);s=await apiPost(body,false,1)}
   if(s==='ok')pendSet(pendGet().filter(x=>x.hash!==body.hash))}
  web_autoSave.busy=null;
  if(s==='ok'){E.autoSaved=true;save();mark('ok')}else if(s==='rejected')mark('bad')}
-async function web_dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Name','Class','Exam','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (20)','Full-screen exits','Left page','Fast answers','Saved'],...RROWS.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||b.total-a.total).map(r=>[r.name,r.cls,r.ex,r.sm,r.st,r.so,r.sp,to20(r.total),r.exits,r.away,r.fast,r.at])];
+async function web_dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Name','Class','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (20)','Full-screen exits','Left page','Fast answers','Saved'],...RROWS.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||b.total-a.total).map(r=>[r.name,r.cls,r.sm,r.st,r.so,r.sp,to20(r.total),r.exits,r.away,r.fast,r.at])];
  const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=GRADE_NAME+' ICT results.csv';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 getDB=web_getDB;delRes=web_delRes;autoSave=web_autoSave;dlCSV=web_dlCSV;
 
