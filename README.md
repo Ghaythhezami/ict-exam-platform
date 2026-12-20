@@ -94,4 +94,4 @@ Create a repository (private is fine) and upload **everything in this folder** (
 
 ## Marking
 - **Opinion (3 marks):** one clear sentence is enough for full marks. Very short answers (1–2 words) get 1 mark; empty gets 0.
-- **Practical (4 marks):** small mistakes are accepted (capitals, spaces, typos in headers, formulas in any order, most rows right, any heading level in Word, any button in HTML…). Each practical question includes a step-by-step hint tailored to its task, with placeholders for the student's values.
+- **Practical (4 marks):** small mistakes are accepted (capitals, spaces, typos in headers, formulas in any order, most rows right, any heading level in Word, any button in HTML…). Each practical question has a **▶ Watch how to solve a task like this** animated demo (it shows the steps on different example data) and a step-by-step hint tailored to its task, with placeholders for the student's values.

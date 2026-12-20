@@ -24,3 +24,4 @@
 .paper-empty{color:#8b5e14;font-style:italic}
 .submit-note{font-size:12px;line-height:1.4;color:#526960;margin:8px 0}
 @media(max-width:800px){.xw{grid-template-columns:1fr;min-height:0}.nav{position:static;max-height:none}.qcard{min-height:55vh}.paper-scroll{padding:10px}.paper-toolbar span{width:100%;order:3}.paper-toolbar button{margin-left:auto}}
+.watch.tip{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}.watch.tip i{background:var(--mint);animation:none}

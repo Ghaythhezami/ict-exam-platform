@@ -30,6 +30,7 @@ async function openPage(grade) {
         return { ok: true, json: async () => ({ ok: true }) };
       };
       window.Element.prototype.requestFullscreen = () => Promise.resolve();
+      window.Element.prototype.scrollIntoView = () => {};
     }
   });
   await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
@@ -134,6 +135,35 @@ for (const grade of [8, 9, 10, 11, 12]) {
       document.querySelector('#lo').click();
       assert.equal(sessionStorage.getItem('ict_tc'), null, 'Lock panel signs out of the teacher page too');
       assert.ok(document.querySelector('#jf'), 'back to the student join screen');
+      assert.deepEqual(page.errors.map(String), []);
+    } finally {
+      page.dom.window.close();
+    }
+  });
+}
+
+for (const grade of [8, 9, 10, 11, 12]) {
+  test(`grade ${grade}: the practical question has the animated demo and the hint`, async () => {
+    const page = await openGrade(grade, 'Student One');
+    const { document } = page.dom.window;
+    try {
+      page.start();
+      const nav = [...document.querySelectorAll('#nav [data-i]')];
+      for (const b of nav.reverse()) { b.click(); if (document.querySelector('#qa .watch')) break; }
+      const buttons = [...document.querySelectorAll('#qa .watch')];
+      assert.equal(buttons.length, 2, 'demo + hint on the practical question');
+      assert.match(buttons[0].textContent, /Watch how to solve a task like this/);
+      assert.match(buttons[1].textContent, /Show a hint for this question/);
+      buttons[0].click();
+      const modal = document.querySelector('.dmodal');
+      assert.ok(modal, 'the demo opens');
+      assert.match(modal.querySelector('h3').textContent, /🎬/);
+      await new Promise(resolve => setTimeout(resolve, 1200));
+      const caption = document.querySelector('#dcap').textContent;
+      assert.notEqual(caption, 'Getting ready…', 'the demo is playing');
+      assert.notEqual(caption, 'Demo stopped.');
+      document.querySelector('#dclose').click();
+      assert.equal(document.querySelector('.dmodal'), null, 'Close ends the demo');
       assert.deepEqual(page.errors.map(String), []);
     } finally {
       page.dom.window.close();

@@ -560,7 +560,9 @@ function qHook(E,it,qa){E.tq=E.tq||{};const k=it.k,need=MINT[it.sec]*1000,t0=Dat
  if(qn&&need>base){tickQ();GX.qt=setInterval(()=>{if(!document.body.contains(qn)){clearInterval(GX.qt);return}tickQ()},250)}
  $$('.opt',qa).forEach(b=>b.addEventListener('click',()=>{const spent=base+Date.now()-t0;E.fastW=E.fastW||{};if(spent<3500&&!E.fastW[k]){E.fastW[k]=1;E.fast=(E.fast||0)+1;save();
  }}));
- if(it.sec===4){const w=document.createElement('button');w.className='watch';w.type='button';w.innerHTML='<i>▶</i><span><b>Show a hint for this question</b><small>Step-by-step guidance with placeholders</small></span>';w.onclick=()=>openPracticalDemo(11,E.pr);const h=$('.hint',qa);(h||$('h2',qa)).before(w)}}
+ if(it.sec===4){const at=$('.hint',qa)||$('h2',qa),btn=(icon,title,sub,fn,cls)=>{const w=document.createElement('button');w.className='watch'+(cls?' '+cls:'');w.type='button';w.innerHTML='<i>'+icon+'</i><span><b>'+title+'</b><small>'+sub+'</small></span>';w.onclick=fn;at.before(w)};
+  if(typeof DEMO!=='undefined')btn('▶','Watch how to solve a task like this','An animated demo with different example data',openDemo);
+  btn('💡','Show a hint for this question','Step-by-step guidance with placeholders',()=>openPracticalDemo(11,E.pr),'tip')}}
 function earlyGuard(E){if(!officialExam.canSubmit(E.startedAt,Date.now())){toast('You can submit after 20 minutes, when 10 minutes remain. You can review and change your answers until then.');return true}return false}
 const integ=E=>`<p class="integ mut">Full-screen exits: <b>${E.exits||0}</b> · Left the page: <b>${E.away||0}</b> · Very fast answers: <b>${E.fast||0}</b></p>`;
 
