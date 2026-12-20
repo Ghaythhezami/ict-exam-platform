@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<title>ICT exam grade 11</title>
+<meta name="claude:search" content="A classroom revision app for Grade 11 ICT on technology laws and rules: cybersecurity laws, intellectual property with patents, copyright and trademarks, privacy and data protection with GDPR and consent, and AI ethics. Students join with their class and name, play with six colourful animated lessons, then take two timed 25-minute practice exams with a working Word-style editor. Works like a quiz platform or exam simulator with a teacher panel. The exam unlocks after 10 minutes of practice and runs in full screen.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for teenagers: bright, playful, very clear
+   IDEA a tech-law playground: sort cases into laws, defend a network, stamp IP symbols, design privacy, test a biased AI
+   PICTURE each lesson's live demo stage beside the key table
+   COLOUR mint ground, deep green ink, sky, coral, plum, green, pink as lesson colours
+   TYPE Baloo 2 display + Nunito text + JetBrains Mono codes
+   LAYOUT laptop: text column left, demo stage right; phone: title, demo, text */
+:root{color-scheme:light;--bg:#EEF8F2;--card:#fff;--ink:#163029;--mut:#566B65;--line:#D3E6DC;--g:#14594A;--g2:#1F8A6A;--mint:#E2F4EA;--coral:#FF6B6B;--sun:#FFC23D;--sky:#3D9BF5;--plum:#8B6CFF;--ac:var(--g2);--r:18px}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{background:#F1F5F3;border-radius:6px;padding:1px 6px;font-size:.92em}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;font-size:16px}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:800;background:var(--g);color:#fff;min-height:46px;transition:transform .12s,box-shadow .12s;box-shadow:0 4px 0 #0B3A30}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0B3A30}
+.btn.ghost{background:#fff;color:var(--g);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn.sun{background:var(--sun);color:#3A2A00;box-shadow:0 4px 0 #C98F12}
+.btn.coral{background:var(--coral);box-shadow:0 4px 0 #C44545}
+.btn.sky{background:var(--sky);box-shadow:0 4px 0 #2370BA}
+.btn.plum{background:var(--plum);box-shadow:0 4px 0 #5F45C2}
+.btn.sm{padding:8px 14px;min-height:40px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 10px 30px rgba(20,89,74,.09);border:1px solid var(--line)}
+.mut{color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--mint);color:var(--g)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes slidein{from{opacity:0;transform:translateX(30px) scale(.9)}}
+/* join */
+.join{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:var(--g);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:48px max(4vw,24px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{font-size:clamp(34px,4.4vw,58px);position:relative}
+.hero p{position:relative;font-size:20px;margin:10px 0 0;color:#CFEFE1}
+.hero p b{color:#fff}
+.jform{display:flex;flex-direction:column;justify-content:center;padding:40px max(4vw,20px);max-width:560px;width:100%;justify-self:center}
+.lbl{font-weight:800;font-size:14px;color:var(--mut);margin:20px 0 8px}
+.cls{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px}
+.cls button{border:3px solid var(--line);background:#fff;border-radius:16px;padding:18px 0;font:800 26px "Baloo 2",sans-serif;color:var(--g)}
+.cls button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.field{width:100%;border:3px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;color:var(--ink)}
+.field:focus{outline:none;border-color:var(--g2)}
+.link{background:none;border:0;color:var(--g);text-decoration:underline;font-weight:700;padding:6px}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.top::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif;flex:none}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:10px;min-width:38px;height:36px;font-weight:800;color:var(--mut);padding:0 8px}
+.steps button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.steps button.done{border-color:var(--g2);color:var(--g2)}
+.who{font-size:14px;color:var(--mut)}
+.who b{color:var(--ink)}
+/* lesson */
+.lesson{padding-block:26px 40px;max-width:1320px;margin:0 auto}
+.lhead{margin-bottom:18px}
+.lhead h2{font-size:clamp(32px,3.6vw,48px)}
+.lnum{font-weight:800;color:var(--ac);font-size:15px}
+.lgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:22px;align-items:start}
+.txt{padding:24px 26px}
+.txt p{margin:0 0 12px}
+.txt ul{margin:0 0 12px;padding-left:20px}
+.txt li{margin-bottom:6px}
+.stage{padding:20px;border-top:8px solid var(--ac);position:sticky;top:80px}
+.stage h3{font-size:22px;margin-bottom:4px}
+.cap{min-height:52px;background:var(--mint);border-radius:12px;padding:12px 14px;font-weight:700;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tbl{overflow-x:auto;margin-top:6px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{background:var(--g);color:#fff;text-align:left;padding:9px 12px}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#F5FBF8}
+.note{background:#FFF6DD;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.term{border:0;text-align:left;border-radius:14px;padding:12px 14px;color:#fff;font-weight:800;min-height:60px}
+.term small{display:block;font-weight:600;font-size:14px;margin-top:4px;opacity:0;max-height:0;transition:.3s;overflow:hidden}
+.term.open small{opacity:1;max-height:140px}
+.qc{margin-top:18px;padding:16px 18px;border:2px dashed var(--ac);border-radius:16px;background:#fff}
+.qc b{display:block;margin-bottom:10px}
+.qc .row button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700}
+.qc .row button.ok{background:#DDF6E8;border-color:#2AA36B;color:#13603D}
+.qc .row button.no{background:#FFE3E3;border-color:var(--coral);color:#A32A2A}
+.qc .fb{margin-top:8px;font-weight:700;min-height:24px}
+.lnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{flex:1;border:3px solid var(--line);background:#fff;border-radius:14px;padding:10px;font-weight:800}
+.tabs button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:#fff}
+.sl{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-weight:800;margin:6px 0}
+.sl input{width:100%;accent-color:var(--ac)}
+.sl b{font-family:"JetBrains Mono",monospace;text-align:right}
+/* demo 1 */
+.lane{position:relative;height:220px;border-radius:16px;background:linear-gradient(#FFF4D6,#FFFBEF 62%,#E3F3E9 62%);overflow:hidden}
+.av{position:absolute;bottom:22px;width:80px;text-align:center;font-weight:800;font-size:14px}
+.av i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;font-style:normal;font:800 26px "Baloo 2",sans-serif;color:#fff;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.item{position:absolute;bottom:70px;font-size:38px;transition:left 1.2s ease-in-out,opacity .3s}
+.boss{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:8px 14px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.1);text-align:center;font-size:14px;transition:.3s}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stages button{border:3px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px;font-weight:800}
+.stages button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:#fff}
+/* demo 2 */
+.chain{display:flex;gap:0;overflow-x:auto;padding:10px 2px 14px;align-items:center}
+.blk{flex:none;width:142px;border-radius:14px;background:#fff;border:3px solid var(--sky);padding:10px;font-size:12.5px;animation:slidein .5s;transition:.3s}
+.blk b{font:800 18px "Baloo 2",sans-serif;color:var(--sky);display:block}
+.blk .d{font-weight:800;font-size:13px;min-height:36px;color:var(--ink)}
+.blk .hs{font:700 12px "JetBrains Mono",monospace;color:var(--mut)}
+.blk.bad{border-color:#C62828;background:#FFECEC}
+.blk.bad b{color:#C62828}
+.lnk{flex:none;width:26px;height:6px;background:var(--sky);border-radius:3px;transition:.3s}
+.lnk.bad{background:repeating-linear-gradient(90deg,#C62828 0 5px,transparent 5px 9px)}
+.net svg{width:100%;height:auto;display:block}
+.net line{stroke:#C9D6D1;stroke-width:3;transition:stroke .3s}
+.net line.on{stroke:var(--sun);stroke-width:5}
+.net .nd{transition:fill .3s}
+/* demo 3 */
+.miners{display:grid;gap:10px;margin:10px 0}
+.miner{display:grid;grid-template-columns:44px 1fr 70px;gap:10px;align-items:center;font-weight:800}
+.miner svg{width:44px;height:40px}
+.bar{height:18px;border-radius:9px;background:#EEF4F1;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--plum));transition:width .2s linear}
+.miner.win .bar i{background:linear-gradient(90deg,#2AA36B,var(--sun))}
+.miner.win span{color:#13603D}
+.puz{font:800 26px "JetBrains Mono",monospace;text-align:center;background:#1B262C;color:#C9F2E0;border-radius:14px;padding:10px}
+.wallet{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;margin-top:8px}
+.coin{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE69A,#F2A10F);border:2px solid #C98F12;display:grid;place-items:center;font:800 14px "Baloo 2",sans-serif;color:#7A5200;animation:pop .4s}
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.site{border-radius:14px;padding:12px;color:#fff;font-weight:800}
+.site small{display:block;font-weight:700;opacity:.9}
+/* demo 4 */
+.price{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-top:8px}
+.pbox{border-radius:18px;background:#1B262C;color:#fff;text-align:center;padding:14px 8px}
+.pbox b{display:block;font:800 40px "Baloo 2",sans-serif;transition:color .3s}
+.pbox span{font-weight:800;font-size:14px}
+.crowd{display:flex;flex-wrap:wrap;gap:3px;min-height:40px}
+.crowd i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:800 20px "JetBrains Mono",monospace;margin-top:8px}
+.calc input{width:96px;border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;font:800 18px "JetBrains Mono",monospace}
+.calc .eq{background:var(--sun);border-radius:10px;padding:6px 12px;color:#3A2A00}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mini div{background:#F4F7F6;border-radius:12px;padding:10px}
+.mini svg{width:100%;height:80px;display:block}
+/* demo 5 */
+.fc svg{width:100%;height:auto;display:block}
+.fcpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.fcpanel div{border-radius:12px;padding:10px;color:#fff;font-weight:800;font-size:13px}
+.fcpanel b{display:block;font:800 22px "Baloo 2",sans-serif}
+/* spreadsheet */
+.xl{border:2px solid #B8C3C0;border-radius:12px;overflow:hidden;background:#fff;margin-top:10px}
+.xlt{background:#1E6E46;color:#fff;font-weight:800;font-size:13px;padding:7px 12px}
+.fx{display:flex;align-items:center;border-bottom:1px solid #D4DAD8;background:#F7F9F8}
+.fx .nm{width:64px;padding:6px 8px;border-right:1px solid #D4DAD8;font:700 13px "JetBrains Mono",monospace;text-align:center}
+.fx .fxi{padding:0 10px;font-style:italic;color:#6B7A76;font-weight:700;border-right:1px solid #D4DAD8}
+.fx input{flex:1;border:0;padding:6px 10px;font:500 15px "JetBrains Mono",monospace;background:transparent;outline:none;min-width:0}
+.xls{overflow-x:auto}
+.xg{border-collapse:collapse;font-size:14px;width:auto}
+.xg th{background:#EEF1F0;color:#55605D;font-weight:700;text-align:center;padding:4px 6px;border:1px solid #D4DAD8;font-size:12.5px}
+.xg th.hc{background:#D7EBDF;color:#1E6E46}
+.xg td{padding:0;border:1px solid #DDE3E1;position:relative;background:#fff!important}
+.xg td input{width:100%;border:0;padding:6px 7px;font:15px Calibri,Carlito,Arial,sans-serif;background:transparent;outline:none;color:#111}
+.xg td input.n{text-align:right}
+.xg td.sel{outline:2.5px solid #1E6E46;outline-offset:-2px;z-index:2}
+.xg td.rng{background:#E3F1E8!important}
+.xg td.err input{color:#C62828;text-align:center}
+.fh{position:absolute;right:-5px;bottom:-5px;width:10px;height:10px;background:#1E6E46;border:2px solid #fff;cursor:crosshair;z-index:3;touch-action:none}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chk span{border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;background:#FFE3E3;color:#A32A2A}
+.chk span.y{background:#DDF6E8;color:#13603D}
+/* teacher */
+.tp{max-width:1180px;margin:0 auto;padding-block:26px 40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tp .card{padding:22px}
+.code4{font:800 clamp(56px,8vw,96px)/1 "Baloo 2",sans-serif;color:var(--g);letter-spacing:.08em}
+.pin{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.pin input{width:62px;height:72px;text-align:center;font:800 30px "Baloo 2",sans-serif;border:3px solid var(--line);border-radius:14px;color:var(--g)}
+.pin input:focus{outline:none;border-color:var(--g2)}
+.center{min-height:calc(100svh - 70px);display:grid;place-items:center;padding:24px 16px}
+.lbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.lbtns button{border:0;border-radius:14px;padding:14px;text-align:left;color:#fff;font-weight:800;min-height:70px}
+.lbtns small{display:block;opacity:.85;font-weight:700}
+.msg{border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px;background:#F4F7F6}
+.msg.bad{background:#FFE3E3;color:#A32A2A}.msg.good{background:#DDF6E8;color:#13603D}.msg.warn{background:#FFF1D0;color:#7A5200}
+/* exam */
+.xtop{background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding-block:10px;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.xtop .logo{background:#fff;color:var(--g)}
+.timer{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;color:var(--g);border-radius:16px;padding:6px 14px 6px 8px}
+.timer svg{width:46px;height:46px;transform:rotate(-90deg)}
+.timer b{font:800 26px "JetBrains Mono",monospace}
+.timer.warn{color:#B86E00}
+.timer.dead{color:#C62828;animation:pulse2 1s infinite}
+@keyframes pulse2{50%{transform:scale(1.05)}}
+.prog{height:8px;background:rgba(20,89,74,.15)}
+.prog i{display:block;height:100%;background:var(--sun);transition:width .4s}
+.xw{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:256px minmax(0,1fr);gap:20px;padding-block:22px 40px}
+.nav{padding:16px;align-self:start;position:sticky;top:100px}
+.nav h4{margin:12px 0 6px;font-size:13px;color:var(--mut)}
+.nav h4:first-child{margin-top:0}
+.ng{display:flex;flex-wrap:wrap;gap:6px}
+.ng button{width:38px;height:38px;border-radius:11px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--mut)}
+.ng button.a{background:var(--g2);border-color:var(--g2);color:#fff}
+.ng button.f{background:#FFF3D6;border-color:var(--sun);color:#7A5200}
+.ng button.c{box-shadow:0 0 0 3px var(--sky)}
+.legend{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.8}
+.qcard{padding:28px 32px;min-height:440px;display:flex;flex-direction:column}
+.sec{align-self:flex-start;border-radius:10px;padding:6px 12px;font-weight:800;font-size:13px;color:#fff}
+.qcard h2{font:700 clamp(21px,2.3vw,27px)/1.35 Nunito,sans-serif;margin:16px 0 20px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;font-weight:700;font-size:17px;transition:.15s}
+.opt i{flex:none;font-style:normal;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;background:var(--mint);color:var(--g)}
+.opt:hover{border-color:#9FD3BC}
+.opt.sel{border-color:var(--g);background:#ECF8F2;animation:pop2 .25s}
+.opt.sel i{background:var(--g);color:#fff}
+@keyframes pop2{50%{transform:scale(1.02)}}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tf .opt{justify-content:center;font-size:22px;padding:24px}
+.qfoot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hint{background:#FFF6DD;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:10px}
+.hint table{margin-top:8px;font-size:14px;width:auto}
+.hint td,.hint th{padding:4px 12px;border:1px solid #E8D9A8;background:#fff!important}
+.hint th{background:#F6E7B8!important;color:#3A2A00}
+.cover{max-width:820px;margin:26px auto 40px}
+.cover .hd{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.cover .hd div{padding:12px 16px;border-right:1px solid var(--line);font-size:14px}
+.cover .hd b{display:block;font-size:17px}
+.cover .bd{padding:24px 28px}
+.qs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.qs div{border-radius:14px;padding:12px 14px;color:#fff;font-weight:800}
+.qs small{display:block;font-weight:700;opacity:.9}
+.modal{position:fixed;inset:0;background:rgba(10,30,25,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{max-width:460px;width:100%;padding:24px}
+.rs2{max-width:960px;margin:0 auto;padding-block:26px 40px}
+.rtop{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center;padding:26px}
+.ring{width:170px;height:170px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font:800 40px/1 "Baloo 2",sans-serif;color:var(--g);display:block}
+.secs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.secs div{border-radius:14px;padding:10px 12px;color:#fff;font-weight:800;font-size:14px}
+.secs b{display:block;font:800 22px "Baloo 2",sans-serif}
+.rcode{display:inline-block;margin-top:12px;background:#1B262C;color:#C9F2E0;border-radius:12px;padding:8px 14px;font:700 20px "JetBrains Mono",monospace;letter-spacing:.06em}
+.rv{padding:14px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:32px 1fr;gap:10px}
+.rv:last-child{border-bottom:0}
+.rv table{font-size:13px;width:auto;margin-top:6px}
+.rv td{padding:4px 10px;border:1px solid var(--line)}
+.ok{color:#13603D;font-weight:800;font-size:20px}
+.ko{color:#C62828;font-weight:800;font-size:20px}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:60;animation:fall 2.8s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.join{grid-template-columns:1fr}.hero{min-height:440px;padding-top:270px}.hero .ct{display:none}.lgrid{grid-template-columns:1fr}.stage{position:static;order:-1}.tp{grid-template-columns:1fr}.xw{grid-template-columns:1fr}.nav{position:static;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}.nav h4{margin:0 0 4px}.nav .legend{display:none}}
+@media(max-width:640px){.qcard{padding:20px 18px}.rtop{grid-template-columns:1fr;justify-items:center;text-align:center}.secs{grid-template-columns:repeat(2,1fr)}.cover .hd{grid-template-columns:1fr}.qs{grid-template-columns:1fr}.steps{margin-left:0}.top .who{width:100%}.price{grid-template-columns:1fr}.sl{grid-template-columns:90px 1fr 56px}.fcpanel{grid-template-columns:1fr 1fr}.sites{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+.case{background:#fff;border:3px solid var(--ac);border-radius:16px;padding:16px 18px;font-weight:800;font-size:18px;min-height:86px;margin-top:10px;transition:transform .5s,opacity .5s}
+.case small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:4px}
+.case.fly{transform:translateY(60px) scale(.6);opacity:0}
+.bins{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.bins button{border:0;border-radius:14px;padding:12px;background:var(--bc);color:#fff;font-weight:800;text-align:left;position:relative;min-height:64px}
+.bins button span{font-size:22px;display:block}
+.bins button i{position:absolute;right:10px;top:10px;font-style:normal;background:rgba(255,255,255,.3);border-radius:999px;padding:0 9px}
+.bins button.pulse{animation:pop .4s}
+.tog{border:3px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px}
+.tog[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:#fff}
+.net2{position:relative;height:130px;border-radius:16px;background:linear-gradient(90deg,#FFE9E9,#EEF6FF);margin-top:10px;overflow:hidden}
+.net2 .hk,.net2 .srv{position:absolute;top:28px;font-size:40px;text-align:center;width:90px}
+.net2 small{display:block;font-size:12px;font-weight:800;color:var(--mut)}
+.net2 .hk{left:10px}.net2 .srv{right:10px}
+.wall{position:absolute;left:58%;top:10px;bottom:10px;width:16px;border-radius:6px;background:repeating-linear-gradient(0deg,#C0392B 0 10px,#E67E5A 10px 20px);opacity:0;transform:scaleY(.3);transition:.4s}
+.wall.on{opacity:1;transform:none}
+.pk{position:absolute;top:46px;left:90px;font-size:26px;font-weight:800;font-family:"JetBrains Mono",monospace;color:#5F45C2}
+.pk.go-in{animation:goin 1.3s forwards}.pk.go-stop{animation:gostop .9s forwards}
+@keyframes goin{to{left:calc(100% - 140px)}}@keyframes gostop{to{left:calc(58% - 40px)}}
+.bars2{display:grid;gap:6px;margin-top:6px;font-weight:800;font-size:14px}
+.meter{height:14px;border-radius:7px;background:#E7EFEB;overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--sun),#2AA36B);transition:width .5s}
+.app{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.part{border:3px dashed var(--line);border-radius:14px;padding:10px;text-align:center;cursor:pointer;position:relative;min-height:120px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.part small{color:var(--mut);font-weight:700}
+.part pre{margin:0;font:600 11px "JetBrains Mono",monospace;background:#1B262C;color:#C9F2E0;border-radius:8px;padding:6px 8px;text-align:left}
+.part.sel{border-color:var(--ac);border-style:solid}
+.part.done{border-color:#2AA36B;border-style:solid;background:#F2FBF6}
+.logo2{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#8B6CFF,#3D9BF5);color:#fff;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif}
+.stamp{position:absolute;top:6px;right:6px;font:800 12px Nunito,sans-serif;color:#fff;background:#2AA36B;border-radius:8px;padding:0 6px}
+.stamp:empty{display:none}
+.syms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.symc{border:0;border-radius:14px;background:#EDE7FF;color:#5F45C2;padding:10px 6px;min-height:84px}
+.symc b{display:block;font:800 24px "Baloo 2",sans-serif}
+.symc small{display:block;font-weight:700;font-size:12px;opacity:0;transition:.3s}
+.symc.open small{opacity:1}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+.fields label{display:flex;gap:8px;align-items:center;background:#F4F7F6;border-radius:10px;padding:8px 10px;font-weight:700}
+.fields input{width:18px;height:18px;accent-color:var(--ac)}
+.pscore{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-top:6px}
+.ring2{position:relative;width:110px;height:110px}.ring2 svg{width:100%;height:100%}.ring2 b{position:absolute;inset:0;display:grid;place-items:center;font:800 30px "Baloo 2",sans-serif;color:var(--g)}
+.ring2 circle{transition:stroke-dashoffset .5s}
+.policy{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.policy small{font-weight:800;color:var(--mut)}
+.bad2{color:#C62828;font-weight:700}
+.db{margin-top:8px;font-size:13px}.db code{font-size:12.5px}
+.ppl{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:10px 0}
+.pp{border-radius:12px;background:#F4F7F6;text-align:center;padding:8px 0;font-size:22px;transition:.3s;border:3px solid transparent}
+.pp small{display:block;font-size:11px;font-weight:800;color:var(--mut)}
+.pp.pick{border-color:var(--ac);background:#FCE8F1;transform:translateY(-4px)}
+.risk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.risk button{border:3px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-weight:800;min-height:70px}
+.risk button small{display:block;font-size:12px;margin-top:4px}
+.risk button.low{border-color:#2AA36B;background:#DDF6E8;color:#13603D}.risk button.high{border-color:#C62828;background:#FFE3E3;color:#A32A2A}
+/* word editor */
+.wd{border:2px solid #B8C3C0;border-radius:12px;overflow:hidden;background:#fff;margin-top:10px}
+.wdt{background:#2B579A;color:#fff;font-weight:800;font-size:13px;padding:7px 12px}
+.wtabs{display:flex;gap:2px;background:#2B579A;padding:0 8px}
+.wtabs button{border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:6px 6px 0 0}
+.wtabs button.on{background:#F3F3F3;color:#2B579A}
+.wrib{display:flex;gap:16px;align-items:stretch;background:#F3F3F3;border-bottom:1px solid #D0D0D0;padding:8px 10px;flex-wrap:wrap}
+.wrib[hidden]{display:none}
+.grp{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding-right:14px;border-right:1px solid #D9D9D9}
+.grp small{font-size:11px;color:#666}
+.wb{border:1px solid #C9C9C9;background:#fff;border-radius:6px;min-width:32px;height:32px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+.wb.wide{font-size:13px;font-weight:700}
+.wb.on,.sty.on{border-color:#2B579A;background:#DCE6F5}
+.wb svg{fill:#333}
+.sty{border:1px solid #C9C9C9;background:#fff;border-radius:6px;width:84px;height:48px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#444;line-height:1.2}
+.sty span{font:15px Calibri,Carlito,sans-serif;color:#111}
+.symdd{position:absolute;top:36px;left:0;background:#fff;border:1px solid #C9C9C9;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.15);display:flex;gap:4px;padding:6px;z-index:5}
+.symdd[hidden]{display:none}
+.symdd button{width:40px;height:40px;border:1px solid #DDD;background:#fff;border-radius:6px;font-size:20px}
+.symdd button:hover{background:#DCE6F5}
+.wpage{background:#E6E6E6;padding:18px 14px}
+.sheet{background:#fff;max-width:600px;margin:0 auto;min-height:270px;padding:30px 38px;box-shadow:0 2px 8px rgba(0,0,0,.15);font:15px/1.45 Calibri,Carlito,Arial,sans-serif;color:#111;outline:none}
+.sheet h1{font:400 24px/1.2 "Calibri Light",Calibri,Carlito,sans-serif;color:#2F5496;margin:0 0 10px}
+.sheet p{margin:0 0 8px;min-height:1em}
+.sheet ul{margin:0 0 8px;padding-left:26px}
+.wstat{display:flex;justify-content:space-between;background:#2B579A;color:#fff;font-size:11.5px;padding:3px 12px;white-space:pre}
+.hint ol{margin:6px 0 0;padding-left:22px}
+@media(max-width:640px){.app{grid-template-columns:1fr}.syms{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.ppl{grid-template-columns:repeat(4,1fr)}.risk{grid-template-columns:repeat(2,1fr)}.pscore{grid-template-columns:1fr}.sheet{padding:20px}.bins{grid-template-columns:1fr}}
+
+/* ===== upgrade: practice timer, lesson stepper, demo tabs, exam guards, solve demo ===== */
+.pchip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 12px 5px 6px;font-weight:800;font-size:13px;background:#FFF3D6;color:#7A5200;border:2px solid #FFE0A0;white-space:nowrap}
+.pchip svg{width:24px;height:24px;transform:rotate(-90deg)}
+.pchip.ok{background:#DDF6E8;color:#13603D;border-color:#BDEBD3}
+.lesson .card{animation:rise .55s cubic-bezier(.2,.8,.3,1) both}
+.lesson .stage{animation-delay:.12s}
+.lesson .lhead{animation:rise .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.stpbar{display:flex;align-items:center;gap:10px;margin:-6px 0 14px;flex-wrap:wrap}
+.stpbar .lbl2{font-weight:800;font-size:13px;color:var(--ac)}
+.stpdots{display:flex;gap:6px;flex:1;min-width:80px}
+.stpdots i{height:6px;flex:1;border-radius:3px;background:#E3ECE8;transition:background .3s}
+.stpdots i.on{background:var(--ac)}
+.stpnav{display:flex;gap:8px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.stpnav .btn{min-height:42px;padding:9px 16px}
+.stpall{background:none;border:0;color:var(--mut);font-weight:800;text-decoration:underline;font-size:13px;margin-left:auto}
+.stp{display:none}
+.stp.on{display:block}
+.stp.on>*{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
+.stp.on>*:nth-child(2){animation-delay:.12s}.stp.on>*:nth-child(3){animation-delay:.24s}.stp.on>*:nth-child(4){animation-delay:.36s}
+.stp.on tr,.stp.on li{animation:rise .45s both}
+.stp.on tr:nth-child(2),.stp.on li:nth-child(2){animation-delay:.15s}.stp.on tr:nth-child(3),.stp.on li:nth-child(3){animation-delay:.3s}.stp.on tr:nth-child(4),.stp.on li:nth-child(4){animation-delay:.45s}.stp.on tr:nth-child(5),.stp.on li:nth-child(5){animation-delay:.6s}.stp.on tr:nth-child(6),.stp.on li:nth-child(6){animation-delay:.75s}.stp.on tr:nth-child(7){animation-delay:.9s}
+.txt.all .stp{display:block}.txt.all .stpnav .btn{display:none}
+.qc.later{display:none}
+.dtabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px}
+.dtabs button{border:0;background:#F1F5F3;border-radius:12px;padding:9px 14px;font-weight:800;color:var(--mut);font-size:14px;transition:.2s}
+.dtabs button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px -4px var(--ac)}
+.dpanel{display:none}.dpanel.on{display:block;animation:rise .45s both}
+.dpanel>h3:first-child{display:none}
+.tryme{position:relative}
+.tryme::after{content:"👆 Try it!";position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#1B262C;color:#fff;font:800 12px Nunito,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap;animation:bob 1.2s ease-in-out infinite;pointer-events:none;z-index:5}
+@keyframes bob{50%{transform:translate(-50%,-5px)}}
+.watch{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:12px 14px;margin:0 0 12px;background:linear-gradient(90deg,#1B262C,#2B3B44);color:#fff;text-align:left;cursor:pointer;box-shadow:0 8px 20px -10px #000}
+.watch i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--sun);color:#3A2A00;display:grid;place-items:center;font-size:18px;flex:none;animation:pulse3 1.6s infinite}
+.watch b{display:block;font-size:16px}.watch small{opacity:.8;font-weight:700}
+@keyframes pulse3{50%{box-shadow:0 0 0 8px rgba(255,194,61,.25)}}
+.dmodal{position:fixed;inset:0;z-index:90;background:rgba(10,20,25,.72);display:grid;place-items:center;padding:14px}
+.dbox{background:#fff;border-radius:22px;width:min(980px,100%);max-height:calc(100svh - 28px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:rise .35s both}
+.dhead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--g);color:#fff}
+.dhead h3{font-size:20px;flex:1}
+.dhead .chip{background:rgba(255,255,255,.18);color:#fff}
+.dcap{padding:12px 16px;font-weight:800;font-size:16px;background:#FFF6DD;color:#3A2A00;min-height:52px;display:flex;align-items:center;gap:10px}
+.dcap span{flex:1}
+.dprog{height:5px;background:#F1E3B8}.dprog i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.dwrap{position:relative;overflow:auto;padding:4px 16px 18px;flex:1}
+.dcur{position:absolute;left:30px;top:30px;width:26px;height:26px;z-index:50;pointer-events:none;transition:left .6s cubic-bezier(.4,0,.2,1),top .6s cubic-bezier(.4,0,.2,1);transform:translate(-4px,-3px)}
+.dcur::before{content:"";position:absolute;inset:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 9-6.5 1.5L9 19z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.dcur.clk::after{content:"";position:absolute;left:-10px;top:-10px;width:30px;height:30px;border-radius:50%;border:3px solid var(--coral);animation:ripple .5s forwards}
+@keyframes ripple{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.dfoot{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.dfoot .mut{font-size:13px;margin-left:auto;font-weight:700}
+.fslock{position:fixed;inset:0;z-index:95;background:rgba(14,30,26,.94);display:grid;place-items:center;padding:20px;color:#fff;text-align:center}
+.fslock .card{color:var(--ink);max-width:480px;padding:28px}
+.slow{position:fixed;inset:0;z-index:92;background:rgba(10,20,25,.6);display:grid;place-items:center;padding:16px}
+.slow .card{max-width:440px;padding:26px;text-align:center;animation:rise .3s both}
+.slow .turtle{font-size:58px;animation:bob2 1.4s ease-in-out infinite;display:inline-block}
+@keyframes bob2{50%{transform:translateY(-6px) rotate(-4deg)}}
+.slow .bar3{height:8px;border-radius:4px;background:#EEF4F1;overflow:hidden;margin:14px 0}.slow .bar3 i{display:block;height:100%;background:var(--sun);width:0}
+#nav.lockd .ng button:not(.c),#nav.lockd #sub{pointer-events:none;opacity:.5}
+.qn-wait{background:#9FB4AD!important;box-shadow:0 4px 0 #7E938C!important}
+.gatebox{max-width:520px;width:100%;padding:32px;text-align:center}
+.gring{width:170px;height:170px;margin:6px auto 14px;position:relative}
+.gring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gring div{position:absolute;inset:0;display:grid;place-items:center;font:800 32px "Baloo 2",sans-serif;color:var(--g)}
+.gring small{display:block;font:700 13px Nunito,sans-serif;color:var(--mut)}
+.tun{margin-top:16px;text-align:left}
+.tun summary{cursor:pointer;font-weight:800;color:var(--mut);font-size:14px}
+.integ{margin-top:10px;font-size:13.5px;font-weight:700}
+.minic{position:fixed;width:9px;height:9px;border-radius:2px;z-index:60;pointer-events:none;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
+@media(max-width:640px){.pchip{font-size:12px}.dcap{font-size:14.5px}}
+/* teacher results */
+.rsec{grid-column:1/-1}
+.rhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rmsg{margin-top:12px}
+.rstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.rstats div{background:#F4F8F6;border-radius:14px;padding:10px 14px}
+.rstats b{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--g)}
+.rstats span{font-size:13px;font-weight:700;color:var(--mut)}
+.rbars{display:grid;gap:6px;margin-top:12px}
+.rbar{display:grid;grid-template-columns:48px 1fr 52px 80px;gap:10px;align-items:center;font-weight:800;font-size:14px}
+.rbar div{height:14px;border-radius:7px;background:#EEF4F1;overflow:hidden}
+.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#2AA36B);border-radius:7px;transition:width .6s}
+.rbar small{color:var(--mut);font-weight:700}
+.rfil{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.seg2{display:flex;gap:4px;flex-wrap:wrap;background:#F1F5F3;border-radius:12px;padding:4px}
+.seg2 button{border:0;background:none;border-radius:9px;padding:6px 12px;font-weight:800;font-size:13px;color:var(--mut)}
+.seg2 button.on{background:#fff;color:var(--g);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.rtbl{overflow-x:auto}
+.rtbl table{font-size:14px}
+.rtbl th{white-space:nowrap}
+.rtbl td{white-space:nowrap}
+.tot{display:inline-block;font-weight:800;padding:2px 10px;border-radius:999px;background:linear-gradient(90deg,#DDF6E8 var(--p),#F4F7F6 var(--p));color:#13603D}
+.warnc{color:#C62828;font-weight:800}
+.rdel{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 8px;font-weight:800;color:#A32A2A;font-size:12px}
+.qrbox{display:flex;gap:14px;align-items:center;margin-top:14px;background:#F4F8F6;border-radius:16px;padding:10px 12px;max-width:460px;text-align:left}
+.qr{width:120px;height:120px;flex:none;background:#fff;border-radius:10px;display:grid;place-items:center;padding:4px}
+.qr svg{width:100%;height:100%}
+@media(max-width:640px){.rstats{grid-template-columns:repeat(2,minmax(0,1fr))}.rbar{grid-template-columns:44px 1fr 46px}.rbar small{display:none}.qrbox{flex-direction:column;text-align:center}}
+.steps [data-l],#gb,#bl{display:none!important}
+</style>
+
+<div id="app"><div class="center"><p class="mut">Loading ICT revision…</p></div></div>
+
+<script>
+{
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h=s=>{let x=2166136261;for(const c of String(s)){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuf=(arr,r)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>[...Array(n).keys()];
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const examCode=()=>String(1000+h('ict11|'+today())%9000);
+const TEACHER=null,DUR=25*60*1000,CLASSES=['11A','11B'];
+const COLORS=['#FF6B6B','#3D9BF5','#8B6CFF','#F2A10F','#1F8A6A','#E2558F','#14594A'];
+const LS='ict11_exam_v1';
+let S={},V={screen:'join'},timers=[],tick=null;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
+const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
+const SELF_URL=location.origin+location.pathname,GRADE_NAME='Grade 11';
+
+/* ================= upgrade module (practice lock, dynamic lessons, exam guards, solve demo) ================= */
+const EXAM_ONLY=true;const PRACTICE=0;
+let lastAct=Date.now();
+['pointerdown','keydown','scroll','pointermove','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const pracOk=()=>(S.practice||0)>=PRACTICE||S.unlocked;
+function pracChip(){if(EXAM_ONLY)return'';if(V.presenter||!S.name)return'';const p=Math.min(PRACTICE,S.practice||0),ok=pracOk(),f=ok?1:p/PRACTICE;
+ return `<span class="pchip ${ok?'ok':''}" id="pchip" title="Practise at least 10 minutes in the lessons to unlock the exam"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="4"/><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="75.4" stroke-dashoffset="${75.4*(1-f)}"/></svg><span>${ok?'Exam unlocked':'Practice '+fmtT(p)+' / 10:00'}</span></span>`}
+setInterval(()=>{if(V.screen!=='lesson'||V.presenter||!S.name||document.hidden||Date.now()-lastAct>90000)return;const was=pracOk();S.practice=(S.practice||0)+1;if(S.practice%5===0)save();const c=document.getElementById('pchip');if(c)c.outerHTML=pracChip();if(!was&&pracOk()){save();toast('🎉 10 minutes done! The exam is now unlocked. Click “📝 Exam” when you are ready.')}},1000);
+function toast(t){const d=document.createElement('div');d.className='slow';d.innerHTML=`<div class="card"><div class="turtle">🎉</div><p style="font-weight:800;font-size:17px">${esc(t)}</p><button class="btn">OK</button></div>`;d.querySelector('button').onclick=()=>d.remove();document.body.append(d)}
+
+/* ---- lesson: text stepper, demo tabs, autoplay, hints ---- */
+function enhanceLesson(){
+ const txt=$('.txt');if(!txt)return;const qc=$('.qc',txt);const blocks=[...txt.children].filter(c=>c!==qc);
+ const big=b=>b.matches('.tbl,ul,ol,.terms,.cp,.fbox,.note,.hint,table');
+ const steps=[];let cur=[];blocks.forEach(b=>{if(cur.length&&(cur.some(big)||(cur.length>=2&&!big(b))))steps.push(cur),cur=[];cur.push(b)});if(cur.length)steps.push(cur);
+ if(steps.length>1){
+  const bar=document.createElement('div');bar.className='stpbar';bar.innerHTML=`<span class="lbl2"></span><div class="stpdots">${steps.map(()=>'<i></i>').join('')}</div>`;
+  const wraps=steps.map(g=>{const w=document.createElement('div');w.className='stp';g.forEach(b=>w.append(b));return w});
+  const nav=document.createElement('div');nav.className='stpnav';nav.innerHTML=`<button class="btn ghost sm" data-s="-1">← Back</button><button class="btn sm" data-s="1">Next idea →</button><button class="stpall" type="button">Show all</button>`;
+  txt.prepend(bar);wraps.forEach(w=>txt.insertBefore(w,qc));txt.insertBefore(nav,qc);qc.classList.add('later');
+  let k=0;const show=n=>{k=Math.max(0,Math.min(steps.length-1,n));wraps.forEach((w,i)=>w.classList.toggle('on',i===k));$$('.stpdots i',bar).forEach((d,i)=>d.classList.toggle('on',i<=k));$('.lbl2',bar).textContent=`Idea ${k+1} of ${steps.length}`;
+   $('[data-s="-1"]',nav).disabled=k===0;const nx=$('[data-s="1"]',nav);nx.hidden=k===steps.length-1;qc.classList.toggle('later',k<steps.length-1&&!txt.classList.contains('all'))};
+  $$('[data-s]',nav).forEach(b=>b.onclick=()=>{show(k+ +b.dataset.s);if(innerWidth<900)txt.scrollIntoView({behavior:'smooth',block:'start'})});
+  $('.stpall',nav).onclick=e=>{const on=txt.classList.toggle('all');e.target.textContent=on?'One idea at a time':'Show all';qc.classList.toggle('later',!on&&k<steps.length-1)};
+  show(0)}
+ const st=$('.stage');if(!st)return;const kids=[...st.children];const hs=kids.filter(c=>c.tagName==='H3');
+ if(hs.length>=2){const tabs=document.createElement('div');tabs.className='dtabs';const panels=[];let p=null;kids.forEach(c=>{if(c.tagName==='H3'){p=document.createElement('div');p.className='dpanel';panels.push(p);st.append(p)}if(p)p.append(c)});
+  tabs.innerHTML=hs.map((h,i)=>`<button type="button" data-dt="${i}">${i+1}. ${esc(h.textContent)}</button>`).join('');st.prepend(tabs);
+  const sel=i=>{panels.forEach((x,j)=>x.classList.toggle('on',j===i));$$('button',tabs).forEach((b,j)=>b.classList.toggle('on',j===i));st.dataset.touched='';afterMount(true)};
+  $$('button',tabs).forEach(b=>b.onclick=()=>sel(+b.dataset.dt));panels[0].classList.add('on');$('button',tabs).classList.add('on')}
+}
+function afterMount(again){
+ const st=$('.stage');if(!st)return;const pnl=$('.dpanel.on',st)||st;
+ if(!again){st.addEventListener('pointerdown',()=>{st.dataset.touched='1';$$('.tryme',st).forEach(x=>x.classList.remove('tryme'))},{capture:true});
+  $$('.qc .row button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.j==='0')burst(b)}));
+  if(typeof DEMO!=='undefined'&&V.li===L.length-1){const w=document.createElement('button');w.className='watch';w.type='button';w.innerHTML='<i>▶</i><span><b>Watch how to solve it</b><small>A step-by-step animated demo</small></span>';w.onclick=openDemo;(st.querySelector('.dtabs')||st.firstElementChild).after(w)}}
+ $$('.tryme',st).forEach(x=>x.classList.remove('tryme'));
+ const play=[...pnl.querySelectorAll('button')].find(b=>/^▶/.test(b.textContent.trim())&&!b.classList.contains('watch'));
+ if(play)setTimeout(()=>{if(document.body.contains(play)&&!st.dataset.touched&&play.offsetParent)play.click()},900);
+ const ctl=[...pnl.querySelectorAll('button:not(.watch):not([data-dt]),.sl,.part,.term,.flip,label,.case')].find(e=>e.offsetParent&&e!==play)||play;
+ if(ctl)setTimeout(()=>{if(!st.dataset.touched&&document.body.contains(ctl)&&ctl.offsetParent)ctl.classList.add('tryme')},play?2600:700)}
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const d=document.createElement('i');d.className='minic';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';d.style.background=COLORS[i%COLORS.length];const a=Math.random()*Math.PI*2,s=40+Math.random()*60;d.style.setProperty('--dx',Math.cos(a)*s+'px');d.style.setProperty('--dy',Math.sin(a)*s+'px');document.body.append(d);setTimeout(()=>d.remove(),1000)}}
+
+/* ---- exam gate: unlocks after 10 minutes of practice ---- */
+function renderGate(){
+ document.documentElement.style.setProperty('--ac','#F2A10F');const A=S.exams&&S.exams.A;const p=Math.min(PRACTICE,S.practice||0),ok=pracOk();
+ app.innerHTML=topBar()+`<div class="center"><div class="card gatebox">${ok?`<div style="font-size:56px">🎉</div><h2 style="font-size:34px;color:var(--g)">Exam unlocked!</h2><p class="mut" style="font-size:17px">You practised for 10 minutes. <b>Exam A</b> lasts 25 minutes and opens in <b>full screen</b>. Read every question carefully: there is no prize for finishing first.</p>
+  <button class="btn sun" id="gs" style="width:100%;font-size:18px;margin-top:6px">▶ Go to Exam A</button>`:
+  `<h2 style="font-size:32px;color:var(--g)">Practise first!</h2><div class="gring"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="none" stroke="#FFF1D0" stroke-width="16"/><circle cx="85" cy="85" r="72" fill="none" stroke="#F2A10F" stroke-width="16" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="${452.4*(1-p/PRACTICE)}"/></svg><div><span>${fmtT(p)}<small>of 10:00</small></span></div></div>
+  <p style="font-size:17px">Practise <b>at least 10 minutes</b> in the lessons, then the exam unlocks and you can take it. You need <b>${Math.ceil((PRACTICE-p)/60)} more minute${Math.ceil((PRACTICE-p)/60)>1?'s':''}</b>.</p><p class="mut" style="font-size:14px">Time counts while you read and use the demos (not when the page is left idle).</p>
+  <button class="btn" id="gb" style="width:100%;font-size:17px">📚 Back to the lessons</button>
+  <details class="tun"><summary>Teacher: unlock now</summary><form id="gf"><div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div><p id="ge" style="color:#C62828;font-weight:700;min-height:22px;margin:0;text-align:center"></p></form></details>`}
+ ${A&&A.submittedAt?`<button type="button" class="btn ghost" id="seer" style="width:100%;margin-top:10px">See my results</button>`:''}</div></div>`;
+ wireTop();
+ const gs=$('#gs');if(gs)gs.onclick=()=>{buildExams();go('cover',{ex:'A'})};
+ const gb=$('#gb');if(gb)gb.onclick=()=>go('lesson',{li:S.li||0,presenter:false});
+ const tun=$('.tun');if(tun)tun.addEventListener('toggle',()=>{if(tun.open)wirePin('#gf',code=>{if(code===examCode()){S.unlocked=true;save();renderGate()}else{$('#ge').textContent='Wrong code.';$$('#gf .pin input').forEach(x=>x.value='');$('#gf .pin input').focus()}})});
+ const r=$('#seer');if(r)r.onclick=()=>go('result',{ex:S.exams.B&&S.exams.B.submittedAt?'B':'A'});
+}
+
+/* ---- exam guards: full screen lock, leaving the page, rushing ---- */
+const GX={};
+function enterFS(){const d=document.documentElement;try{if(d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+function exitFS(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function examGuardsOff(){if(GX.fs)document.removeEventListener('fullscreenchange',GX.fs);if(GX.vis)document.removeEventListener('visibilitychange',GX.vis);if(GX.cm)document.removeEventListener('contextmenu',GX.cm);clearInterval(GX.qt);$$('.fslock').forEach(x=>x.remove());GX.fs=GX.vis=GX.cm=null}
+function examGuards(E){examGuardsOff();
+ const lock=()=>{if($('.fslock'))return;const d=document.createElement('div');d.className='fslock';d.innerHTML=`<div class="card"><div style="font-size:52px">🔒</div><h2 style="font-size:28px;color:var(--g)">Your exam is paused</h2><p>You left full screen. Go back to full screen to continue. <b>The timer is still running.</b></p><p class="mut" style="font-weight:700">Full-screen exits: ${E.exits||0}. Mr Ghayth will see this number.</p><button class="btn sun" style="width:100%">⛶ Back to full screen</button></div>`;d.querySelector('button').onclick=()=>enterFS();document.body.append(d)};
+ GX.fs=()=>{if(V.screen!=='exam')return;if(document.fullscreenElement){E.fsOK=true;save();$$('.fslock').forEach(x=>x.remove())}else if(E.fsOK){E.exits=(E.exits||0)+1;save();lock()}};
+ GX.vis=()=>{if(V.screen!=='exam')return;if(document.hidden){E.away=(E.away||0)+1;save()}else if(E.away)slowDown('👀','You left the exam page','Switching tabs or apps during the exam is not allowed. This was recorded ('+E.away+' time'+(E.away>1?'s':'')+').',4)};
+ GX.cm=e=>{if(V.screen==='exam')e.preventDefault()};
+ document.addEventListener('fullscreenchange',GX.fs);document.addEventListener('visibilitychange',GX.vis);document.addEventListener('contextmenu',GX.cm);
+ if(document.fullscreenElement)E.fsOK=true;else if(E.fsOK)lock()}
+function slowDown(icon,title,msg,secs,after){const d=document.createElement('div');d.className='slow';d.innerHTML=`<div class="card"><div class="turtle">${icon}</div><h3 style="font-size:24px;margin:6px 0">${esc(title)}</h3><p>${esc(msg)}</p><div class="bar3"><i></i></div><button class="btn" disabled>Wait ${secs}s</button></div>`;
+ document.body.append(d);const b=d.querySelector('button'),bar=d.querySelector('.bar3 i');let t=0;const iv=setInterval(()=>{t+=.1;bar.style.width=Math.min(100,t/secs*100)+'%';if(t>=secs){clearInterval(iv);b.disabled=false;b.textContent='I will take my time ✓'}else b.textContent=`Wait ${Math.ceil(secs-t)}s`},100);b.onclick=()=>{d.remove();after&&after()}}
+const MINT={1:8,2:6,3:40,4:0};
+function qHook(E,it,qa){E.tq=E.tq||{};const k=it.k,need=MINT[it.sec]*1000,t0=Date.now(),base=E.tq[k]||0;clearInterval(GX.qt);
+ const qn=$('#qn',qa),label=qn?qn.textContent:'';
+ const tickQ=()=>{const spent=base+Date.now()-t0;E.tq[k]=spent;const left=Math.ceil((need-spent)/1000);const nav=$('#nav');
+  if(left>0){qn.disabled=true;qn.classList.add('qn-wait');qn.textContent=`⏳ Think… ${left}s`;nav&&nav.classList.add('lockd')}else{qn.disabled=false;qn.classList.remove('qn-wait');qn.textContent=label;nav&&nav.classList.remove('lockd');clearInterval(GX.qt)}};
+ if(qn&&need>base){tickQ();GX.qt=setInterval(()=>{if(!document.body.contains(qn)){clearInterval(GX.qt);return}tickQ()},250)}
+ $$('.opt',qa).forEach(b=>b.addEventListener('click',()=>{const spent=base+Date.now()-t0;E.fastW=E.fastW||{};if(spent<3500&&!E.fastW[k]){E.fastW[k]=1;E.fast=(E.fast||0)+1;save();
+  slowDown('🐢','Slow down!',E.fast>=3?`You have answered ${E.fast} questions in under 4 seconds. Read the whole question and every option before you choose.`:'You answered in less than 4 seconds. Read the question again and check every option before you decide.',E.fast>=3?10:5)}}));
+ if(it.sec===4&&typeof DEMO!=='undefined'){const w=document.createElement('button');w.className='watch';w.type='button';w.innerHTML='<i>▶</i><span><b>Watch how to solve a task like this</b><small>An animated demo with different example data</small></span>';w.onclick=openDemo;const h=$('.hint',qa);(h||$('h2',qa)).before(w)}}
+function earlyGuard(E,cont){const left=E.startedAt+DUR-Date.now();if(left>10*60000&&!GX.early){GX.early=1;const m=Math.floor(left/60000);slowDown('⏰',`You still have ${m} minutes!`,'Use this time to check every answer, especially the opinion and the practical question. Rushing costs marks.',10,cont);return true}return false}
+const integ=E=>`<p class="integ mut">Full-screen exits: <b>${E.exits||0}</b> · Left the page: <b>${E.away||0}</b> · Very fast answers: <b>${E.fast||0}</b></p>`;
+
+/* ---- animated "how to solve" demo ---- */
+function openDemo(){
+ const m=document.createElement('div');m.className='dmodal';m.innerHTML=`<div class="dbox" role="dialog" aria-label="How to solve"><div class="dhead"><h3>🎬 ${esc(DEMO.title)}</h3><span class="chip">Demo · example data</span></div><div class="dcap"><span id="dcap">Getting ready…</span></div><div class="dprog"><i id="dpr"></i></div><div class="dwrap" id="dwrap"><div class="dcur" id="dcur"></div><div id="darea"></div></div><div class="dfoot"><button class="btn sm" id="dpause">⏸ Pause</button><button class="btn ghost sm" id="dreplay">↻ Replay</button><button class="btn ghost sm" id="dclose">✕ Close</button><span class="mut">The demo uses different data from your task.</span></div></div>`;
+ document.body.append(m);let tok=0,paused=false;const wrap=$('#dwrap',m),cur=$('#dcur',m),area=$('#darea',m);
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const ctx={say:t=>{$('#dcap',m).textContent=t},
+  async wait(ms){const my=tok;let e=0;while(e<ms){await sleep(40);if(my!==tok||!document.body.contains(m))throw 'stop';if(!paused)e+=40}},
+  async to(el){el.scrollIntoView({block:'nearest',inline:'nearest'});const r=el.getBoundingClientRect(),w=wrap.getBoundingClientRect();cur.style.left=(r.left-w.left+wrap.scrollLeft+Math.min(r.width/2,40))+'px';cur.style.top=(r.top-w.top+wrap.scrollTop+r.height/2)+'px';await ctx.wait(700)},
+  async tap(el){await ctx.to(el);cur.classList.remove('clk');void cur.offsetWidth;cur.classList.add('clk');el.click();await ctx.wait(450)},
+  async type(el,text,sp=55){if(el.isContentEditable){const s=getSelection();if(!el.contains(s.anchorNode)){el.focus();const r=document.createRange();r.selectNodeContents(el);r.collapse(false);s.removeAllRanges();s.addRange(r)}}else el.focus();
+   for(const ch of text){if(el.isContentEditable){const s=getSelection();if(!el.contains(s.anchorNode)){el.focus();const r=document.createRange();r.selectNodeContents(el);r.collapse(false);s.removeAllRanges();s.addRange(r)}document.execCommand(ch==='\n'?'insertParagraph':'insertText',false,ch)}else{el.value+=ch;el.dispatchEvent(new Event('input',{bubbles:true}))}await ctx.wait(sp)}},
+  key(el,k){el.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}))}};
+ const run=async()=>{tok++;const my=tok;paused=false;$('#dpause',m).textContent='⏸ Pause';area.textContent='';cur.style.left='30px';cur.style.top='30px';const x=DEMO.setup(area);
+  try{for(let i=0;i<DEMO.steps.length;i++){$('#dpr',m).style.width=(i/DEMO.steps.length*100)+'%';await DEMO.steps[i](ctx,x);await ctx.wait(900)}$('#dpr',m).style.width='100%';ctx.say('✅ Done! Now close the demo and try it yourself.')}catch(e){if(e!=='stop')ctx.say('Demo stopped.')}};
+ $('#dpause',m).onclick=()=>{paused=!paused;$('#dpause',m).textContent=paused?'▶ Play':'⏸ Pause'};
+ $('#dreplay',m).onclick=run;$('#dclose',m).onclick=()=>{tok++;m.remove()};
+ later(run,300)}
+const to20=t=>+(Number(t)*20/16).toFixed(2);
+
+/* ================= teacher results (QR scan + code entry, saved privately) ================= */
+const encName=n=>[...String(n)].map(c=>c.codePointAt(0).toString(36).padStart(4,'0')).join('');
+const decName=s=>{let o='';for(let i=0;i+4<=s.length;i+=4)o+=String.fromCodePoint(parseInt(s.slice(i,i+4),36));return o};
+const rSig=a=>h(a.join('|')+'|ictres').toString(36).slice(-4);
+function resHash(E,g){const f=[V.ex,g.total,g.sm,g.st,g.so,g.sp,E.exits||0,E.away||0,E.fast||0,S.cls.toLowerCase(),encName(S.name)];return 'r-'+f.join('-')+'-'+rSig(f)}
+function parseRes(t){const p=String(t).split('-');if(p.length!==12)return null;const f=p.slice(0,11);if(rSig(f)!==p[11])return null;const n=f.slice(1,9).map(Number);if(!/^[AB]$/.test(f[0])||n.some(isNaN))return null;
+ const cls=CLASSES.find(c=>c.toLowerCase()===f[9]);if(!cls)return null;
+ return{ex:f[0],total:n[0],sm:n[1],st:n[2],so:n[3],sp:n[4],exits:n[5],away:n[6],fast:n[7],cls,name:decName(f[10]),src:'qr'}}
+function qrBox(E,g){return `<div class="qrbox"><div class="qr" id="qr"><span class="mut">Loading QR…</span></div><div><b>📲 Show this to Mr Ghayth</b><p class="mut" style="margin:4px 0 0">He scans it with his phone to save your result. If it does not scan, read him your result code.</p></div></div>`}
+function drawQR(E,g){autoSave(E,g);const url=SELF_URL+'#'+resHash(E,g);let n=0;const go2=()=>{const el=$('#qr');if(!el)return;if(window.qrcode){try{const q=qrcode(0,'M');q.addData(url);q.make();el.innerHTML=q.createSvgTag({cellSize:3,margin:2,scalable:true})}catch(e){el.textContent=''}}else if(++n<40)setTimeout(go2,250);else el.innerHTML='<span class="mut">QR not available. Use the result code.</span>'};go2()}
+let pendingR=null;
+const readHash=()=>{const m=/^#(r-[0-9a-z-]+)$/i.exec(location.hash||'');if(m)pendingR=m[1].slice(2)};
+readHash();addEventListener('hashchange',()=>{readHash();if(pendingR){if(V.teacher&&V.screen==='teacher')mountResults();else go('tlogin')}});
+setTimeout(()=>{if(pendingR&&!V.teacher)go('tlogin')},60);
+let RDB=null,RDBp=null,RUN=null,RROWS=[],RFILT={c:'all',e:'all'};
+const resId=r=>(r.ex+'-'+r.cls+'-'+encName(r.name.trim().toLowerCase())).slice(0,190);
+function getDB(){if(!RDBp)RDBp=(async()=>{try{return await window.claude?.use?.('db')}catch(e){return null}})();return RDBp}
+async function saveRes(r){const db=await getDB();const row={...r,name:r.name.trim(),at:new Date().toLocaleString()};
+ if(!db){let L2=[];try{L2=JSON.parse(localStorage.getItem(LS+'_results')||'[]')}catch(e){}L2=L2.filter(x=>resId(x)!==resId(row));L2.push(row);try{localStorage.setItem(LS+'_results',JSON.stringify(L2))}catch(e){}RROWS=L2;drawRes();return 'local'}
+ try{await db.collection('results').doc(resId(row)).set(row);return 'ok'}catch(e){return e&&e.code||'error'}}
+async function delRes(r){const db=await getDB();if(!db){RROWS=RROWS.filter(x=>resId(x)!==resId(r));try{localStorage.setItem(LS+'_results',JSON.stringify(RROWS))}catch(e){}drawRes();return}try{await db.collection('results').doc(resId(r)).delete()}catch(e){}}
+function renderTeacher(){renderTeacherOld();if(V.teacher)mountResults()}
+async function mountResults(){
+ const tp=$('.tp');if(!tp)return;let sec=$('#rsec');
+ if(!sec){sec=document.createElement('section');sec.className='card rsec';sec.id='rsec';sec.innerHTML=`<div class="rhead"><div><h3 style="font-size:26px">📊 Results</h3><p class="mut" style="margin:2px 0 0">Results arrive here automatically when students submit. <a href="/teacher/" style="font-weight:800">See all grades →</a></p></div><div class="row"><button class="btn sm sun" id="rcsv">⬇ Download CSV</button></div></div>
+  <div class="rmsg msg" id="rmsg" hidden></div><div class="rstats" id="rstats"></div><div class="rbars" id="rbars"></div>
+  <div class="rfil"><div class="seg2" id="rfc"></div><div class="seg2" id="rfe"></div></div><div class="rtbl" id="rtbl"></div>`;
+  tp.prepend(sec);
+  $('#rcsv').onclick=dlCSV;
+  const vf=$('#vf');if(vf){const hh=vf.parentElement.querySelector('h3');if(hh)hh.textContent='Add a result by code';const btn=vf.querySelector('button');if(btn)btn.textContent='Verify & save';
+   vf.onsubmit=async e=>{e.preventDefault();const n=$('#vn').value.trim().replace(/\s+/g,' '),c=$('#vc').value.trim().toUpperCase(),m=$('#vm');const mm=/^([AB])(\d{2})-([0-9A-Z]{4})$/.exec(c);
+    if(!n||!mm){m.className='msg warn';m.textContent='Type the full name and a code like A13-7KQ2.';return}
+    const cls=CLASSES.find(k=>resultCode(n,k,mm[1],+mm[2])===c);
+    if(!cls){m.className='msg bad';m.textContent='✖ Not valid. Check the spelling of the name, or the code may be from another day.';return}
+    const old=RROWS.find(x=>resId(x)===resId({ex:mm[1],cls,name:n}));const r=old&&old.total===+mm[2]?old:{ex:mm[1],total:+mm[2],cls,name:n,src:'code'};
+    const st=await saveRes(r);m.className='msg '+(st==='ok'||st==='local'?'good':'bad');m.textContent=st==='ok'?`✓ Saved: ${n} · ${cls} · Exam ${mm[1]} · ${to20(+mm[2])} / 20`:st==='local'?`✓ Valid and saved on this device only: ${n} · ${cls} · ${to20(+mm[2])} / 20`:'Could not save. Check the internet connection and try again.';if(st==='ok'||st==='local'){$('#vn').value='';$('#vc').value=''}}}
+ }
+ const db=await getDB();const msg=$('#rmsg');
+ if(!db){msg.hidden=false;msg.className='rmsg msg warn';msg.textContent='Results could not be loaded. Check the internet connection.';try{RROWS=JSON.parse(localStorage.getItem(LS+'_results')||'[]')}catch(e){RROWS=[]}drawRes()}
+ else if(!RUN){$('#rtbl').innerHTML='<p class="mut">Loading results…</p>';const t=setTimeout(()=>{const x=$('#rtbl');if(x&&!RROWS.length)x.innerHTML='<p class="mut">Results cannot be reached right now. Check your connection.</p>'},10000);
+  RUN=db.collection('results').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);RROWS=s.docs.map(d=>d.data());drawRes()},e=>{clearTimeout(t);const x=$('#rtbl');if(x)x.innerHTML='<p class="mut">Results are not available in this view.</p>'})}
+ else drawRes();
+ if(pendingR){const r=parseRes(pendingR);pendingR=null;msg.hidden=false;
+  if(!r){msg.className='rmsg msg bad';msg.textContent='✖ This QR code is not valid.'}
+  else{const st=await saveRes(r);msg.className='rmsg msg '+(st==='ok'||st==='local'?'good':'bad');msg.textContent=st==='ok'?`✓ Scanned and saved: ${r.name} · ${r.cls} · Exam ${r.ex} · ${to20(r.total)} / 20`:st==='local'?`✓ Scanned: ${r.name} · ${to20(r.total)} / 20 (saved on this device only)`:'Could not save this result. Check the internet connection and try again.'}}}
+function drawRes(){const box=$('#rtbl');if(!box)return;
+ const fc=$('#rfc'),fe=$('#rfe');fc.innerHTML=['all',...CLASSES].map(c=>`<button data-c="${c}" class="${RFILT.c===c?'on':''}">${c==='all'?'All classes':c}</button>`).join('');fe.innerHTML=['all','A','B'].map(c=>`<button data-e="${c}" class="${RFILT.e===c?'on':''}">${c==='all'?'Both exams':'Exam '+c}</button>`).join('');
+ $$('button',fc).forEach(b=>b.onclick=()=>{RFILT.c=b.dataset.c;drawRes()});$$('button',fe).forEach(b=>b.onclick=()=>{RFILT.e=b.dataset.e;drawRes()});
+ const rows=RROWS.filter(r=>(RFILT.c==='all'||r.cls===RFILT.c)&&(RFILT.e==='all'||r.ex===RFILT.e)).sort((a,b)=>b.total-a.total||String(a.name).localeCompare(b.name));
+ const avg=a=>a.length?Math.round(a.reduce((s,r)=>s+r.total,0)/a.length/16*100):0;
+ $('#rstats').innerHTML=[['Results',rows.length],['Average',rows.length?avg(rows)+'%':'—'],['Best',rows.length?to20(rows[0].total)+' / 20':'—'],['Flags',rows.filter(r=>(r.exits||0)+(r.away||0)>0).length]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ $('#rbars').innerHTML=CLASSES.map(c=>{const a=RROWS.filter(r=>r.cls===c&&(RFILT.e==='all'||r.ex===RFILT.e));const v=avg(a);return `<div class="rbar"><span>${c}</span><div><i style="width:${v}%"></i></div><b>${a.length?v+'%':'—'}</b><small>${a.length} result${a.length===1?'':'s'}</small></div>`}).join('');
+ if(!rows.length){box.innerHTML='<p class="mut" style="text-align:center;padding:18px 0">No results yet. They appear here automatically when students submit.</p>';return}
+ const cell=v=>v==null||v===''?'<span class="mut">–</span>':esc(v);
+ box.innerHTML=`<table><thead><tr><th>Name</th><th>Class</th><th>Exam</th><th>MCQ</th><th>T/F</th><th>Opinion</th><th>Practical</th><th>Total</th><th>Exits</th><th>Left page</th><th>Fast</th><th>Saved</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Class">${esc(r.cls)}</td><td data-l="Exam">${esc(r.ex)}</td><td data-l="MCQ">${cell(r.sm)}</td><td data-l="T/F">${cell(r.st)}</td><td data-l="Opinion">${cell(r.so)}</td><td data-l="Practical">${cell(r.sp)}</td><td data-l="Total"><span class="tot" style="--p:${Math.round(r.total/16*100)}%">${to20(r.total)} / 20</span></td><td data-l="Exits" class="${r.exits?'warnc':''}">${cell(r.exits)}</td><td data-l="Left page" class="${r.away?'warnc':''}">${cell(r.away)}</td><td data-l="Fast" class="${r.fast>=3?'warnc':''}">${cell(r.fast)}</td><td data-l="Saved" class="mut" style="font-size:12.5px">${esc(r.at||'')}</td><td><button class="rdel" data-i="${i}" title="Delete this result">✕</button></td></tr>`).join('')}</tbody></table>`;
+ $$('.rdel',box).forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.i];if(b.dataset.sure){delRes(r)}else{b.dataset.sure=1;b.textContent='Delete?';setTimeout(()=>{if(document.body.contains(b)){delete b.dataset.sure;b.textContent='✕'}},3000)}})}
+async function dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Name','Class','Exam','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (20)','Full-screen exits','Left page','Fast answers','Saved'],...RROWS.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||b.total-a.total).map(r=>[r.name,r.cls,r.ex,r.sm,r.st,r.so,r.sp,to20(r.total),r.exits,r.away,r.fast,r.at])];
+ const csv=rows.map(r=>r.map(q).join(',')).join('\n');let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+ if(dl){try{await dl.save({filename:GRADE_NAME+' ICT results.csv',data:csv});return}catch(e){if(e&&e.code==='declined')return}}
+ const m=document.createElement('div');m.className='slow';m.innerHTML=`<div class="card" style="max-width:640px;text-align:left"><h3 style="font-size:22px">Copy your results</h3><p class="mut">Downloading is not available here. Select all the text below, copy it, and paste it into Excel.</p><textarea class="field" rows="10" style="font:13px ui-monospace,monospace"></textarea><button class="btn" style="margin-top:10px">Close</button></div>`;$('textarea',m).value=csv;$('button',m).onclick=()=>m.remove();document.body.append(m);$('textarea',m).select()}
+
+async function autoSave(E,g){
+ const mark=()=>{const b=$('.qrbox');if(b&&!document.querySelector('.autook')){const d=document.createElement('div');d.className='autook';d.style.cssText='background:#E3F6EC;color:#14594A;font-weight:800;padding:10px 14px;border-radius:12px;margin:12px 0 0';d.textContent='✅ Your result was saved automatically to Mr Ghayth’s table.';b.before(d)}};
+ if(E.autoSaved){mark();return}
+ const db=await getDB();if(!db)return;
+ const r=parseRes(resHash(E,g).slice(2));if(!r)return;r.src='auto';
+ if(await saveRes(r)==='ok'){E.autoSaved=true;save();mark()}
+}
+
+/* ---- copy protection: no copying, no outside pasting, no right-click, no print ---- */
+(function(){
+ const st=document.createElement('style');
+ st.textContent=`body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none;user-drag:none}
+@media print{body *{display:none!important}body::after{content:"Printing is turned off on this site.";display:block;font:20px sans-serif;padding:40px}}
+.nc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1b2350;color:#fff;font:700 14px/1.3 Nunito,system-ui,sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transition:.25s;z-index:99999;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.nc-toast.on{opacity:1;transform:translateX(-50%)}`;
+ document.head.append(st);
+ let tt,el;
+ function toast(m){if(!el){el=document.createElement('div');el.className='nc-toast';el.setAttribute('role','status');document.body.append(el)}el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
+ const editable=n=>{n=n&&n.nodeType===3?n.parentElement:n;return !!(n&&n.closest&&n.closest('input,textarea,[contenteditable]:not([contenteditable="false"])'))};
+ let inside='';                       // text copied from the student's own typing
+ function onCopy(e){
+  const sel=String(window.getSelection()||'');
+  const a=document.activeElement;
+  let txt=sel;
+  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')){try{txt=a.value.substring(a.selectionStart,a.selectionEnd)}catch(_){}}
+  if(editable(e.target)||editable(a)){inside=txt;return}   // own work: allowed, but only inside the site
+  e.preventDefault();toast('🔒 Copying is turned off on this site');
+ }
+ document.addEventListener('copy',onCopy,true);
+ document.addEventListener('cut',onCopy,true);
+ document.addEventListener('paste',e=>{
+  const t=(e.clipboardData&&e.clipboardData.getData('text'))||'';
+  if(t&&t===inside)return;            // pasting something they copied from their own work here
+  e.preventDefault();toast('🔒 Pasting from outside is turned off — type it yourself');
+ },true);
+ document.addEventListener('drop',e=>{if(!e.dataTransfer||!e.dataTransfer.types.includes('Files')){const t=e.dataTransfer&&e.dataTransfer.getData('text');if(t&&t!==inside){e.preventDefault();toast('🔒 Dropping text is turned off')}}},true);
+ document.addEventListener('contextmenu',e=>{e.preventDefault();toast('🔒 Right-click is turned off on this site')},true);
+ document.addEventListener('selectstart',e=>{if(!editable(e.target))e.preventDefault()},true);
+ document.addEventListener('dragstart',e=>{if(!editable(e.target))e.preventDefault()},true);
+ document.addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+  if(m&&(k==='p'||k==='s'||k==='u')){e.preventDefault();toast('🔒 That shortcut is turned off');return}
+  if(m&&k==='a'&&!editable(e.target)){e.preventDefault()}
+  if(e.key==='F12'||(m&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))){e.preventDefault()}
+ },true);
+ window.addEventListener('beforeprint',()=>toast('🔒 Printing is turned off'));
+})();
+
+/* ---------- tolerant marking ---------- */
+const tlz=s=>String(s??'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+const tnumz=v=>{const x=parseFloat(String(v??'').replace(/[$,\s]/g,''));return Number.isFinite(x)?x:null};
+const tokz=(a,b)=>a!==null&&Math.abs(a-b)<=Math.max(1e-6,Math.abs(b)*1e-6);
+const halfz=n=>Math.max(1,Math.ceil(n/2));
+// Opinion: one clear sentence is enough for full marks.
+opinionScore=function(t){t=(t||'').trim();const low=t.toLowerCase();
+ const n=(low.match(/[a-z\u0600-\u06ff0-9']+/g)||[]).length;
+ const word=LESSONWORDS.some(w=>low.includes(w))||/\b(because|so|since|think|believe|agree|disagree|should|shouldn|must|important|better|good|bad|help|helps|protect|protects|safe|unsafe|risk|useful|need)\b/.test(low);
+ const ex=/for example|for instance|e\.g|such as|example|like when|like a|like if/.test(low)||n>=15;
+ const sent=n>=3;
+ const score=n===0?0:n<3?1:(word||ex)?3:2;
+ return{sent,word,ex,score}};
+
+checkDoc=function(blocks,v){
+ const title=tlz(v.title);const has=b=>title&&tlz(b.text).includes(title);
+ const typed=blocks.some(has);
+ const h1=blocks.some(b=>/^h[1-3]$/.test(b.t)&&has(b));
+ const lis=blocks.filter(b=>b.t==='li'&&b.text.trim());
+ const all=blocks.map(b=>b.text.toLowerCase()).join(' ');
+ const matched=STRAT.filter(re=>re.test(all)).length;
+ const strat=lis.length>=3||(lis.length>=1&&matched>=halfz(STRAT.length))||matched===STRAT.length;
+ const symLoose=blocks.some(b=>b.text.includes(v.sym));
+ const sym=symLoose;
+ return{typed,h1,strat,sym,symLoose,p1:(typed?1:0)+(h1?1:0),p2:(strat?1:0)+(sym?1:0)}};
+
+
+/* ================= mini Word editor ================= */
+const normT=s=>String(s??'').toLowerCase().replace(/[^a-z0-9©®™]+/g,' ').trim();
+function docBlocks(ed){const out=[];const add=(t,text)=>{text=text.replace(/ /g,' ').trim();if(text||t==='li')out.push({t,text})};
+ const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){if(c.textContent.trim())add('p',c.textContent);continue}if(c.nodeType!==1)continue;const tg=c.tagName;
+  if(/^H[1-6]$/.test(tg))add('h1',c.textContent);else if(tg==='UL'||tg==='OL'){c.querySelectorAll('li').forEach(li=>add('li',li.textContent))}else if(tg==='LI')add('li',c.textContent);else if(tg==='P'||tg==='DIV'){if(c.querySelector('ul,ol,h1,h2,h3,p,div'))walk(c);else add('p',c.textContent)}else if(tg==='BR'){}else add('p',c.textContent)}};
+ walk(ed);return out.filter(b=>b.text!==''||b.t!=='li')}
+function renderBlocks(ed,blocks){ed.textContent='';let ul=null;(blocks||[]).forEach(b=>{if(b.t==='li'){if(!ul){ul=document.createElement('ul');ed.append(ul)}const li=document.createElement('li');li.textContent=b.text;ul.append(li);return}ul=null;const e=document.createElement(b.t==='h1'?'h1':'p');e.textContent=b.text||'';if(!b.text)e.append(document.createElement('br'));ed.append(e)});
+ if(!ed.childNodes.length){const p=document.createElement('p');p.append(document.createElement('br'));ed.append(p)}}
+function mountWord(el,{blocks,onChange,file='Document1'}){
+ el.innerHTML=`<div class="wd"><div class="wdt">${esc(file)} - Word</div><div class="wtabs"><button type="button" data-tab="home" class="on">Home</button><button type="button" data-tab="insert">Insert</button></div>
+ <div class="wrib" data-r="home"><div class="grp"><div class="row" style="gap:4px"><button type="button" class="wb" data-cmd="bold"><b>B</b></button><button type="button" class="wb" data-cmd="italic"><i>I</i></button><button type="button" class="wb" data-cmd="underline"><u>U</u></button></div><small>Font</small></div>
+ <div class="grp"><button type="button" class="wb wide" data-cmd="bullets" title="Bullets"><svg viewBox="0 0 24 16" width="24" height="16"><circle cx="3" cy="3" r="2"/><circle cx="3" cy="8" r="2"/><circle cx="3" cy="13" r="2"/><rect x="8" y="2" width="15" height="2"/><rect x="8" y="7" width="15" height="2"/><rect x="8" y="12" width="15" height="2"/></svg> Bullets</button><small>Paragraph</small></div>
+ <div class="grp"><div class="row" style="gap:4px"><button type="button" class="sty" data-style="p"><span>AaBbCc</span>Normal</button><button type="button" class="sty" data-style="h1"><span style="color:#2F5496;font-size:17px">AaBb</span>Heading 1</button></div><small>Styles</small></div></div>
+ <div class="wrib" data-r="insert" hidden><div class="grp" style="position:relative"><button type="button" class="wb wide" data-sym>Ω Symbol ▾</button><div class="symdd" hidden>${['©','®','™'].map(x=>`<button type="button" data-ins="${x}">${x}</button>`).join('')}</div><small>Symbols</small></div><p class="mut" style="margin:0;font-size:12.5px;align-self:center">Click in the page where you want the symbol, then choose it.</p></div>
+ <div class="wpage"><div class="sheet" contenteditable="true" spellcheck="false" aria-label="Word document"></div></div><div class="wstat"><span data-st>Page 1 of 1</span><span>English (United States)</span></div></div>`;
+ const ed=$('.sheet',el);renderBlocks(ed,blocks);try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
+ const save=()=>{const b=docBlocks(ed);onChange&&onChange(b);const w=b.map(x=>x.text).join(' ').split(/\s+/).filter(Boolean).length;$('[data-st]',el).textContent=`Page 1 of 1   ${w} words`;upd()};
+ const cur=()=>{const s=getSelection();if(!s.rangeCount)return null;let n=s.anchorNode;while(n&&n!==ed){if(n.nodeType===1&&/^(H1|LI|P|DIV)$/.test(n.tagName))return n;n=n.parentNode}return null};
+ const upd=()=>{const c=cur();$$('.sty',el).forEach(b=>b.classList.toggle('on',!!c&&((b.dataset.style==='h1')===(c.tagName==='H1'))));$('[data-cmd=bullets]',el).classList.toggle('on',!!c&&c.tagName==='LI')};
+ const keep=e=>e.preventDefault();
+ $$('button',el).forEach(b=>b.addEventListener('mousedown',keep));
+ const focusEd=()=>{if(!ed.contains(getSelection().anchorNode)){ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+ $$('[data-cmd]',el).forEach(b=>b.onclick=()=>{focusEd();const c=b.dataset.cmd;if(c==='bullets'){const n=cur();if(n&&n.tagName==='H1')document.execCommand('formatBlock',false,'p');document.execCommand('insertUnorderedList')}else document.execCommand(c);save()});
+ $$('.sty',el).forEach(b=>b.onclick=()=>{focusEd();const n=cur();if(n&&n.tagName==='LI')document.execCommand('insertUnorderedList');document.execCommand('formatBlock',false,b.dataset.style==='h1'?'h1':'p');save()});
+ $$('[data-tab]',el).forEach(b=>b.onclick=()=>{$$('[data-tab]',el).forEach(x=>x.classList.toggle('on',x===b));$$('[data-r]',el).forEach(r=>r.hidden=r.dataset.r!==b.dataset.tab)});
+ const dd=$('.symdd',el);$('[data-sym]',el).onclick=()=>{dd.hidden=!dd.hidden};
+ $$('[data-ins]',el).forEach(b=>b.onclick=()=>{focusEd();document.execCommand('insertText',false,b.dataset.ins);dd.hidden=true;save()});
+ ed.addEventListener('input',save);ed.addEventListener('keyup',upd);ed.addEventListener('mouseup',upd);
+ ed.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+ save();return{ed}}
+const STRAT=[/necessar/,/delet|no longer need/,/encrypt/];
+function checkDoc(blocks,v){
+ const title=normT(v.title);const h1=blocks.find(b=>b.t==='h1'&&normT(b.text)===title);const typed=blocks.some(b=>normT(b.text)===title);
+ const lis=blocks.filter(b=>b.t==='li'&&b.text.trim());const strat=STRAT.every(re=>lis.some(b=>re.test(b.text.toLowerCase())))&&lis.length>=3;
+ const sym=blocks.some(b=>b.text.includes(v.sym)&&normT(b.text).replace(/\s+/g,'')===normT(v.line).replace(/\s+/g,''));
+ const symLoose=blocks.some(b=>b.text.includes(v.sym));
+ return{typed,h1:!!h1,strat,sym,symLoose,p1:(typed?1:0)+(h1?1:0),p2:(strat?1:0)+(sym?1:0)}}
+
+/* ================= question banks (new questions, not the paper exam) ================= */
+const MCQ=[
+ {q:'Which type of law protects computers, networks and data from cyber threats?',a:['Cybersecurity laws','Intellectual property laws','Trademark laws','AI regulations'],ex:'Cybersecurity laws protect systems from cyber threats and unauthorized access.'},
+ {q:'Laws that protect the rights of software developers over their work are…',a:['intellectual property laws','cybersecurity laws','privacy laws','AI regulations'],ex:'IP laws stop unauthorized copying, using or distributing.'},
+ {q:'What do cybersecurity laws require developers to set up?',a:['Security measures such as encryption and firewalls','Logos and slogans','Patents for every app','Free downloads'],ex:'Encryption and firewalls are protective features.'},
+ {q:'What is the main concern about strict cybersecurity laws?',a:['They may get in the way of innovation','They make all data public','They remove firewalls','They stop encryption'],ex:'People ask whether strict rules slow down new ideas.'},
+ {q:'Which protection can be expensive but lets companies license their technology?',a:['A patent','Copyright','A trademark','A privacy policy'],ex:'Patents protect inventions and let companies license them.'},
+ {q:'“Patent pending” or “Pat. pend.” on a product means…',a:['a patent was applied for but not yet granted','the patent has expired','the trademark is registered','copyright is claimed'],ex:'It is waiting to be granted.'},
+ {q:'When does a developer own the copyright of their code?',a:['Automatically, as soon as they create it','Only after paying a fee','Only after registering it','Never'],ex:'No registration is needed for copyright.'},
+ {q:'Which symbol shows a trademark that is NOT registered yet?',a:['™','®','©','Pat.'],ex:'™ = not registered; ® = registered.'},
+ {q:'A trademark protects…',a:['the name, logo and slogan of software','the code itself','a new invention','users’ personal data'],ex:'Trademarks protect brand identity.'},
+ {q:'How can strict IP rules limit creativity?',a:['They restrict open-source communities and smaller developers','They make all software free','They add encryption','They delete patents'],ex:'Open-source projects want to modify and improve software.'},
+ {q:'Which is NOT a strategy to address privacy concerns?',a:['Collect as much data as possible','Only collect necessary data','Delete data when it is no longer needed','Use encryption'],ex:'Collect only what is needed.'},
+ {q:'What do critics of privacy laws say?',a:['Compliance is costly, especially across different countries','The laws make data unsafe','The laws ban encryption','The laws remove consent'],ex:'Following different international rules is expensive.'},
+ {q:'Doctors need to understand why an AI recommended a treatment. This is about…',a:['transparency','bias','copyright','firewalls'],ex:'Transparency = understanding how AI makes decisions.'},
+ {q:'A disadvantage of AI transparency rules is that…',a:['AI algorithms can be too complex to fully explain','AI becomes unfair','all data is deleted','trademarks expire'],ex:'Some AI is very hard to explain.'},
+ {q:'An advantage of AI accountability rules is that…',a:['developers are responsible, leading to safer use','AI always becomes cheaper','AI never makes mistakes','no laws are needed'],ex:'Being responsible makes developers more careful.'},
+ {q:'Why is it hard to make AI completely fair?',a:['It is hard to remove all bias from data, and it is costly','AI uses no data','Bias is required by law','AI cannot learn'],ex:'Bias often comes from the training data.'},
+ {q:'Software development laws aim to…',a:['protect human rights, safety and privacy','make software more expensive','stop all new apps','remove security'],ex:'They make sure software is secure and does not cause harm.'},
+ {q:'In the AI debate, many people think the best solution is…',a:['a balance between safety and innovation','no rules at all','banning all AI','only innovation, no safety'],ex:'Balance protects people and still allows new technology.'}
+];
+const TF=[
+ {q:'Privacy laws control how companies collect, use and protect personal data.',a:true,ex:'That is their main job.'},
+ {q:'The © symbol shows that copyright protection is claimed.',a:true,ex:'© = copyright.'},
+ {q:'The ® symbol means the trademark is not registered.',a:false,ex:'® = registered; ™ = not registered.'},
+ {q:'Patents can be expensive to get.',a:true,ex:'But they let companies license their technology.'},
+ {q:'AI regulations aim to promote transparency, fairness and accountability.',a:true,ex:'Those are the three key ideas.'},
+ {q:'Only the government is responsible for the impact of an AI.',a:false,ex:'Developers are held responsible (accountability).'},
+ {q:'Encryption helps safeguard user information.',a:true,ex:'It is one of the privacy strategies.'},
+ {q:'Everyone agrees on how effective technology laws are.',a:false,ex:'People disagree; it is a debate.'},
+ {q:'IP laws encourage innovation because developers can benefit from their work.',a:true,ex:'They can earn from what they create.'},
+ {q:'Cybersecurity laws only protect paper documents.',a:false,ex:'They protect computers, networks and data.'},
+ {q:'Some countries work together to set global standards for AI.',a:true,ex:'For example in the European Union.'},
+ {q:'Bias and fairness means AI should treat everyone fairly.',a:true,ex:'AI must not favor some groups.'}
+];
+const OPN=[
+ 'In your opinion, should apps be allowed to share users’ location with other companies? Explain why.',
+ 'In your opinion, are strict cybersecurity laws good or bad for new technology companies? Explain why.',
+ 'In your opinion, should a school use AI to choose which students get a scholarship? Explain why.',
+ 'In your opinion, is it fair that a company can patent a software invention for many years? Explain why.'
+];
+const LESSONWORDS=['privacy','consent','gdpr','encrypt','patent','copyright','trademark','bias','fair','transparen','accountab','innovation','law','data','security','firewall'];
+const APPS=['School App','Music App','Fitness App','Library App','Travel App','Weather App','Quiz App','Chess App','Recipe App'];
+
+/* ================= lessons ================= */
+const L=[
+{t:'Why Technology Laws Matter',c:'#3D9BF5',
+ txt:`<p>Laws and regulations control how software is <b>developed</b>, <b>distributed</b> and <b>used</b>. They cover privacy, safety and intellectual property, and make sure technology is used <b>ethically</b>.</p>
+ <p>Software development laws aim to <b>protect human rights</b>, promote <b>safety</b>, protect <b>user privacy</b>, and make sure software is <b>secure</b> and does not cause harm.</p>
+ <div class="tbl"><table><tr><th>Law type</th><th>What it protects / controls</th></tr>
+ <tr><td><b>Cybersecurity laws</b></td><td>Computers, software, networks and data from cyber threats and unauthorized access</td></tr>
+ <tr><td><b>Intellectual property laws</b></td><td>Developers’ rights over their work: stops unauthorized copying, using or distributing</td></tr>
+ <tr><td><b>Privacy &amp; data protection</b></td><td>How companies collect, use and protect users’ personal data</td></tr>
+ <tr><td><b>AI regulations</b></td><td>Transparency, fairness and accountability in AI decisions</td></tr></table></div>
+ <p class="note"><b>The debate:</b> people disagree on how effective these laws are. Some think tech laws should be limited; others ask what social impact the rules might have.</p>`,
+ demo:`<h3>Which law is it?</h3><p class="mut" style="margin:0">Read the case, then tap the law that deals with it.</p>
+ <div class="case" id="case"></div><div class="bins">${[['Cybersecurity','#3D9BF5','🛡'],['Intellectual Property','#8B6CFF','💡'],['Privacy & Data','#1F8A6A','🔒'],['AI Regulations','#E2558F','🤖']].map((b,i)=>`<button data-b="${i}" style="--bc:${b[1]}"><span>${b[2]}</span>${b[0]}<i data-n="${i}">0</i></button>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><b id="lsc">Score: 0 / 8</b><button class="btn ghost sm" id="lrs">Start again</button></div><div class="cap" id="d1c">Case 1 of 8</div>`,
+ mount(r){const C=[['A hacker breaks into the school server and steals files.',0],['Someone copies your game’s code and sells it as their own.',1],['An app shares users’ locations without asking them.',2],['An AI system rejects job applicants unfairly.',3],['A company must protect its network with a firewall.',0],['A shop puts another company’s logo on its app.',1],['A website must explain what data it collects.',2],['Doctors must understand why an AI gave its advice.',3]];
+  let k=0,score=0,tries=0;const cnt=[0,0,0,0];const N=['Cybersecurity laws','Intellectual property laws','Privacy & data protection laws','AI regulations'];
+  const show=()=>{const c=$('#case',r);if(k>=C.length){c.innerHTML=`<b>🎉 Done!</b> You sorted all 8 cases.`;$('#d1c',r).textContent=score===8?'Perfect! You know which law protects what.':'Review the table and try again to get 8 / 8.';return}c.innerHTML=`<small>Case ${k+1} of 8</small>${esc(C[k][0])}`;c.classList.remove('fly');$('#d1c',r).textContent='Which law deals with this case?'};
+  $$('.bins button',r).forEach(b=>b.onclick=()=>{if(k>=C.length)return;const i=+b.dataset.b,ok=i===C[k][1];
+   if(ok){if(!tries)score++;cnt[i]++;$(`[data-n="${i}"]`,r).textContent=cnt[i];b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');$('#case',r).classList.add('fly');$('#d1c',r).textContent=`✓ Correct: ${N[i]}.`;tries=0;k++;$('#lsc',r).textContent=`Score: ${score} / 8`;later(show,700)}
+   else{tries++;$('#case',r).classList.remove('shake');void $('#case',r).offsetWidth;$('#case',r).classList.add('shake');$('#d1c',r).textContent='✗ Not this one. Look at the table: what is being protected?'}});
+  $('#lrs',r).onclick=()=>{k=0;score=0;tries=0;cnt.fill(0);$$('[data-n]',r).forEach(x=>x.textContent=0);$('#lsc',r).textContent='Score: 0 / 8';show()};show()},
+ qc:{q:'Which laws control how companies collect and protect users’ personal data?',o:['Privacy & data protection laws','Cybersecurity laws','Trademark laws'],ex:'Privacy laws are about personal data.'}},
+
+{t:'Cybersecurity Laws',c:'#FF6B6B',
+ txt:`<ul><li>Cybersecurity laws require developers to set up <b>security measures</b> and protective features such as <b>encryption</b> and <b>firewalls</b>.</li><li><b>Main concern:</b> do strict rules get in the way of <b>innovation</b>? Should companies follow specific cybersecurity standards, or have more flexibility?</li></ul>
+ <div class="tbl"><table><tr><th>Protective feature</th><th>What it does</th></tr><tr><td><b>Firewall</b></td><td>Blocks unauthorized traffic from entering the network</td></tr><tr><td><b>Encryption</b></td><td>Scrambles data so attackers cannot read it</td></tr></table></div>`,
+ demo:`<h3>Defend the network</h3><div class="row"><button class="tog" data-t="fw" aria-pressed="false">🧱 Firewall</button><button class="tog" data-t="en" aria-pressed="false">🔐 Encryption</button><button class="btn coral sm" id="atk">⚡ Launch attack</button></div>
+ <div class="net2" id="net2"><div class="hk">😈<small>Attacker</small></div><div class="wall" id="wall"></div><div class="pk" id="pk">📦</div><div class="srv">🖥<small>School server</small></div></div>
+ <div class="cap" id="d2c">Turn on protection, then launch an attack.</div>
+ <h3 style="margin-top:16px">How strict should the rules be?</h3><div class="sl"><span>Strictness</span><input type="range" id="sv" min="1" max="5" value="3"><b id="svv">3</b></div>
+ <div class="bars2"><div><span>Security</span><div class="meter"><i id="ms"></i></div></div><div><span>Flexibility to innovate</span><div class="meter"><i id="mi" style="background:linear-gradient(90deg,#8B6CFF,#3D9BF5)"></i></div></div></div><p class="mut" id="svc" style="font-weight:700;margin:6px 0 0"></p>`,
+ mount(r){const st={fw:false,en:false};
+  $$('.tog',r).forEach(b=>b.onclick=()=>{st[b.dataset.t]=!st[b.dataset.t];b.setAttribute('aria-pressed',st[b.dataset.t]);$('#wall',r).classList.toggle('on',st.fw)});
+  $('#atk',r).onclick=()=>{clearTimers();const pk=$('#pk',r);pk.className='pk';pk.textContent='📦';void pk.offsetWidth;
+   if(st.fw){pk.classList.add('go-stop');later(()=>{pk.textContent='🚫';$('#d2c',r).textContent='Blocked! The firewall stopped the unauthorized traffic before it reached the server.'},900)}
+   else{pk.classList.add('go-in');later(()=>{if(st.en){pk.textContent='A4$h*';$('#d2c',r).textContent='The attacker got in, but the data is encrypted: it looks like A4$h*L@9 and cannot be read.'}else{pk.textContent='💥';$('#d2c',r).textContent='Data stolen! No firewall and no encryption. This is why the law requires protective features.'}},1300)}};
+  const sv=$('#sv',r);const up=()=>{const s=+sv.value;$('#svv',r).textContent=s;$('#ms',r).style.width=(s*20)+'%';$('#mi',r).style.width=(100-(s-1)*20)+'%';$('#svc',r).textContent=['Very relaxed rules: lots of freedom, but weak security.','Relaxed rules.','Balanced: some standards and some flexibility.','Strict rules: strong security, less freedom.','Very strict rules: very secure, but they might slow innovation.'][s-1]};sv.oninput=up;up()},
+ qc:{q:'What is the main concern about strict cybersecurity laws?',o:['They might slow innovation','They add firewalls','They protect data'],ex:'Strict rules can get in the way of new ideas.'}},
+
+{t:'Intellectual Property (IP) Laws',c:'#8B6CFF',
+ txt:`<p>IP laws <b>encourage innovation</b> because developers can benefit from their work. But strict IP rules can <b>limit creativity</b>: they restrict open-source communities and make it harder for smaller developers to compete.</p>
+ <div class="tbl"><table><tr><th>Type</th><th>Protects</th><th>Symbol / marking</th><th>Key point</th></tr>
+ <tr><td><b>Patent</b></td><td>Software designs and inventions</td><td>Patent [number], Pat. [number]; <b>Patent pending</b> / Pat. pend.</td><td>Can be expensive, but lets companies license their technology</td></tr>
+ <tr><td><b>Copyright</b></td><td>Anything created; for software, the <b>code</b></td><td><b>©</b> shows copyright is claimed</td><td>The creator owns it automatically; no registration</td></tr>
+ <tr><td><b>Trademark</b></td><td>Name, logo, slogan, branding</td><td><b>®</b> = registered; <b>™</b> = not registered</td><td>Protects how customers recognize your brand</td></tr></table></div>`,
+ demo:`<h3>Protect PixelQuest</h3><p class="mut" style="margin:0">Tap a part of the app, then choose the protection it needs.</p>
+ <div class="app"><div class="part" data-p="0"><div class="logo2">PQ</div><b>PixelQuest™</b><small>name &amp; logo</small><span class="stamp"></span></div>
+ <div class="part" data-p="1"><pre>function jump(){\n  player.y -= 12;\n}</pre><small>the code</small><span class="stamp"></span></div>
+ <div class="part" data-p="2"><div style="font-size:34px">⚙️</div><b>New gravity engine</b><small>an invention</small><span class="stamp"></span></div></div>
+ <div class="row" id="ipb" style="margin-top:10px"><button class="btn sm plum" data-a="1">Patent</button><button class="btn sm sky" data-a="0">Copyright</button><button class="btn sm sun" data-a="2">Trademark</button></div>
+ <div class="cap" id="d3c">Tap the name &amp; logo, the code, or the invention.</div>
+ <h3 style="margin-top:16px">What does each symbol mean?</h3><div class="syms">${[['©','Copyright is claimed'],['®','Registered trademark'],['™','Trademark, not registered yet'],['Pat. pend.','Patent applied for, not yet granted']].map(x=>`<button class="symc"><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div>`,
+ mount(r){let sel=null;const ans={0:2,1:0,2:1},nm=['Copyright','Patent','Trademark'],stamp={0:'™ / ®',1:'©',2:'Pat. pend.'};
+  const why={0:'Trademark protects the name, logo and branding. ™ = not registered, ® = registered.',1:'Copyright protects the code. The creator owns it automatically, with no registration: ©.',2:'A patent protects inventions and designs. While waiting it is marked “Patent pending”. It can be expensive, but you can license it.'};
+  $$('.part',r).forEach(p=>p.onclick=()=>{sel=+p.dataset.p;$$('.part',r).forEach(x=>x.classList.toggle('sel',x===p));$('#d3c',r).textContent='Which protection does this part need?'});
+  $$('#ipb button',r).forEach(b=>b.onclick=()=>{if(sel===null){$('#d3c',r).textContent='Tap a part of the app first.';return}const a=+b.dataset.a;const p=$(`.part[data-p="${sel}"]`,r);
+   if(a===ans[sel]){p.classList.add('done');$('.stamp',p).textContent=stamp[sel];$('#d3c',r).textContent='✓ '+why[sel]}else{p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');$('#d3c',r).textContent=`✗ ${nm[a]} does not protect this part. Try again!`}});
+  $$('.symc',r).forEach(b=>b.onclick=()=>b.classList.toggle('open'))},
+ qc:{q:'What does the ™ symbol mean?',o:['The trademark is not registered yet','The trademark is registered','Copyright is claimed'],ex:'™ = not registered; ® = registered.'}},
+
+{t:'Privacy & Data Protection',c:'#1F8A6A',
+ txt:`<p>Privacy laws make companies handle personal data <b>responsibly</b>. Businesses must tell users how data is collected and used, and get clear permission (<b>consent</b>) before processing personal information.</p>
+ <div class="tbl"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td><b>GDPR</b></td><td>General Data Protection Regulation: a privacy law in Europe</td></tr><tr><td><b>Privacy policy</b></td><td>Explains what data a company collects, how it uses it, and how it keeps it safe</td></tr><tr><td><b>Consent</b></td><td>Clear permission from the user before their data is processed</td></tr></table></div>
+ <p><b>Strategies to address privacy concerns:</b></p><ul><li>Only collect <b>necessary</b> data.</li><li><b>Delete</b> data when it is no longer needed.</li><li>Use <b>encryption</b> to safeguard user information.</li></ul>
+ <p class="note"><b>Debate:</b> supporters say these laws protect privacy in a connected world; critics say compliance is <b>costly</b>, especially for businesses working under different international rules.</p>`,
+ demo:`<h3>Design a privacy-friendly sign-up</h3><p class="mut" style="margin:0">A simple game only needs a username, an email and a password.</p>
+ <div class="fields">${[['Username',1],['Email',1],['Password',1],['Home address',0],['Phone contacts',0],['Location',0],['Photos',0],['Birthday',0]].map((f,i)=>`<label><input type="checkbox" data-f="${i}" data-need="${f[1]}" ${i<5?'checked':''}> ${f[0]}</label>`).join('')}</div>
+ <div class="row" style="margin:8px 0"><button class="tog" data-o="consent" aria-pressed="false">✅ Ask for consent</button><button class="tog" data-o="enc" aria-pressed="false">🔐 Encrypt data</button><button class="tog" data-o="del" aria-pressed="false">🗑 Delete when not needed</button></div>
+ <div class="pscore"><div class="ring2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#E2F4EA" stroke-width="12"/><circle id="pr" cx="50" cy="50" r="42" fill="none" stroke="#1F8A6A" stroke-width="12" stroke-linecap="round" stroke-dasharray="263.9" transform="rotate(-90 50 50)"/></svg><b id="pv">0</b></div>
+ <div class="policy" id="pol"></div></div><div class="db" id="db"></div>`,
+ mount(r){const opt={consent:false,enc:false,del:false};
+  const up=()=>{const fs=$$('[data-f]',r);const extra=fs.filter(f=>f.checked&&f.dataset.need==='0').length;const needOk=fs.filter(f=>f.dataset.need==='1').every(f=>f.checked);
+   let sc=40-extra*10;sc=Math.max(0,sc)+(opt.consent?20:0)+(opt.enc?20:0)+(opt.del?20:0);if(!needOk)sc=Math.min(sc,60);$('#pv',r).textContent=sc;$('#pr',r).style.strokeDashoffset=263.9*(1-sc/100);$('#pr',r).setAttribute('stroke',sc>=80?'#1F8A6A':sc>=50?'#F2A10F':'#FF6B6B');
+   const data=fs.filter(f=>f.checked).map(f=>f.parentElement.textContent.trim());
+   $('#pol',r).innerHTML=`<b>Privacy Policy (preview)</b><br><small>What we collect:</small> ${esc(data.join(', ')||'nothing')}<br><small>Your permission:</small> ${opt.consent?'We ask for your consent first.':'<span class="bad2">We do not ask.</span>'}<br><small>How we keep it safe:</small> ${opt.enc?'Encrypted.':'<span class="bad2">Not encrypted.</span>'} ${opt.del?'Deleted when no longer needed.':'<span class="bad2">Kept forever.</span>'}`+(extra?`<br><span class="bad2">⚠ ${extra} field${extra>1?'s are':' is'} not necessary for a game.</span>`:'')+(sc===100?'<br><b style="color:#13603D">🏆 Perfect privacy design! This follows GDPR-style rules.</b>':'');
+   $('#db',r).innerHTML=`<small>Database row:</small> <code>${opt.enc?'9fK$2!x@Qz…  ·  Lm#8&amp;pW1…':'ali_2009  ·  ali@mail.com'}</code>`};
+  $$('[data-f]',r).forEach(f=>f.onchange=up);$$('[data-o]',r).forEach(b=>b.onclick=()=>{opt[b.dataset.o]=!opt[b.dataset.o];b.setAttribute('aria-pressed',opt[b.dataset.o]);up()});up()},
+ qc:{q:'Which of these is a strategy to address privacy concerns?',o:['Only collect necessary data','Keep all data forever','Share data without asking'],ex:'Collect only what is needed, delete it later, and encrypt it.'}},
+
+{t:'AI Ethics & Regulations',c:'#E2558F',
+ txt:`<p>New laws and guidelines for AI aim to promote <b>transparency</b>, <b>fairness</b> and <b>accountability</b>. Some countries work together to set global standards: the <b>European Union</b> has proposed laws that group AI by <b>risk</b>, so high-risk uses (such as <b>health care</b>) face stricter requirements.</p>
+ <ul><li><b>Bias and fairness:</b> AI must treat everyone fairly. A hiring AI trained mostly on one background may unfairly favor that group.</li><li><b>Transparency:</b> people must understand how AI makes decisions (e.g. doctors and medical AI).</li><li><b>Accountability:</b> developers are held responsible for the impact of their AI.</li></ul>
+ <div class="tbl"><table><tr><th>Area</th><th>Pros</th><th>Cons</th></tr>
+ <tr><td><b>Bias &amp; fairness</b></td><td>Fair decisions, less discrimination</td><td>Hard to remove all bias; costly</td></tr>
+ <tr><td><b>Transparency</b></td><td>Builds trust</td><td>AI can be too complex to explain</td></tr>
+ <tr><td><b>Accountability</b></td><td>Safer use</td><td>May slow innovation</td></tr>
+ <tr><td><b>Innovation impact</b></td><td>Ethical AI, long-term trust</td><td>Strict rules may limit creativity</td></tr></table></div>
+ <p class="note"><b>The balance:</b> should protecting people or encouraging new technology come first? A balance between safety and innovation may be best.</p>`,
+ demo:`<h3>Hiring AI simulator</h3><p class="mut" style="margin:0">All 8 applicants have the <b>same skills</b>. Change who the AI learned from.</p>
+ <div class="sl"><span>Past hires from 🟦</span><input type="range" id="bias" min="50" max="100" step="10" value="50"><b id="bv">50%</b></div>
+ <div class="ppl" id="ppl"></div><div class="row"><button class="btn plum sm" id="run">🤖 Run the AI (choose 4)</button><button class="btn ghost sm" id="why">🔍 Explain decision</button><button class="btn ghost sm" id="who">⚖ Who is responsible?</button></div>
+ <div class="cap" id="d5c">Press “Run the AI”.</div>
+ <h3 style="margin-top:16px">EU risk levels</h3><p class="mut" style="margin:0">Tap each AI use to see its risk group.</p>
+ <div class="risk">${[['Spam filter','low'],['Game character AI','low'],['Medical diagnosis','high'],['Hiring tool','high']].map(x=>`<button data-k="${x[1]}">${x[0]}<small></small></button>`).join('')}</div>`,
+ mount(r){const ppl=$('#ppl',r);const P=[0,1,0,1,0,1,0,1];let chosen=[];
+  const draw=()=>{ppl.innerHTML=P.map((g,i)=>`<div class="pp ${g?'b':'a'} ${chosen.includes(i)?'pick':''}">${g?'🟧':'🟦'}<small>${['Ali','Sara','Omar','Lina','Adam','Yara','Zaid','Mona'][i]}</small></div>`).join('')};
+  const B=$('#bias',r);B.oninput=()=>{$('#bv',r).textContent=B.value+'%';chosen=[];draw();$('#d5c',r).textContent='Press “Run the AI”.'};
+  $('#run',r).onclick=()=>{const x=+B.value;const nb=Math.round(2*(100-x)/50);const A=P.map((g,i)=>g?null:i).filter(v=>v!==null),Bs=P.map((g,i)=>g?i:null).filter(v=>v!==null);chosen=[...A.slice(0,4-nb),...Bs.slice(0,nb)];draw();
+   $('#d5c',r).textContent=nb===2?'Fair: 2 🟦 and 2 🟧 chosen. The AI treats both groups equally.':`Biased! ${4-nb} 🟦 and only ${nb} 🟧 chosen, even though everyone has the same skills. The AI copied the unfair pattern in its training data.`};
+  $('#why',r).onclick=()=>{if(!chosen.length){$('#d5c',r).textContent='Run the AI first.';return}$('#d5c',r).textContent=`Transparency: the AI explains that it chose people who “look like past hires”, and ${B.value}% of past hires were 🟦. Now people can see why it is unfair.`};
+  $('#who',r).onclick=()=>{$('#d5c',r).textContent='Accountability: the developers who built and trained the AI are held responsible for its impact, so they must fix the bias.'};
+  $$('.risk button',r).forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.k);$('small',b).textContent=b.dataset.k==='high'?'HIGH risk: stricter rules':'Low risk'});draw()},
+ qc:{q:'Holding developers responsible for the impact of their AI is called…',o:['accountability','transparency','copyright'],ex:'Accountability = being responsible.'}},
+
+{t:'On the Computer: Word Privacy Policy',c:'#14594A',
+ txt:`<p>In the exam you create a short document in <b>Microsoft Word</b>.</p>
+ <div class="tbl"><table><tr><th>Skill</th><th>How to do it</th></tr>
+ <tr><td><b>Apply a heading</b></td><td>Select the title, then on the <b>Home</b> tab click <b>Heading 1</b> in the Styles group.</td></tr>
+ <tr><td><b>Make a bulleted list</b></td><td>Click where the list starts, then click <b>Bullets</b> in the Paragraph group. Press Enter for each new item.</td></tr>
+ <tr><td><b>Insert a symbol</b></td><td><b>Insert</b> tab → <b>Symbol</b> → choose ©, ® or ™.</td></tr>
+ <tr><td><b>Save your work</b></td><td>File → Save As → Desktop → type your name as the file name.</td></tr></table></div>
+ <p><b>Try it yourself:</b></p><ol><li>Type the title <b>Game App Privacy Policy</b> and apply Heading 1.</li><li>Under it, make a bulleted list of the 3 privacy strategies.</li><li>At the end, insert the © symbol and type <b>2026 Game App</b>.</li></ol>`,
+ demo:`<h3>Your Word document</h3><div id="wdoc"></div><div class="chk" id="wk"></div><div class="row" style="margin-top:10px"><button class="btn ghost sm" id="wclr">Clear document</button></div>`,
+ mount(r){const v={title:'Game App Privacy Policy',sym:'©',line:'© 2026 Game App'};let blocks=[];
+  const chk=()=>{const c=checkDoc(blocks,v);$('#wk',r).innerHTML=[[c.typed,'Title typed'],[c.h1,'Heading 1 applied'],[c.strat,'3 strategies as bullets'],[c.sym,'© 2026 Game App']].map(([ok,l])=>`<span class="${ok?'y':''}">${ok?'✓':'✗'} ${esc(l)}</span>`).join('')};
+  const m=()=>mountWord($('#wdoc',r),{blocks,onChange:b=>{blocks=b;chk()},file:'Privacy Policy'});$('#wclr',r).onclick=()=>{blocks=[];m();chk()};m();chk()},
+ qc:{q:'Where do you find Heading 1 in Word?',o:['Home tab → Styles group','Insert tab → Symbol','File → Save As'],ex:'Select the title, then click Heading 1 in Styles.'}}
+];
+
+
+const DEMO={title:'How to solve: privacy policy in Word',
+ setup(a){const w=mountWord(a,{blocks:[],file:'Document1'});return{a,ed:w.ed}},
+ steps:[
+  async(c,x)=>{c.say('1. Click in the page and type the title.');await c.to(x.ed);await c.type(x.ed,'Game App Privacy Policy',60)},
+  async(c,x)=>{c.say('2. With the cursor in the title, click Heading 1 in the Styles group (Home tab).');await c.tap($('.sty[data-style="h1"]',x.a))},
+  async(c,x)=>{c.say('3. Press Enter, go back to Normal, then click Bullets to start the list.');await c.type(x.ed,'\n',10);await c.tap($('.sty[data-style="p"]',x.a));await c.tap($('[data-cmd="bullets"]',x.a))},
+  async(c,x)=>{c.say('4. Type the 3 strategies to address privacy concerns. Press Enter after each one.');await c.type(x.ed,'Only collect necessary data\nDelete data when it is no longer needed\nUse encryption to safeguard user information\n',45)},
+  async(c,x)=>{c.say('5. Click Bullets again to end the list.');await c.tap($('[data-cmd="bullets"]',x.a))},
+  async(c,x)=>{c.say('6. Open the Insert tab → Symbol and choose ©. Then type the rest of the line.');await c.tap($('[data-tab="insert"]',x.a));await c.tap($('[data-sym]',x.a));await c.tap($('[data-ins="©"]',x.a));await c.type(x.ed,' 2026 Game App',60);await c.tap($('[data-tab="home"]',x.a))}
+ ]};
+
+/* ================= exams ================= */
+function buildExams(){
+ if(S.exams&&S.exams.A)return;if(!S.salt)S.salt=Math.floor(Math.random()*1e9);
+ const r=rng(h(S.name+'|'+S.cls+'|'+S.salt));
+ const m=shuf(range(MCQ.length),r),t=shuf(range(TF.length),r),o=shuf(range(OPN.length),r);
+ const ap=shuf(APPS,r);const SY=[a=>({sym:'©',line:'© 2026 '+a,how:'insert the © symbol and type <b>2026 '+esc(a)+'</b>'}),a=>({sym:'™',line:a+'™ is our trademark',how:'type <b>'+esc(a)+'</b>, insert the ™ symbol, then type <b>is our trademark</b>'}),a=>({sym:'®',line:a+'® is a registered trademark',how:'type <b>'+esc(a)+'</b>, insert the ® symbol, then type <b>is a registered trademark</b>'})];
+ const pv=(a,k)=>({title:a+' Privacy Policy',app:a,...SY[k](a)});
+ const mk=(ms,ts,op,pr)=>({mcq:ms.map(i=>({i,perm:shuf([0,1,2,3],r)})),tf:ts,op,pr,ans:{doc:[]},flags:{},startedAt:null,submittedAt:null});
+ S.exams={A:mk(m.slice(0,5),t.slice(0,4),o[0],pv(ap[0],0)),B:mk(m.slice(5,10),t.slice(4,8),o[1],pv(ap[1],1+Math.floor(r()*2)))};save();
+}
+const items=E=>[...E.mcq.map((_,i)=>({k:'m'+i,sec:1,n:i+1})),...E.tf.map((_,i)=>({k:'t'+i,sec:2,n:i+1})),{k:'op',sec:3,n:1},{k:'pr',sec:4,n:1}];
+const answered=(E,k)=>k==='op'?((E.ans.op||'').trim().split(/\s+/).filter(Boolean).length>=8):k==='pr'?(E.ans.doc||[]).filter(b=>b.text&&b.text.trim()).length>=2:E.ans[k]!=null;
+const SECC={1:'#3D9BF5',2:'#8B6CFF',3:'#F2A10F',4:'#1F8A6A'};
+const SECN={1:'Question 1 · Multiple choice',2:'Question 2 · True or False',3:'Question 3 · Your opinion',4:'Question 4 · On the computer (Word)'};
+function opinionScore(t){t=(t||'').trim();const low=t.toLowerCase();
+ const sent=t.split(/[.!?]+/).filter(s=>s.trim().split(/\s+/).length>=3).length>=2;
+ const word=LESSONWORDS.some(w=>low.includes(w));
+ const ex=/for example|for instance|e\.g|such as|example|like when|like a|like if/.test(low);
+ return{sent,word,ex,score:(sent?1:0)+(word?1:0)+(ex?1:0)}}
+function grade(E){
+ const m=E.mcq.map((x,i)=>E.ans['m'+i]===0),t=E.tf.map((x,i)=>E.ans['t'+i]===TF[x].a),o=opinionScore(E.ans.op),pr=checkDoc(E.ans.doc||[],E.pr);
+ const sm=m.filter(Boolean).length,st=t.filter(Boolean).length;
+ return{m,t,o,pr,sm,st,so:o.score,sp:pr.p1+pr.p2,total:sm+st+o.score+pr.p1+pr.p2,max:16}}
+const resultCode=(name,cls,ex,score)=>ex+String(score).padStart(2,'0')+'-'+h(name.trim().toLowerCase()+'|'+cls+'|'+ex+'|'+score+'|'+today()).toString(36).toUpperCase().slice(-4).padStart(4,'0');
+
+/* ================= screens ================= */
+const app=$('#app');
+function go(screen,extra={}){clearTimers();clearInterval(tick);V={...V,screen,...extra};render();window.scrollTo(0,0)}
+function render(){if(V.screen==='lesson'&&!V.presenter)V.screen='gate';({join:renderJoin,tlogin:renderTLogin,teacher:renderTeacher,lesson:renderLesson,gate:renderGate,cover:renderCover,exam:renderExam,result:renderResult})[V.screen]()}
+function heroSvg(){const r=rng(13);let dots='';for(let i=0;i<40;i++)dots+=`<circle cx="${(r()*100).toFixed(1)}%" cy="${(r()*100).toFixed(1)}%" r="${2+r()*4}" fill="${['#FF6B6B','#FFC23D','#7CC4FF','#B9A6FF','#7FE0B5'][i%5]}" opacity=".5"/>`;
+ const badge=(x,y,t,c,s=40)=>`<g transform="translate(${x} ${y})"><circle r="${s}" fill="${c}"/><text y="${s*.38}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="${s*1.15}" fill="#fff">${t}</text></g>`;
+ return `<svg preserveAspectRatio="xMidYMin slice" viewBox="0 0 600 700">${dots}
+ <g transform="translate(300 230)"><rect x="-6" y="-120" width="12" height="230" rx="6" fill="#FFC23D"/><rect x="-70" y="104" width="140" height="18" rx="9" fill="#FFC23D"/><rect x="-170" y="-110" width="340" height="12" rx="6" fill="#FFC23D"/><circle cy="-128" r="16" fill="#FFC23D"/>
+ <path d="M-150 -98 L-200 10 H-100 Z" fill="none" stroke="#FFE08A" stroke-width="4"/><path d="M150 -98 L100 10 H200 Z" fill="none" stroke="#FFE08A" stroke-width="4"/>
+ <path d="M-205 10 a55 26 0 0 0 110 0Z" fill="#FFC23D"/><path d="M95 10 a55 26 0 0 0 110 0Z" fill="#FFC23D"/>
+ <g transform="translate(-150 -4)"><path d="M0 -38 L26 -28 V-6 C26 12 12 22 0 28 C-12 22 -26 12 -26 -6 V-28Z" fill="#3D9BF5"/></g>
+ <g transform="translate(150 -6)"><rect x="-22" y="-30" width="44" height="34" rx="6" fill="#8B6CFF"/><text y="-6" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="14" fill="#fff">AI</text></g></g>
+ <g class="ct">${badge(110,470,'©','#FF6B6B')}${badge(240,500,'®','#8B6CFF',34)}${badge(370,470,'™','#3D9BF5',36)}${badge(490,510,'§','#1F8A6A',30)}</g></svg>`}
+function renderJoin(){
+ app.innerHTML=`<div class="join"><div class="hero">${heroSvg()}<h1>Welcome Grade 11 to<br>the ICT Exam</h1><p>with <b>Mr Ghayth KHEZAMI</b> · Technology Laws &amp; Rules</p></div>
+ <form class="jform" id="jf"><h2 style="font-size:34px;color:var(--g)">Join the exam</h2><p class="mut" style="margin:6px 0 0">Two 25-minute exams (A then B) in full screen. Your result is saved when you submit.</p>
+ <div class="lbl">1 · Choose your class</div><div class="cls">${CLASSES.map(c=>`<button type="button" data-c="${c}" aria-pressed="${S.cls===c}">${c}</button>`).join('')}</div>
+ <div class="lbl">2 · Your full name</div><input class="field" id="jn" maxlength="40" placeholder="e.g. Ali Ahmed" autocomplete="off">
+ <p id="je" style="color:#C62828;font-weight:700;min-height:24px;margin:8px 0"></p><button class="btn" style="width:100%;font-size:18px">Join →</button>
+ <p class="mut" style="text-align:center;margin-top:18px;font-size:14px">Teacher? <button type="button" class="link" id="tl">Open teacher panel</button></p></form></div>`;
+ let cls=S.cls||'';
+ $$('.cls button').forEach(b=>b.onclick=()=>{cls=b.dataset.c;$$('.cls button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#jn').value=S.name||'';$('#tl').onclick=()=>go('tlogin');
+ $('#jf').onsubmit=e=>{e.preventDefault();const n=$('#jn').value.trim().replace(/\s+/g,' ');
+  if(!cls){$('#je').textContent='Choose your class first.';$('.cls').classList.add('shake');later(()=>$('.cls').classList.remove('shake'),400);return}
+  if(n.length<2){$('#je').textContent='Type your full name.';return}
+  if(S.name!==n||S.cls!==cls)S={name:n,cls,salt:Math.floor(Math.random()*1e9),exams:{},seen:{}};save();resume()};
+}
+function resume(){
+ for(const k of['A','B']){const E=S.exams&&S.exams[k];if(E&&E.startedAt&&!E.submittedAt){V.ex=k;V.q=0;return go(Date.now()-E.startedAt>=DUR?'result':'exam')}}
+ if(S.exams&&S.exams.B&&S.exams.B.submittedAt)return go('result',{ex:'B'});
+ if(S.exams&&S.exams.A&&S.exams.A.submittedAt)return go('result',{ex:'A'});
+ buildExams();go('cover',{ex:'A'});
+}
+function topBar(){const seen=S.seen||{};
+ return `<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>ICT Exam<div class="mut" style="font-size:13px;font-weight:600">Grade 11 · Mr Ghayth KHEZAMI</div></div></div>
+ ${pracChip()}<nav class="steps" aria-label="Lessons">${L.map((l,i)=>`<button data-l="${i}" class="${V.screen==='lesson'&&V.li===i?'on':seen[i]?'done':''}" title="${esc(l.t)}">${i+1}</button>`).join('')}<button data-x="1" class="${V.screen==='gate'?'on':''}" style="padding:0 12px">📝 Exam</button></nav>
+ ${V.presenter?`<button class="btn sm ghost" id="exitp">Exit presenter</button>`:`<div class="who">Signed in as <b>${esc(S.name)}</b> · ${esc(S.cls)} · <button class="link" id="chg" style="font-size:13px">Not you?</button></div>`}</div>`}
+function wireTop(){
+ $$('.steps [data-l]').forEach(b=>b.onclick=()=>go('lesson',{li:+b.dataset.l}));
+ const x=$('.steps [data-x]');if(x)x.onclick=()=>V.presenter?go('teacher'):go('gate');
+ const c=$('#chg');if(c)c.onclick=()=>{S={};save();go('join')};
+ const e=$('#exitp');if(e)e.onclick=()=>go('teacher');
+}
+function renderLesson(){
+ const i=V.li,l=L[i];document.documentElement.style.setProperty('--ac',l.c);
+ if(!V.presenter){S.li=i;S.seen=S.seen||{};S.seen[i]=1;save()}
+ app.innerHTML=topBar()+`<main class="lesson wrap"><div class="lhead"><div class="lnum">Lesson ${i+1} of ${L.length}</div><h2>${l.t}</h2></div>
+ <div class="lgrid"><div class="card txt">${l.txt}
+ <div class="qc"><b>⚡ Quick check: ${esc(l.qc.q)}</b><div class="row">${shuf(l.qc.o.map((o,j)=>({o,j})),rng(i+3)).map(x=>`<button data-j="${x.j}">${esc(x.o)}</button>`).join('')}</div><div class="fb"></div></div></div>
+ <div class="card stage">${l.demo}</div></div>
+ <div class="lnav"><button class="btn ghost" id="pv" ${i===0?'disabled':''}>← Previous lesson</button>${i<L.length-1?`<button class="btn" id="nx">Next lesson →</button>`:V.presenter?`<button class="btn" id="nx">Back to teacher panel</button>`:`<button class="btn sun" id="nx">📝 Go to exam preparation</button>`}</div></main>`;
+ wireTop();enhanceLesson();l.mount($('.stage'));afterMount();
+ $$('.qc .row button').forEach(b=>b.onclick=()=>{const ok=b.dataset.j==='0';$$('.qc .row button').forEach(x=>x.className='');b.className=ok?'ok':'no';const fb=$('.qc .fb');fb.textContent=(ok?'✅ Correct! ':'❌ Not quite. ')+l.qc.ex;fb.style.color=ok?'#13603D':'#A32A2A'});
+ $('#pv').onclick=()=>go('lesson',{li:i-1});
+ $('#nx').onclick=()=>i<L.length-1?go('lesson',{li:i+1}):V.presenter?go('teacher'):go('gate');
+}
+function wirePin(form,cb){const ins=$$(form+' .pin input');
+ ins.forEach((inp,i)=>{inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);if(inp.value&&ins[i+1])ins[i+1].focus();if(ins.every(x=>x.value))cb(ins.map(x=>x.value).join(''))};inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&ins[i-1])ins[i-1].focus()}});
+ ins[0].focus();$(form).onsubmit=e=>{e.preventDefault();cb(ins.map(x=>x.value).join(''))}}
+function renderGateOld(){
+ document.documentElement.style.setProperty('--ac','#F2A10F');const A=S.exams&&S.exams.A;
+ app.innerHTML=topBar()+`<div class="center"><form class="card" id="gf" style="max-width:460px;width:100%;padding:32px;text-align:center">
+ <div style="font-size:54px">📝</div><h2 style="font-size:32px;color:var(--g)">Exam preparation</h2>
+ <p class="mut">Ask Mr Ghayth for today's <b>exam code</b>, then type it here to start <b>Exam A</b> (25 minutes).</p>
+ <div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div>
+ <p id="ge" style="color:#C62828;font-weight:700;min-height:24px;margin:0 0 10px"></p><button class="btn sun" style="width:100%">Unlock exam</button>
+ ${A&&A.submittedAt?`<button type="button" class="btn ghost" id="seer" style="width:100%;margin-top:10px">See my results</button>`:''}</form></div>`;
+ wireTop();wirePin('#gf',code=>{if(code===examCode()){buildExams();go('cover',{ex:'A'})}else{$('#ge').textContent='Wrong code. Ask your teacher.';$('#gf .pin').classList.add('shake');later(()=>$('#gf .pin').classList.remove('shake'),400)}});
+ const r=$('#seer');if(r)r.onclick=()=>go('result',{ex:S.exams.B&&S.exams.B.submittedAt?'B':'A'});
+}
+function renderTLogin(){
+ app.innerHTML=`<div class="center"><form class="card" id="tf" style="max-width:420px;width:100%;padding:34px;text-align:center"><div class="logo" style="margin:0 auto 12px;width:56px;height:56px;font-size:24px">🔒</div>
+ <h2 style="font-size:30px;color:var(--g)">Teacher access</h2><p class="mut">Enter your 4-digit code</p><div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" type="password" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div>
+ <p id="te" style="color:#C62828;font-weight:700;min-height:24px;margin:0 0 10px"></p><button class="btn" style="width:100%">Unlock panel</button>
+ <p style="margin-top:14px"><button type="button" class="link" id="bk">← Back to student join</button></p></form></div>`;
+ $('#bk').onclick=()=>go('join');
+ wirePin('#tf',async c=>{if(await tOK(c)){TC=c;V.teacher=true;go('teacher')}else{$('#te').textContent='Incorrect code';$$('#tf .pin input').forEach(x=>x.value='');$('#tf .pin').classList.add('shake');later(()=>$('#tf .pin').classList.remove('shake'),400);$('#tf .pin input').focus()}});
+}
+function renderTeacherOld(){
+ if(!V.teacher)return go('tlogin');document.documentElement.style.setProperty('--ac','#14594A');
+ app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Teacher Panel<div class="mut" style="font-size:13px;font-weight:600">Grade 11 · Technology Laws &amp; Rules</div></div></div><div style="margin-left:auto" class="row"><span class="chip">Mr Ghayth</span><button class="btn sm ghost" id="lo">Lock panel</button></div></div>
+ <main class="tp wrap">
+ <section class="card"><h3 style="font-size:24px">Teacher unlock code</h3><p class="mut" style="margin:4px 0 12px">Exam A unlocks after a student practises for <b>10 minutes</b>. To unlock it early, type this code on the student’s exam screen (Teacher: unlock now). It changes every day.</p>
+ <div class="code4" id="ec">••••</div><div class="row" style="margin-top:14px"><button class="btn sun" id="rv">👁 Show code</button></div>
+ <div class="hint" style="margin-top:16px">Each exam lasts <b>25 minutes</b> and keeps running even if a student refreshes. Exam B unlocks after Exam A. Every student gets different questions, a different order, and a different app name and symbol in the Word task.</div></section>
+ <section class="card"><h3 style="font-size:24px">Check a result</h3><p class="mut" style="margin:4px 0 12px">Each student's results screen shows a result code. Type their name and code to confirm the score is real.</p>
+ <form id="vf"><input class="field" id="vn" placeholder="Student full name" autocomplete="off" style="margin-bottom:10px"><input class="field mono" id="vc" placeholder="Result code, e.g. A13-7KQ2" autocomplete="off" style="margin-bottom:10px;text-transform:uppercase"><button class="btn" style="width:100%">Verify</button></form>
+ <div class="msg" id="vm" style="margin-top:12px">Codes are valid on the day of the exam.</div></section>
+ <section class="card" style="grid-column:1/-1"><h3 style="font-size:24px">Present a lesson on the projector</h3><p class="mut" style="margin:4px 0 0">Opens the lesson in presenter mode with all the animations. Use “Exit presenter” to come back.</p>
+ <div class="lbtns">${L.map((l,i)=>`<button data-l="${i}" style="background:${l.c}"><small>Lesson ${i+1}</small>${l.t}</button>`).join('')}</div></section></main>`;
+ $('#lo').onclick=()=>{V.teacher=false;go('join')};
+ $('#rv').onclick=()=>{const ec=$('#ec');const on=ec.textContent!=='••••';ec.textContent=on?'••••':examCode();$('#rv').textContent=on?'👁 Show code':'🙈 Hide code'};
+ $$('.lbtns button').forEach(b=>b.onclick=()=>go('lesson',{li:+b.dataset.l,presenter:true}));
+ $('#vf').onsubmit=e=>{e.preventDefault();const n=$('#vn').value.trim().replace(/\s+/g,' '),c=$('#vc').value.trim().toUpperCase(),m=$('#vm');const mm=/^([AB])(\d{2})-([0-9A-Z]{4})$/.exec(c);
+  if(!n||!mm){m.className='msg warn';m.textContent='Type the full name and a code like A13-7KQ2.';return}
+  const cls=CLASSES.find(k=>resultCode(n,k,mm[1],+mm[2])===c);
+  if(cls){m.className='msg good';m.textContent=`✓ Valid: ${n} · ${cls} · Exam ${mm[1]} · ${+(+mm[2]*20/16).toFixed(2)} / 20`}else{m.className='msg bad';m.textContent='✖ Not valid. Check the spelling of the name, or the code may be from another day.'}};
+}
+function renderCover(){
+ const ex=V.ex,E=S.exams[ex];document.documentElement.style.setProperty('--ac','#F2A10F');
+ app.innerHTML=topBar()+`<main class="wrap"><div class="card cover"><div class="hd"><div>Student name<b>${esc(S.name)}</b></div><div>Grade / Class<b>11 · ${esc(S.cls)}</b></div><div>Subject<b>ICT · Exam ${ex}</b></div><div>Duration<b>25 minutes</b></div><div>Total mark<b>20</b></div><div>Paper<b>${ex==='A'?'1 of 2':'2 of 2'}</b></div></div>
+ <div class="bd"><h2 style="font-size:32px;color:var(--g)">Exam ${ex}: Technology Laws &amp; Rules</h2>
+ <div class="qs"><div style="background:${SECC[1]}">Question 1 · Multiple choice<small>5 questions · 5 marks</small></div><div style="background:${SECC[2]}">Question 2 · True or False<small>4 questions · 4 marks</small></div><div style="background:${SECC[3]}">Question 3 · Your opinion<small>2–3 sentences · 3 marks</small></div><div style="background:${SECC[4]}">Question 4 · On the computer (Word)<small>2 parts · 4 marks</small></div></div>
+ <h3 style="font-size:20px;margin-top:6px">Instructions</h3><ul><li>The exam opens in <b>full screen</b>. Leaving full screen or switching tabs pauses the exam and is recorded.</li><li>Each question has a short thinking time before you can move on. Read every question carefully.</li><li>In Question 1, choose only one answer for each question.</li><li>You can flag a question and come back to it.</li><li>In Question 4, use the Word window: apply <b>Heading 1</b>, make a <b>bulleted list</b> and <b>insert a symbol</b>.</li><li>Your answers save automatically. When the timer reaches 0, the exam is submitted.</li><li>Your questions and task are different from your classmates', so keep your eyes on your own screen.</li></ul>
+ <button class="btn sun" id="st" style="width:100%;font-size:19px;margin-top:10px">▶ Start Exam ${ex} · 25:00</button></div></div></main>`;
+ wireTop();$('#st').onclick=()=>{enterFS();if(!E.startedAt){E.startedAt=Date.now();save()}go('exam',{q:0})};
+}
+function renderExam(){
+ const ex=V.ex,E=S.exams[ex],its=items(E);if(E.submittedAt)return go('result');E.ans.doc=E.ans.doc||[];
+ app.innerHTML=`<div class="xtop wrap"><div class="logo">ICT</div><div><b style="font-size:17px">Exam ${ex} · Grade 11</b><div style="font-size:13px;opacity:.85">${esc(S.name)} · ${esc(S.cls)}</div></div>
+ <div class="timer" id="tm"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#E2F4EA" stroke-width="7"/><circle id="tr" cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="157.1"/></svg><b id="tt">25:00</b></div></div>
+ <div class="prog"><i id="pg"></i></div><main class="xw wrap"><aside class="card nav" id="nav"></aside><section class="card qcard" id="qa"></section></main>`;
+ const nav=()=>{let html='',sec=0;its.forEach((it,i)=>{if(it.sec!==sec){if(sec)html+='</div></div>';sec=it.sec;html+=`<div><h4>${['','Q1 · Multiple choice','Q2 · True / False','Q3 · Opinion','Q4 · Word'][sec]}</h4><div class="ng">`}
+   html+=`<button data-i="${i}" class="${answered(E,it.k)?'a':''} ${E.flags[it.k]?'f':''} ${i===V.q?'c':''}" aria-label="Question ${i+1}">${it.sec>2?(it.sec===3?'Op':'Wd'):it.n}</button>`});
+  html+='</div></div><div class="legend">🟩 answered · 🟨 flagged · ⬜ not yet</div><button class="btn coral sm" id="sub" style="width:100%;margin-top:12px">Submit exam</button>';
+  $('#nav').innerHTML=html;$$('#nav [data-i]').forEach(b=>b.onclick=()=>{V.q=+b.dataset.i;showQ()});$('#sub').onclick=confirmSubmit;
+  $('#pg').style.width=(its.filter(it=>answered(E,it.k)).length/its.length*100)+'%'};
+ const showQ=()=>{const it=its[V.q];document.documentElement.style.setProperty('--ac',SECC[it.sec]);const qa=$('#qa');let body='';
+  if(it.sec===1){const x=E.mcq[it.n-1],Q=MCQ[x.i];body=`<h2>${it.n}. ${esc(Q.q)}</h2>`+x.perm.map((oi,j)=>`<button class="opt ${E.ans[it.k]===oi?'sel':''}" data-v="${oi}"><i>${'ABCD'[j]}</i>${esc(Q.a[oi])}</button>`).join('')}
+  if(it.sec===2){const Q=TF[E.tf[it.n-1]];body=`<h2>${it.n}. ${esc(Q.q)}</h2><div class="tf"><button class="opt ${E.ans[it.k]===true?'sel':''}" data-v="t"><i>T</i>True</button><button class="opt ${E.ans[it.k]===false?'sel':''}" data-v="f"><i>F</i>False</button></div>`}
+  if(it.sec===3)body=`<h2>${esc(OPN[E.op])}</h2><div class="hint"><b>How to write a good answer:</b> choose a side, explain <b>why</b> using a word from the lesson (privacy, consent, GDPR, encryption, patent, bias, accountability), and give <b>one example</b>.</div><textarea class="field" id="opt" rows="6" placeholder="In my opinion…" style="resize:vertical"></textarea><p class="mut" id="wc" style="margin:6px 0 0;font-weight:700"></p>`;
+  if(it.sec===4){const v=E.pr;body=`<h2 style="margin-bottom:10px">Privacy policy in Word</h2><div class="hint"><ol><li>Type the title <b>${esc(v.title)}</b>, select it, and on the <b>Home</b> tab click <b>Heading 1</b> in the Styles group.</li><li>Under the title, make a <b>bulleted list</b> of the 3 strategies to address privacy concerns.</li><li>At the end, go to <b>Insert → Symbol</b>: ${v.how}.</li></ol></div><div id="sx"></div>`}
+  qa.innerHTML=`<span class="sec" style="background:${SECC[it.sec]}">${SECN[it.sec]}${it.sec<3?` · ${it.n} of ${it.sec===1?5:4}`:''}</span>${body}
+  <div class="qfoot"><button class="btn ghost" id="qp" ${V.q===0?'disabled':''}>← Previous</button><div class="row"><button class="btn ghost" id="qf">${E.flags[it.k]?'⚑ Unflag':'⚑ Flag'}</button>${V.q<its.length-1?`<button class="btn" id="qn">Next →</button>`:`<button class="btn coral" id="qn">Finish ✓</button>`}</div></div>`;
+  $$('.opt',qa).forEach(b=>b.onclick=()=>{const v=b.dataset.v;E.ans[it.k]=v==='t'?true:v==='f'?false:+v;save();$$('.opt',qa).forEach(x=>x.classList.toggle('sel',x===b));nav()});
+  if(it.sec===3){const ta=$('#opt'),wc=$('#wc');ta.value=E.ans.op||'';const upd=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;wc.textContent=n+' words'+(n<20?' · aim for about 25–60 words':' ✓')};upd();ta.oninput=()=>{E.ans.op=ta.value;save();upd();nav()}}
+  if(it.sec===4)mountWord($('#sx'),{blocks:E.ans.doc,onChange:b=>{E.ans.doc=b;save();nav()},file:'Document1'});
+  $('#qp').onclick=()=>{V.q--;showQ()};$('#qf').onclick=()=>{E.flags[it.k]=!E.flags[it.k];save();showQ()};
+  $('#qn').onclick=()=>{if(V.q<its.length-1){V.q++;showQ()}else confirmSubmit()};nav();window.scrollTo({top:0,behavior:'smooth'});qHook(E,it,qa)};
+ const confirmSubmit=()=>{if(earlyGuard(E,()=>confirmSubmit0()))return;confirmSubmit0()};const confirmSubmit0=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();save();const miss=its.filter(it=>!answered(E,it.k)).map(it=>it.sec>2?(it.sec===3?'Opinion':'Word'):'Q'+it.sec+'.'+it.n);
+  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h3 style="font-size:26px">Submit Exam ${ex}?</h3><p>${miss.length?`You have <b>${miss.length}</b> unanswered: ${esc(miss.join(', '))}.`:'All questions answered. Well done!'}</p><p class="mut">You cannot change your answers after submitting.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mc">Keep working</button><button class="btn coral" id="mo">Submit</button></div></div>`;
+  document.body.append(m);$('#mc',m).onclick=()=>m.remove();$('#mo',m).onclick=()=>{m.remove();submit()}};
+ const submit=()=>{E.submittedAt=E.submittedAt||Date.now();save();clearInterval(tick);examGuardsOff();exitFS();go('result')};
+ const t=()=>{const left=Math.max(0,E.startedAt+DUR-Date.now()),s=Math.ceil(left/1000),tt=$('#tt');if(!tt)return;tt.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#tr').style.strokeDashoffset=157.1*(1-left/DUR);$('#tm').className='timer'+(s<=60?' dead':s<=300?' warn':'');if(left<=0)submit()};
+ t();tick=setInterval(t,1000);examGuards(E);showQ();
+}
+function confetti(){for(let i=0;i<90;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=COLORS[i%COLORS.length];d.style.animationDelay=Math.random()*.8+'s';d.style.animationDuration=2+Math.random()*1.5+'s';document.body.append(d);setTimeout(()=>d.remove(),4000)}}
+function renderResult(){
+ const ex=V.ex,E=S.exams[ex];if(!E.submittedAt){E.submittedAt=Date.now();save()}
+ const g=grade(E),pct=Math.round(g.total/g.max*100),code=resultCode(S.name,S.cls,ex,g.total);document.documentElement.style.setProperty('--ac','#1F8A6A');
+ const msg=pct>=80?["Excellent! You're exam ready! 🎉",'#13603D']:pct>=50?['Good work! Review the questions you missed.','#7A5200']:['Keep practising! Go back to the lessons.','#A32A2A'];
+ const pr=g.pr,v=E.pr,DOC=E.ans.doc||[];
+ const yours=DOC.length?DOC.map(b=>b.t==='h1'?`<div style="color:#2F5496;font-size:17px">${esc(b.text)} <small class="mut">(Heading 1)</small></div>`:b.t==='li'?`<div>• ${esc(b.text)}</div>`:`<div>${esc(b.text)}</div>`).join(''):'(empty)';
+ const rows=[...E.mcq.map((x,i)=>{const Q=MCQ[x.i],a=E.ans['m'+i];return[g.m[i],`Q1.${i+1} ${esc(Q.q)}`,`Your answer: ${a==null?'—':esc(Q.a[a])}${g.m[i]?'':` · <b style="color:#13603D">Correct: ${esc(Q.a[0])}</b>`}. ${esc(Q.ex)}`]}),
+  ...E.tf.map((x,i)=>{const Q=TF[x],a=E.ans['t'+i];return[g.t[i],`Q2.${i+1} ${esc(Q.q)}`,`Your answer: ${a==null?'—':a?'True':'False'}${g.t[i]?'':` · <b style="color:#13603D">Correct: ${Q.a?'True':'False'}</b>`}. ${esc(Q.ex)}`]}),
+  [g.o.score===3,`Q3 Opinion: ${g.o.score} / 3 (auto-estimated)`,`${g.o.sent?'✓':'✗'} a clear opinion (one sentence is enough) · ${g.o.word?'✓':'✗'} a reason or a lesson word · ${g.o.ex?'✓':'✗'} an example or more detail. Mr Ghayth may change this mark.`],
+  [g.sp===4,`Q4 Word: ${g.sp} / 4`,`Part 1: ${pr.typed?'✓':'✗'} title “${esc(v.title)}” typed · ${pr.h1?'✓':'✗'} Heading 1 applied<br>Part 2: ${pr.strat?'✓':'✗'} 3 privacy strategies as a bulleted list · ${pr.sym?'✓':'✗'} “${esc(v.line)}” with the ${esc(v.sym)} symbol${!pr.sym&&pr.symLoose?' (symbol found, but the line is not exactly right)':''}<br><b>Expected:</b><div style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0"><div style="color:#2F5496;font-size:17px">${esc(v.title)}</div><div>• Only collect necessary data</div><div>• Delete data when it is no longer needed</div><div>• Use encryption to safeguard user information</div><div>${esc(v.line)}</div></div><b>Your document:</b><div style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:4px">${yours}</div>`]];
+ const B=S.exams.B;
+ app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Exam ${ex} results<div class="mut" style="font-size:13px;font-weight:600">${esc(S.name)} · ${esc(S.cls)}</div></div></div></div>
+ <main class="rs2 wrap"><div class="card rtop"><div class="ring"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="none" stroke="#E2F4EA" stroke-width="16"/><circle cx="85" cy="85" r="72" fill="none" stroke="${pct>=80?'#1F8A6A':pct>=50?'#F2A10F':'#FF6B6B'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="${452.4*(1-pct/100)}"/></svg><div><div><b>${pct}%</b><span class="mut" style="font-weight:800">${+(g.total*20/g.max).toFixed(2)} / 20</span></div></div></div>
+ <div><span class="chip">Exam ${ex} submitted</span><h2 style="font-size:clamp(26px,3vw,36px);margin-top:8px;color:${msg[1]}">${msg[0]}</h2>
+ <div class="secs"><div style="background:${SECC[1]}">Multiple choice<b>${g.sm} / 5</b></div><div style="background:${SECC[2]}">True / False<b>${g.st} / 4</b></div><div style="background:${SECC[3]}">Opinion<b>${g.so} / 3</b></div><div style="background:${SECC[4]}">Word<b>${g.sp} / 4</b></div></div>
+ <p class="mut" style="margin:14px 0 0;font-weight:700">Your result code:</p><span class="rcode">${code}</span>${integ(E)}<div class="savebox"></div>
+ <div class="row" style="margin-top:16px">${ex==='A'?(B&&B.submittedAt?`<button class="btn sun" id="vb">See Exam B results</button>`:`<button class="btn sun" id="sb">▶ Start Exam B</button>`):`<button class="btn ghost" id="va">See Exam A results</button>`}<button class="btn ghost" id="bl">Back to lessons</button></div></div></div>
+ <h3 style="font-size:24px;margin:26px 0 10px">Review your answers</h3><div class="card">${rows.map(r=>`<div class="rv"><span class="${r[0]?'ok':'ko'}">${r[0]?'✓':'✗'}</span><div><b>${r[1]}</b><div class="mut" style="font-size:14.5px;margin-top:3px;overflow-x:auto">${r[2]}</div></div></div>`).join('')}</div></main>`;
+ const sb=$('#sb');if(sb)sb.onclick=()=>go('cover',{ex:'B'});const vb=$('#vb');if(vb)vb.onclick=()=>go('result',{ex:'B'});const va=$('#va');if(va)va.onclick=()=>go('result',{ex:'A'});
+ $('#bl').onclick=()=>go('lesson',{li:0,presenter:false});
+ autoSave(E,g);if(pct>=80&&!E.confetti){E.confetti=1;save();confetti()}
+}
+function start(data){
+ try{S=data&&data.S?data.S:JSON.parse(localStorage.getItem(LS)||'null')||{}}catch(e){S={}}
+ try{window.claude?.hot?.snapshot?.(()=>({S}))}catch(e){}
+ if(S.name&&S.cls)resume();else go('join');
+}
+/* ================= web build: results are saved to /api (Vercel + Neon) ================= */
+const API='';const GNUM=+GRADE_NAME.replace(/\D/g,'');let TC='';
+const PENDING=LS+'_pending';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function tOK(c){try{const r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c})});return (await r.json()).ok===true}catch(e){return false}}
+async function apiPost(body,teacher,tries){for(let i=0;i<tries;i++){try{const r=await fetch(API+'/api/results',{method:'POST',headers:{'Content-Type':'application/json',...(teacher?{'x-teacher-code':TC}:{})},body:JSON.stringify(body)});if(r.ok)return 'ok';if(r.status>=400&&r.status<500&&r.status!==429)return 'rejected'}catch(e){}if(i<tries-1)await wait(Math.min(2000+i*1500,10000))}return 'error'}
+const pendGet=()=>{try{return JSON.parse(localStorage.getItem(PENDING)||'[]')}catch(e){return []}};
+const pendSet=a=>{try{a.length?localStorage.setItem(PENDING,JSON.stringify(a)):localStorage.removeItem(PENDING)}catch(e){}};
+async function flushPending(){const a=pendGet();if(!a.length)return;const left=[];for(const b of a){if(await apiPost(b,false,2)!=='ok')left.push(b)}pendSet(left)}
+setTimeout(flushPending,1500);window.addEventListener('online',flushPending);
+function web_getDB(){return Promise.resolve({collection:()=>({
+ doc:id=>({set:async row=>{const s=await apiPost({grade:GNUM,row},true,3);if(s!=='ok')throw{code:s}},
+  delete:async()=>{await fetch(API+'/api/results?id='+encodeURIComponent(GNUM+'|'+id),{method:'DELETE',headers:{'x-teacher-code':TC}})}}),
+ onSnapshot(cb){let on=true;const tick=async()=>{if(!on)return;try{const r=await fetch(API+'/api/results?grade='+GNUM,{headers:{'x-teacher-code':TC},cache:'no-store'});if(!r.ok)return;const rows=await r.json();if(on)cb({metadata:{fromCache:false},docs:rows.map(x=>({data:()=>x}))})}catch(e){}};tick();const iv=setInterval(tick,5000);return()=>{on=false;clearInterval(iv)}}
+})})}
+async function web_delRes(r){const db=await getDB();await db.collection('results').doc(resId(r)).delete();RROWS=RROWS.filter(x=>resId(x)!==resId(r));drawRes()}
+async function web_autoSave(E,g){
+ const mark=k=>{const b=$('.savebox');if(!b)return;
+  const S2={wait:['#FFF6E0','#8A5A00','⏳ Sending your result to Mr Ghayth… keep this page open.'],ok:['#E3F6EC','#14594A','✅ Your result was sent to Mr Ghayth. You can close this page.'],bad:['#FDECEC','#B3261E','⚠ No internet: your result is kept on this computer and will be sent automatically when the connection comes back. Keep this page open, or tell Mr Ghayth your result code.']}[k];
+  b.style.cssText=`background:${S2[0]};color:${S2[1]};font-weight:800;padding:12px 16px;border-radius:12px;margin:14px 0 0`;b.textContent=S2[2]};
+ if(E.autoSaved){mark('ok');return}
+ if(web_autoSave.busy===E)return;web_autoSave.busy=E;mark('wait');
+ const body={grade:GNUM,hash:resHash(E,g).slice(2)};
+ let s=await apiPost(body,false,6);
+ if(s==='error'){const a=pendGet();if(!a.some(x=>x.hash===body.hash))pendSet([...a,body]);mark('bad');
+  for(let i=0;i<60&&s!=='ok';i++){await wait(10000);s=await apiPost(body,false,1)}
+  if(s==='ok')pendSet(pendGet().filter(x=>x.hash!==body.hash))}
+ web_autoSave.busy=null;
+ if(s==='ok'){E.autoSaved=true;save();mark('ok')}else if(s==='rejected')mark('bad')}
+async function web_dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Name','Class','Exam','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (20)','Full-screen exits','Left page','Fast answers','Saved'],...RROWS.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||b.total-a.total).map(r=>[r.name,r.cls,r.ex,r.sm,r.st,r.so,r.sp,to20(r.total),r.exits,r.away,r.fast,r.at])];
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=GRADE_NAME+' ICT results.csv';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+getDB=web_getDB;delRes=web_delRes;autoSave=web_autoSave;dlCSV=web_dlCSV;
+
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body>
+</html>

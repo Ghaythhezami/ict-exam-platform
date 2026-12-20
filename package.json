@@ -1,0 +1,8 @@
+{
+  "name": "ict-exam-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Mr Ghayth Khezami's ICT Exam platform: static sites + results API on Vercel, results in Neon",
+  "engines": { "node": ">=18" },
+  "dependencies": { "pg": "^8.13.1" }
+}

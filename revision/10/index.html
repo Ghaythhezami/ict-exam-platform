@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<title>ICT revision grade 10</title>
+<meta name="claude:search" content="A classroom revision app for Grade 10 ICT on cryptocurrency: trading and money, blockchain, centralized and decentralized systems, coins and mining, supply and demand, market cap, opening and closing price and volume. Students join with their class and name, play with six colourful animated lessons, then take two timed 25-minute practice exams with a working spreadsheet practical. Works like a quiz platform or exam simulator with a teacher panel. The exam unlocks after 10 minutes of practice and runs in full screen.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for teenagers: bright, playful, very clear
+   IDEA a crypto market playground: coins travel, blocks link, miners race and prices move when you press
+   PICTURE each lesson's live demo stage: trade lane, block chain, mining race, price simulator, festival chart, spreadsheet
+   COLOUR mint ground, deep green ink, coin gold, coral, sky, plum as lesson colours
+   TYPE Baloo 2 display + Nunito text + JetBrains Mono numbers
+   LAYOUT laptop: text column left, demo stage right; phone: title, demo, text */
+:root{color-scheme:light;--bg:#EEF8F2;--card:#fff;--ink:#163029;--mut:#566B65;--line:#D3E6DC;--g:#14594A;--g2:#1F8A6A;--mint:#E2F4EA;--coral:#FF6B6B;--sun:#FFC23D;--sky:#3D9BF5;--plum:#8B6CFF;--ac:var(--g2);--r:18px}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{background:#F1F5F3;border-radius:6px;padding:1px 6px;font-size:.92em}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;font-size:16px}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:800;background:var(--g);color:#fff;min-height:46px;transition:transform .12s,box-shadow .12s;box-shadow:0 4px 0 #0B3A30}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0B3A30}
+.btn.ghost{background:#fff;color:var(--g);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn.sun{background:var(--sun);color:#3A2A00;box-shadow:0 4px 0 #C98F12}
+.btn.coral{background:var(--coral);box-shadow:0 4px 0 #C44545}
+.btn.sky{background:var(--sky);box-shadow:0 4px 0 #2370BA}
+.btn.plum{background:var(--plum);box-shadow:0 4px 0 #5F45C2}
+.btn.sm{padding:8px 14px;min-height:40px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 10px 30px rgba(20,89,74,.09);border:1px solid var(--line)}
+.mut{color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--mint);color:var(--g)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes slidein{from{opacity:0;transform:translateX(30px) scale(.9)}}
+/* join */
+.join{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:var(--g);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:48px max(4vw,24px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{font-size:clamp(34px,4.4vw,58px);position:relative}
+.hero p{position:relative;font-size:20px;margin:10px 0 0;color:#CFEFE1}
+.hero p b{color:#fff}
+.jform{display:flex;flex-direction:column;justify-content:center;padding:40px max(4vw,20px);max-width:560px;width:100%;justify-self:center}
+.lbl{font-weight:800;font-size:14px;color:var(--mut);margin:20px 0 8px}
+.cls{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px}
+.cls button{border:3px solid var(--line);background:#fff;border-radius:16px;padding:18px 0;font:800 26px "Baloo 2",sans-serif;color:var(--g)}
+.cls button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.field{width:100%;border:3px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;color:var(--ink)}
+.field:focus{outline:none;border-color:var(--g2)}
+.link{background:none;border:0;color:var(--g);text-decoration:underline;font-weight:700;padding:6px}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.top::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif;flex:none}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:10px;min-width:38px;height:36px;font-weight:800;color:var(--mut);padding:0 8px}
+.steps button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.steps button.done{border-color:var(--g2);color:var(--g2)}
+.who{font-size:14px;color:var(--mut)}
+.who b{color:var(--ink)}
+/* lesson */
+.lesson{padding-block:26px 40px;max-width:1320px;margin:0 auto}
+.lhead{margin-bottom:18px}
+.lhead h2{font-size:clamp(32px,3.6vw,48px)}
+.lnum{font-weight:800;color:var(--ac);font-size:15px}
+.lgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:22px;align-items:start}
+.txt{padding:24px 26px}
+.txt p{margin:0 0 12px}
+.txt ul{margin:0 0 12px;padding-left:20px}
+.txt li{margin-bottom:6px}
+.stage{padding:20px;border-top:8px solid var(--ac);position:sticky;top:80px}
+.stage h3{font-size:22px;margin-bottom:4px}
+.cap{min-height:52px;background:var(--mint);border-radius:12px;padding:12px 14px;font-weight:700;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tbl{overflow-x:auto;margin-top:6px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{background:var(--g);color:#fff;text-align:left;padding:9px 12px}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#F5FBF8}
+.note{background:#FFF6DD;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.term{border:0;text-align:left;border-radius:14px;padding:12px 14px;color:#fff;font-weight:800;min-height:60px}
+.term small{display:block;font-weight:600;font-size:14px;margin-top:4px;opacity:0;max-height:0;transition:.3s;overflow:hidden}
+.term.open small{opacity:1;max-height:140px}
+.qc{margin-top:18px;padding:16px 18px;border:2px dashed var(--ac);border-radius:16px;background:#fff}
+.qc b{display:block;margin-bottom:10px}
+.qc .row button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700}
+.qc .row button.ok{background:#DDF6E8;border-color:#2AA36B;color:#13603D}
+.qc .row button.no{background:#FFE3E3;border-color:var(--coral);color:#A32A2A}
+.qc .fb{margin-top:8px;font-weight:700;min-height:24px}
+.lnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{flex:1;border:3px solid var(--line);background:#fff;border-radius:14px;padding:10px;font-weight:800}
+.tabs button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:#fff}
+.sl{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-weight:800;margin:6px 0}
+.sl input{width:100%;accent-color:var(--ac)}
+.sl b{font-family:"JetBrains Mono",monospace;text-align:right}
+/* demo 1 */
+.lane{position:relative;height:220px;border-radius:16px;background:linear-gradient(#FFF4D6,#FFFBEF 62%,#E3F3E9 62%);overflow:hidden}
+.av{position:absolute;bottom:22px;width:80px;text-align:center;font-weight:800;font-size:14px}
+.av i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;font-style:normal;font:800 26px "Baloo 2",sans-serif;color:#fff;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.item{position:absolute;bottom:70px;font-size:38px;transition:left 1.2s ease-in-out,opacity .3s}
+.boss{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:8px 14px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.1);text-align:center;font-size:14px;transition:.3s}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stages button{border:3px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px;font-weight:800}
+.stages button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:#fff}
+/* demo 2 */
+.chain{display:flex;gap:0;overflow-x:auto;padding:10px 2px 14px;align-items:center}
+.blk{flex:none;width:142px;border-radius:14px;background:#fff;border:3px solid var(--sky);padding:10px;font-size:12.5px;animation:slidein .5s;transition:.3s}
+.blk b{font:800 18px "Baloo 2",sans-serif;color:var(--sky);display:block}
+.blk .d{font-weight:800;font-size:13px;min-height:36px;color:var(--ink)}
+.blk .hs{font:700 12px "JetBrains Mono",monospace;color:var(--mut)}
+.blk.bad{border-color:#C62828;background:#FFECEC}
+.blk.bad b{color:#C62828}
+.lnk{flex:none;width:26px;height:6px;background:var(--sky);border-radius:3px;transition:.3s}
+.lnk.bad{background:repeating-linear-gradient(90deg,#C62828 0 5px,transparent 5px 9px)}
+.net svg{width:100%;height:auto;display:block}
+.net line{stroke:#C9D6D1;stroke-width:3;transition:stroke .3s}
+.net line.on{stroke:var(--sun);stroke-width:5}
+.net .nd{transition:fill .3s}
+/* demo 3 */
+.miners{display:grid;gap:10px;margin:10px 0}
+.miner{display:grid;grid-template-columns:44px 1fr 70px;gap:10px;align-items:center;font-weight:800}
+.miner svg{width:44px;height:40px}
+.bar{height:18px;border-radius:9px;background:#EEF4F1;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--plum));transition:width .2s linear}
+.miner.win .bar i{background:linear-gradient(90deg,#2AA36B,var(--sun))}
+.miner.win span{color:#13603D}
+.puz{font:800 26px "JetBrains Mono",monospace;text-align:center;background:#1B262C;color:#C9F2E0;border-radius:14px;padding:10px}
+.wallet{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;margin-top:8px}
+.coin{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE69A,#F2A10F);border:2px solid #C98F12;display:grid;place-items:center;font:800 14px "Baloo 2",sans-serif;color:#7A5200;animation:pop .4s}
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.site{border-radius:14px;padding:12px;color:#fff;font-weight:800}
+.site small{display:block;font-weight:700;opacity:.9}
+/* demo 4 */
+.price{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-top:8px}
+.pbox{border-radius:18px;background:#1B262C;color:#fff;text-align:center;padding:14px 8px}
+.pbox b{display:block;font:800 40px "Baloo 2",sans-serif;transition:color .3s}
+.pbox span{font-weight:800;font-size:14px}
+.crowd{display:flex;flex-wrap:wrap;gap:3px;min-height:40px}
+.crowd i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:800 20px "JetBrains Mono",monospace;margin-top:8px}
+.calc input{width:96px;border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;font:800 18px "JetBrains Mono",monospace}
+.calc .eq{background:var(--sun);border-radius:10px;padding:6px 12px;color:#3A2A00}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mini div{background:#F4F7F6;border-radius:12px;padding:10px}
+.mini svg{width:100%;height:80px;display:block}
+/* demo 5 */
+.fc svg{width:100%;height:auto;display:block}
+.fcpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.fcpanel div{border-radius:12px;padding:10px;color:#fff;font-weight:800;font-size:13px}
+.fcpanel b{display:block;font:800 22px "Baloo 2",sans-serif}
+/* spreadsheet */
+.xl{border:2px solid #B8C3C0;border-radius:12px;overflow:hidden;background:#fff;margin-top:10px}
+.xlt{background:#1E6E46;color:#fff;font-weight:800;font-size:13px;padding:7px 12px}
+.fx{display:flex;align-items:center;border-bottom:1px solid #D4DAD8;background:#F7F9F8}
+.fx .nm{width:64px;padding:6px 8px;border-right:1px solid #D4DAD8;font:700 13px "JetBrains Mono",monospace;text-align:center}
+.fx .fxi{padding:0 10px;font-style:italic;color:#6B7A76;font-weight:700;border-right:1px solid #D4DAD8}
+.fx input{flex:1;border:0;padding:6px 10px;font:500 15px "JetBrains Mono",monospace;background:transparent;outline:none;min-width:0}
+.xls{overflow-x:auto}
+.xg{border-collapse:collapse;font-size:14px;width:auto}
+.xg th{background:#EEF1F0;color:#55605D;font-weight:700;text-align:center;padding:4px 6px;border:1px solid #D4DAD8;font-size:12.5px}
+.xg th.hc{background:#D7EBDF;color:#1E6E46}
+.xg td{padding:0;border:1px solid #DDE3E1;position:relative;background:#fff!important}
+.xg td input{width:100%;border:0;padding:6px 7px;font:15px Calibri,Carlito,Arial,sans-serif;background:transparent;outline:none;color:#111}
+.xg td input.n{text-align:right}
+.xg td.sel{outline:2.5px solid #1E6E46;outline-offset:-2px;z-index:2}
+.xg td.rng{background:#E3F1E8!important}
+.xg td.err input{color:#C62828;text-align:center}
+.fh{position:absolute;right:-5px;bottom:-5px;width:10px;height:10px;background:#1E6E46;border:2px solid #fff;cursor:crosshair;z-index:3;touch-action:none}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chk span{border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;background:#FFE3E3;color:#A32A2A}
+.chk span.y{background:#DDF6E8;color:#13603D}
+/* teacher */
+.tp{max-width:1180px;margin:0 auto;padding-block:26px 40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tp .card{padding:22px}
+.code4{font:800 clamp(56px,8vw,96px)/1 "Baloo 2",sans-serif;color:var(--g);letter-spacing:.08em}
+.pin{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.pin input{width:62px;height:72px;text-align:center;font:800 30px "Baloo 2",sans-serif;border:3px solid var(--line);border-radius:14px;color:var(--g)}
+.pin input:focus{outline:none;border-color:var(--g2)}
+.center{min-height:calc(100svh - 70px);display:grid;place-items:center;padding:24px 16px}
+.lbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.lbtns button{border:0;border-radius:14px;padding:14px;text-align:left;color:#fff;font-weight:800;min-height:70px}
+.lbtns small{display:block;opacity:.85;font-weight:700}
+.msg{border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px;background:#F4F7F6}
+.msg.bad{background:#FFE3E3;color:#A32A2A}.msg.good{background:#DDF6E8;color:#13603D}.msg.warn{background:#FFF1D0;color:#7A5200}
+/* exam */
+.xtop{background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding-block:10px;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.xtop .logo{background:#fff;color:var(--g)}
+.timer{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;color:var(--g);border-radius:16px;padding:6px 14px 6px 8px}
+.timer svg{width:46px;height:46px;transform:rotate(-90deg)}
+.timer b{font:800 26px "JetBrains Mono",monospace}
+.timer.warn{color:#B86E00}
+.timer.dead{color:#C62828;animation:pulse2 1s infinite}
+@keyframes pulse2{50%{transform:scale(1.05)}}
+.prog{height:8px;background:rgba(20,89,74,.15)}
+.prog i{display:block;height:100%;background:var(--sun);transition:width .4s}
+.xw{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:256px minmax(0,1fr);gap:20px;padding-block:22px 40px}
+.nav{padding:16px;align-self:start;position:sticky;top:100px}
+.nav h4{margin:12px 0 6px;font-size:13px;color:var(--mut)}
+.nav h4:first-child{margin-top:0}
+.ng{display:flex;flex-wrap:wrap;gap:6px}
+.ng button{width:38px;height:38px;border-radius:11px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--mut)}
+.ng button.a{background:var(--g2);border-color:var(--g2);color:#fff}
+.ng button.f{background:#FFF3D6;border-color:var(--sun);color:#7A5200}
+.ng button.c{box-shadow:0 0 0 3px var(--sky)}
+.legend{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.8}
+.qcard{padding:28px 32px;min-height:440px;display:flex;flex-direction:column}
+.sec{align-self:flex-start;border-radius:10px;padding:6px 12px;font-weight:800;font-size:13px;color:#fff}
+.qcard h2{font:700 clamp(21px,2.3vw,27px)/1.35 Nunito,sans-serif;margin:16px 0 20px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;font-weight:700;font-size:17px;transition:.15s}
+.opt i{flex:none;font-style:normal;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;background:var(--mint);color:var(--g)}
+.opt:hover{border-color:#9FD3BC}
+.opt.sel{border-color:var(--g);background:#ECF8F2;animation:pop2 .25s}
+.opt.sel i{background:var(--g);color:#fff}
+@keyframes pop2{50%{transform:scale(1.02)}}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tf .opt{justify-content:center;font-size:22px;padding:24px}
+.qfoot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hint{background:#FFF6DD;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:10px}
+.hint table{margin-top:8px;font-size:14px;width:auto}
+.hint td,.hint th{padding:4px 12px;border:1px solid #E8D9A8;background:#fff!important}
+.hint th{background:#F6E7B8!important;color:#3A2A00}
+.cover{max-width:820px;margin:26px auto 40px}
+.cover .hd{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.cover .hd div{padding:12px 16px;border-right:1px solid var(--line);font-size:14px}
+.cover .hd b{display:block;font-size:17px}
+.cover .bd{padding:24px 28px}
+.qs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.qs div{border-radius:14px;padding:12px 14px;color:#fff;font-weight:800}
+.qs small{display:block;font-weight:700;opacity:.9}
+.modal{position:fixed;inset:0;background:rgba(10,30,25,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{max-width:460px;width:100%;padding:24px}
+.rs2{max-width:960px;margin:0 auto;padding-block:26px 40px}
+.rtop{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center;padding:26px}
+.ring{width:170px;height:170px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font:800 40px/1 "Baloo 2",sans-serif;color:var(--g);display:block}
+.secs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.secs div{border-radius:14px;padding:10px 12px;color:#fff;font-weight:800;font-size:14px}
+.secs b{display:block;font:800 22px "Baloo 2",sans-serif}
+.rcode{display:inline-block;margin-top:12px;background:#1B262C;color:#C9F2E0;border-radius:12px;padding:8px 14px;font:700 20px "JetBrains Mono",monospace;letter-spacing:.06em}
+.rv{padding:14px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:32px 1fr;gap:10px}
+.rv:last-child{border-bottom:0}
+.rv table{font-size:13px;width:auto;margin-top:6px}
+.rv td{padding:4px 10px;border:1px solid var(--line)}
+.ok{color:#13603D;font-weight:800;font-size:20px}
+.ko{color:#C62828;font-weight:800;font-size:20px}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:60;animation:fall 2.8s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.join{grid-template-columns:1fr}.hero{min-height:440px;padding-top:270px}.hero .ct{display:none}.lgrid{grid-template-columns:1fr}.stage{position:static;order:-1}.tp{grid-template-columns:1fr}.xw{grid-template-columns:1fr}.nav{position:static;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}.nav h4{margin:0 0 4px}.nav .legend{display:none}}
+@media(max-width:640px){.qcard{padding:20px 18px}.rtop{grid-template-columns:1fr;justify-items:center;text-align:center}.secs{grid-template-columns:repeat(2,1fr)}.cover .hd{grid-template-columns:1fr}.qs{grid-template-columns:1fr}.steps{margin-left:0}.top .who{width:100%}.price{grid-template-columns:1fr}.sl{grid-template-columns:90px 1fr 56px}.fcpanel{grid-template-columns:1fr 1fr}.sites{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+/* ===== upgrade: practice timer, lesson stepper, demo tabs, exam guards, solve demo ===== */
+.pchip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 12px 5px 6px;font-weight:800;font-size:13px;background:#FFF3D6;color:#7A5200;border:2px solid #FFE0A0;white-space:nowrap}
+.pchip svg{width:24px;height:24px;transform:rotate(-90deg)}
+.pchip.ok{background:#DDF6E8;color:#13603D;border-color:#BDEBD3}
+.lesson .card{animation:rise .55s cubic-bezier(.2,.8,.3,1) both}
+.lesson .stage{animation-delay:.12s}
+.lesson .lhead{animation:rise .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.stpbar{display:flex;align-items:center;gap:10px;margin:-6px 0 14px;flex-wrap:wrap}
+.stpbar .lbl2{font-weight:800;font-size:13px;color:var(--ac)}
+.stpdots{display:flex;gap:6px;flex:1;min-width:80px}
+.stpdots i{height:6px;flex:1;border-radius:3px;background:#E3ECE8;transition:background .3s}
+.stpdots i.on{background:var(--ac)}
+.stpnav{display:flex;gap:8px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.stpnav .btn{min-height:42px;padding:9px 16px}
+.stpall{background:none;border:0;color:var(--mut);font-weight:800;text-decoration:underline;font-size:13px;margin-left:auto}
+.stp{display:none}
+.stp.on{display:block}
+.stp.on>*{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
+.stp.on>*:nth-child(2){animation-delay:.12s}.stp.on>*:nth-child(3){animation-delay:.24s}.stp.on>*:nth-child(4){animation-delay:.36s}
+.stp.on tr,.stp.on li{animation:rise .45s both}
+.stp.on tr:nth-child(2),.stp.on li:nth-child(2){animation-delay:.15s}.stp.on tr:nth-child(3),.stp.on li:nth-child(3){animation-delay:.3s}.stp.on tr:nth-child(4),.stp.on li:nth-child(4){animation-delay:.45s}.stp.on tr:nth-child(5),.stp.on li:nth-child(5){animation-delay:.6s}.stp.on tr:nth-child(6),.stp.on li:nth-child(6){animation-delay:.75s}.stp.on tr:nth-child(7){animation-delay:.9s}
+.txt.all .stp{display:block}.txt.all .stpnav .btn{display:none}
+.qc.later{display:none}
+.dtabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px}
+.dtabs button{border:0;background:#F1F5F3;border-radius:12px;padding:9px 14px;font-weight:800;color:var(--mut);font-size:14px;transition:.2s}
+.dtabs button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px -4px var(--ac)}
+.dpanel{display:none}.dpanel.on{display:block;animation:rise .45s both}
+.dpanel>h3:first-child{display:none}
+.tryme{position:relative}
+.tryme::after{content:"👆 Try it!";position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#1B262C;color:#fff;font:800 12px Nunito,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap;animation:bob 1.2s ease-in-out infinite;pointer-events:none;z-index:5}
+@keyframes bob{50%{transform:translate(-50%,-5px)}}
+.watch{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:12px 14px;margin:0 0 12px;background:linear-gradient(90deg,#1B262C,#2B3B44);color:#fff;text-align:left;cursor:pointer;box-shadow:0 8px 20px -10px #000}
+.watch i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--sun);color:#3A2A00;display:grid;place-items:center;font-size:18px;flex:none;animation:pulse3 1.6s infinite}
+.watch b{display:block;font-size:16px}.watch small{opacity:.8;font-weight:700}
+@keyframes pulse3{50%{box-shadow:0 0 0 8px rgba(255,194,61,.25)}}
+.dmodal{position:fixed;inset:0;z-index:90;background:rgba(10,20,25,.72);display:grid;place-items:center;padding:14px}
+.dbox{background:#fff;border-radius:22px;width:min(980px,100%);max-height:calc(100svh - 28px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:rise .35s both}
+.dhead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--g);color:#fff}
+.dhead h3{font-size:20px;flex:1}
+.dhead .chip{background:rgba(255,255,255,.18);color:#fff}
+.dcap{padding:12px 16px;font-weight:800;font-size:16px;background:#FFF6DD;color:#3A2A00;min-height:52px;display:flex;align-items:center;gap:10px}
+.dcap span{flex:1}
+.dprog{height:5px;background:#F1E3B8}.dprog i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.dwrap{position:relative;overflow:auto;padding:4px 16px 18px;flex:1}
+.dcur{position:absolute;left:30px;top:30px;width:26px;height:26px;z-index:50;pointer-events:none;transition:left .6s cubic-bezier(.4,0,.2,1),top .6s cubic-bezier(.4,0,.2,1);transform:translate(-4px,-3px)}
+.dcur::before{content:"";position:absolute;inset:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 9-6.5 1.5L9 19z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.dcur.clk::after{content:"";position:absolute;left:-10px;top:-10px;width:30px;height:30px;border-radius:50%;border:3px solid var(--coral);animation:ripple .5s forwards}
+@keyframes ripple{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.dfoot{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.dfoot .mut{font-size:13px;margin-left:auto;font-weight:700}
+.fslock{position:fixed;inset:0;z-index:95;background:rgba(14,30,26,.94);display:grid;place-items:center;padding:20px;color:#fff;text-align:center}
+.fslock .card{color:var(--ink);max-width:480px;padding:28px}
+.slow{position:fixed;inset:0;z-index:92;background:rgba(10,20,25,.6);display:grid;place-items:center;padding:16px}
+.slow .card{max-width:440px;padding:26px;text-align:center;animation:rise .3s both}
+.slow .turtle{font-size:58px;animation:bob2 1.4s ease-in-out infinite;display:inline-block}
+@keyframes bob2{50%{transform:translateY(-6px) rotate(-4deg)}}
+.slow .bar3{height:8px;border-radius:4px;background:#EEF4F1;overflow:hidden;margin:14px 0}.slow .bar3 i{display:block;height:100%;background:var(--sun);width:0}
+#nav.lockd .ng button:not(.c),#nav.lockd #sub{pointer-events:none;opacity:.5}
+.qn-wait{background:#9FB4AD!important;box-shadow:0 4px 0 #7E938C!important}
+.gatebox{max-width:520px;width:100%;padding:32px;text-align:center}
+.gring{width:170px;height:170px;margin:6px auto 14px;position:relative}
+.gring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gring div{position:absolute;inset:0;display:grid;place-items:center;font:800 32px "Baloo 2",sans-serif;color:var(--g)}
+.gring small{display:block;font:700 13px Nunito,sans-serif;color:var(--mut)}
+.tun{margin-top:16px;text-align:left}
+.tun summary{cursor:pointer;font-weight:800;color:var(--mut);font-size:14px}
+.integ{margin-top:10px;font-size:13.5px;font-weight:700}
+.minic{position:fixed;width:9px;height:9px;border-radius:2px;z-index:60;pointer-events:none;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
+@media(max-width:640px){.pchip{font-size:12px}.dcap{font-size:14.5px}}
+/* teacher results */
+.rsec{grid-column:1/-1}
+.rhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rmsg{margin-top:12px}
+.rstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.rstats div{background:#F4F8F6;border-radius:14px;padding:10px 14px}
+.rstats b{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--g)}
+.rstats span{font-size:13px;font-weight:700;color:var(--mut)}
+.rbars{display:grid;gap:6px;margin-top:12px}
+.rbar{display:grid;grid-template-columns:48px 1fr 52px 80px;gap:10px;align-items:center;font-weight:800;font-size:14px}
+.rbar div{height:14px;border-radius:7px;background:#EEF4F1;overflow:hidden}
+.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#2AA36B);border-radius:7px;transition:width .6s}
+.rbar small{color:var(--mut);font-weight:700}
+.rfil{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.seg2{display:flex;gap:4px;flex-wrap:wrap;background:#F1F5F3;border-radius:12px;padding:4px}
+.seg2 button{border:0;background:none;border-radius:9px;padding:6px 12px;font-weight:800;font-size:13px;color:var(--mut)}
+.seg2 button.on{background:#fff;color:var(--g);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.rtbl{overflow-x:auto}
+.rtbl table{font-size:14px}
+.rtbl th{white-space:nowrap}
+.rtbl td{white-space:nowrap}
+.tot{display:inline-block;font-weight:800;padding:2px 10px;border-radius:999px;background:linear-gradient(90deg,#DDF6E8 var(--p),#F4F7F6 var(--p));color:#13603D}
+.warnc{color:#C62828;font-weight:800}
+.rdel{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 8px;font-weight:800;color:#A32A2A;font-size:12px}
+.qrbox{display:flex;gap:14px;align-items:center;margin-top:14px;background:#F4F8F6;border-radius:16px;padding:10px 12px;max-width:460px;text-align:left}
+.qr{width:120px;height:120px;flex:none;background:#fff;border-radius:10px;display:grid;place-items:center;padding:4px}
+.qr svg{width:100%;height:100%}
+@media(max-width:640px){.rstats{grid-template-columns:repeat(2,minmax(0,1fr))}.rbar{grid-template-columns:44px 1fr 46px}.rbar small{display:none}.qrbox{flex-direction:column;text-align:center}}
+</style>
+
+<div id="app"><div class="center"><p class="mut">Loading ICT revision…</p></div></div>
+
+<script>
+{
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h=s=>{let x=2166136261;for(const c of String(s)){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuf=(arr,r)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>[...Array(n).keys()];
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const examCode=()=>String(1000+h('ict10|'+today())%9000);
+const TEACHER=null,DUR=25*60*1000,CLASSES=['10A','10B'];
+const COLORS=['#FF6B6B','#3D9BF5','#8B6CFF','#F2A10F','#1F8A6A','#E2558F','#14594A'];
+const LS='ict10_rev_v1';
+let S={},V={screen:'join'},timers=[],tick=null;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
+const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
+const SELF_URL=location.origin+location.pathname,GRADE_NAME='Grade 10';
+
+/* ================= upgrade module (practice lock, dynamic lessons, exam guards, solve demo) ================= */
+const PRACTICE=600;
+let lastAct=Date.now();
+['pointerdown','keydown','scroll','pointermove','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const pracOk=()=>(S.practice||0)>=PRACTICE||S.unlocked;
+function pracChip(){if(V.presenter||!S.name)return'';const p=Math.min(PRACTICE,S.practice||0),ok=pracOk(),f=ok?1:p/PRACTICE;
+ return `<span class="pchip ${ok?'ok':''}" id="pchip" title="Practise at least 10 minutes in the lessons to unlock the exam"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="4"/><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="75.4" stroke-dashoffset="${75.4*(1-f)}"/></svg><span>${ok?'Exam unlocked':'Practice '+fmtT(p)+' / 10:00'}</span></span>`}
+setInterval(()=>{if(V.screen!=='lesson'||V.presenter||!S.name||document.hidden||Date.now()-lastAct>90000)return;const was=pracOk();S.practice=(S.practice||0)+1;if(S.practice%5===0)save();const c=document.getElementById('pchip');if(c)c.outerHTML=pracChip();if(!was&&pracOk()){save();toast('🎉 10 minutes done! The exam is now unlocked. Click “📝 Exam” when you are ready.')}},1000);
+function toast(t){const d=document.createElement('div');d.className='slow';d.innerHTML=`<div class="card"><div class="turtle">🎉</div><p style="font-weight:800;font-size:17px">${esc(t)}</p><button class="btn">OK</button></div>`;d.querySelector('button').onclick=()=>d.remove();document.body.append(d)}
+
+/* ---- lesson: text stepper, demo tabs, autoplay, hints ---- */
+function enhanceLesson(){
+ const txt=$('.txt');if(!txt)return;const qc=$('.qc',txt);const blocks=[...txt.children].filter(c=>c!==qc);
+ const big=b=>b.matches('.tbl,ul,ol,.terms,.cp,.fbox,.note,.hint,table');
+ const steps=[];let cur=[];blocks.forEach(b=>{if(cur.length&&(cur.some(big)||(cur.length>=2&&!big(b))))steps.push(cur),cur=[];cur.push(b)});if(cur.length)steps.push(cur);
+ if(steps.length>1){
+  const bar=document.createElement('div');bar.className='stpbar';bar.innerHTML=`<span class="lbl2"></span><div class="stpdots">${steps.map(()=>'<i></i>').join('')}</div>`;
+  const wraps=steps.map(g=>{const w=document.createElement('div');w.className='stp';g.forEach(b=>w.append(b));return w});
+  const nav=document.createElement('div');nav.className='stpnav';nav.innerHTML=`<button class="btn ghost sm" data-s="-1">← Back</button><button class="btn sm" data-s="1">Next idea →</button><button class="stpall" type="button">Show all</button>`;
+  txt.prepend(bar);wraps.forEach(w=>txt.insertBefore(w,qc));txt.insertBefore(nav,qc);qc.classList.add('later');
+  let k=0;const show=n=>{k=Math.max(0,Math.min(steps.length-1,n));wraps.forEach((w,i)=>w.classList.toggle('on',i===k));$$('.stpdots i',bar).forEach((d,i)=>d.classList.toggle('on',i<=k));$('.lbl2',bar).textContent=`Idea ${k+1} of ${steps.length}`;
+   $('[data-s="-1"]',nav).disabled=k===0;const nx=$('[data-s="1"]',nav);nx.hidden=k===steps.length-1;qc.classList.toggle('later',k<steps.length-1&&!txt.classList.contains('all'))};
+  $$('[data-s]',nav).forEach(b=>b.onclick=()=>{show(k+ +b.dataset.s);if(innerWidth<900)txt.scrollIntoView({behavior:'smooth',block:'start'})});
+  $('.stpall',nav).onclick=e=>{const on=txt.classList.toggle('all');e.target.textContent=on?'One idea at a time':'Show all';qc.classList.toggle('later',!on&&k<steps.length-1)};
+  show(0)}
+ const st=$('.stage');if(!st)return;const kids=[...st.children];const hs=kids.filter(c=>c.tagName==='H3');
+ if(hs.length>=2){const tabs=document.createElement('div');tabs.className='dtabs';const panels=[];let p=null;kids.forEach(c=>{if(c.tagName==='H3'){p=document.createElement('div');p.className='dpanel';panels.push(p);st.append(p)}if(p)p.append(c)});
+  tabs.innerHTML=hs.map((h,i)=>`<button type="button" data-dt="${i}">${i+1}. ${esc(h.textContent)}</button>`).join('');st.prepend(tabs);
+  const sel=i=>{panels.forEach((x,j)=>x.classList.toggle('on',j===i));$$('button',tabs).forEach((b,j)=>b.classList.toggle('on',j===i));st.dataset.touched='';afterMount(true)};
+  $$('button',tabs).forEach(b=>b.onclick=()=>sel(+b.dataset.dt));panels[0].classList.add('on');$('button',tabs).classList.add('on')}
+}
+function afterMount(again){
+ const st=$('.stage');if(!st)return;const pnl=$('.dpanel.on',st)||st;
+ if(!again){st.addEventListener('pointerdown',()=>{st.dataset.touched='1';$$('.tryme',st).forEach(x=>x.classList.remove('tryme'))},{capture:true});
+  $$('.qc .row button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.j==='0')burst(b)}));
+  if(typeof DEMO!=='undefined'&&V.li===L.length-1){const w=document.createElement('button');w.className='watch';w.type='button';w.innerHTML='<i>▶</i><span><b>Watch how to solve it</b><small>A step-by-step animated demo</small></span>';w.onclick=openDemo;(st.querySelector('.dtabs')||st.firstElementChild).after(w)}}
+ $$('.tryme',st).forEach(x=>x.classList.remove('tryme'));
+ const play=[...pnl.querySelectorAll('button')].find(b=>/^▶/.test(b.textContent.trim())&&!b.classList.contains('watch'));
+ if(play)setTimeout(()=>{if(document.body.contains(play)&&!st.dataset.touched&&play.offsetParent)play.click()},900);
+ const ctl=[...pnl.querySelectorAll('button:not(.watch):not([data-dt]),.sl,.part,.term,.flip,label,.case')].find(e=>e.offsetParent&&e!==play)||play;
+ if(ctl)setTimeout(()=>{if(!st.dataset.touched&&document.body.contains(ctl)&&ctl.offsetParent)ctl.classList.add('tryme')},play?2600:700)}
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const d=document.createElement('i');d.className='minic';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';d.style.background=COLORS[i%COLORS.length];const a=Math.random()*Math.PI*2,s=40+Math.random()*60;d.style.setProperty('--dx',Math.cos(a)*s+'px');d.style.setProperty('--dy',Math.sin(a)*s+'px');document.body.append(d);setTimeout(()=>d.remove(),1000)}}
+
+/* ---- exam gate: unlocks after 10 minutes of practice ---- */
+function renderGate(){
+ document.documentElement.style.setProperty('--ac','#F2A10F');const A=S.exams&&S.exams.A;const p=Math.min(PRACTICE,S.practice||0),ok=pracOk();
+ app.innerHTML=topBar()+`<div class="center"><div class="card gatebox">${ok?`<div style="font-size:56px">🎉</div><h2 style="font-size:34px;color:var(--g)">Exam unlocked!</h2><p class="mut" style="font-size:17px">You practised for 10 minutes. <b>Exam A</b> lasts 25 minutes and opens in <b>full screen</b>. Read every question carefully: there is no prize for finishing first.</p>
+  <button class="btn sun" id="gs" style="width:100%;font-size:18px;margin-top:6px">▶ Go to Exam A</button>`:
+  `<h2 style="font-size:32px;color:var(--g)">Practise first!</h2><div class="gring"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="none" stroke="#FFF1D0" stroke-width="16"/><circle cx="85" cy="85" r="72" fill="none" stroke="#F2A10F" stroke-width="16" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="${452.4*(1-p/PRACTICE)}"/></svg><div><span>${fmtT(p)}<small>of 10:00</small></span></div></div>
+  <p style="font-size:17px">Practise <b>at least 10 minutes</b> in the lessons, then the exam unlocks and you can take it. You need <b>${Math.ceil((PRACTICE-p)/60)} more minute${Math.ceil((PRACTICE-p)/60)>1?'s':''}</b>.</p><p class="mut" style="font-size:14px">Time counts while you read and use the demos (not when the page is left idle).</p>
+  <button class="btn" id="gb" style="width:100%;font-size:17px">📚 Back to the lessons</button>
+  <details class="tun"><summary>Teacher: unlock now</summary><form id="gf"><div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div><p id="ge" style="color:#C62828;font-weight:700;min-height:22px;margin:0;text-align:center"></p></form></details>`}
+ ${A&&A.submittedAt?`<button type="button" class="btn ghost" id="seer" style="width:100%;margin-top:10px">See my results</button>`:''}</div></div>`;
+ wireTop();
+ const gs=$('#gs');if(gs)gs.onclick=()=>{buildExams();go('cover',{ex:'A'})};
+ const gb=$('#gb');if(gb)gb.onclick=()=>go('lesson',{li:S.li||0,presenter:false});
+ const tun=$('.tun');if(tun)tun.addEventListener('toggle',()=>{if(tun.open)wirePin('#gf',code=>{if(code===examCode()){S.unlocked=true;save();renderGate()}else{$('#ge').textContent='Wrong code.';$$('#gf .pin input').forEach(x=>x.value='');$('#gf .pin input').focus()}})});
+ const r=$('#seer');if(r)r.onclick=()=>go('result',{ex:S.exams.B&&S.exams.B.submittedAt?'B':'A'});
+}
+
+/* ---- exam guards: full screen lock, leaving the page, rushing ---- */
+const GX={};
+function enterFS(){const d=document.documentElement;try{if(d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+function exitFS(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function examGuardsOff(){if(GX.fs)document.removeEventListener('fullscreenchange',GX.fs);if(GX.vis)document.removeEventListener('visibilitychange',GX.vis);if(GX.cm)document.removeEventListener('contextmenu',GX.cm);clearInterval(GX.qt);$$('.fslock').forEach(x=>x.remove());GX.fs=GX.vis=GX.cm=null}
+function examGuards(E){examGuardsOff();
+ const lock=()=>{if($('.fslock'))return;const d=document.createElement('div');d.className='fslock';d.innerHTML=`<div class="card"><div style="font-size:52px">🔒</div><h2 style="font-size:28px;color:var(--g)">Your exam is paused</h2><p>You left full screen. Go back to full screen to continue. <b>The timer is still running.</b></p><p class="mut" style="font-weight:700">Full-screen exits: ${E.exits||0}. Mr Ghayth will see this number.</p><button class="btn sun" style="width:100%">⛶ Back to full screen</button></div>`;d.querySelector('button').onclick=()=>enterFS();document.body.append(d)};
+ GX.fs=()=>{if(V.screen!=='exam')return;if(document.fullscreenElement){E.fsOK=true;save();$$('.fslock').forEach(x=>x.remove())}else if(E.fsOK){E.exits=(E.exits||0)+1;save();lock()}};
+ GX.vis=()=>{if(V.screen!=='exam')return;if(document.hidden){E.away=(E.away||0)+1;save()}else if(E.away)slowDown('👀','You left the exam page','Switching tabs or apps during the exam is not allowed. This was recorded ('+E.away+' time'+(E.away>1?'s':'')+').',4)};
+ GX.cm=e=>{if(V.screen==='exam')e.preventDefault()};
+ document.addEventListener('fullscreenchange',GX.fs);document.addEventListener('visibilitychange',GX.vis);document.addEventListener('contextmenu',GX.cm);
+ if(document.fullscreenElement)E.fsOK=true;else if(E.fsOK)lock()}
+function slowDown(icon,title,msg,secs,after){const d=document.createElement('div');d.className='slow';d.innerHTML=`<div class="card"><div class="turtle">${icon}</div><h3 style="font-size:24px;margin:6px 0">${esc(title)}</h3><p>${esc(msg)}</p><div class="bar3"><i></i></div><button class="btn" disabled>Wait ${secs}s</button></div>`;
+ document.body.append(d);const b=d.querySelector('button'),bar=d.querySelector('.bar3 i');let t=0;const iv=setInterval(()=>{t+=.1;bar.style.width=Math.min(100,t/secs*100)+'%';if(t>=secs){clearInterval(iv);b.disabled=false;b.textContent='I will take my time ✓'}else b.textContent=`Wait ${Math.ceil(secs-t)}s`},100);b.onclick=()=>{d.remove();after&&after()}}
+const MINT={1:8,2:6,3:40,4:0};
+function qHook(E,it,qa){E.tq=E.tq||{};const k=it.k,need=MINT[it.sec]*1000,t0=Date.now(),base=E.tq[k]||0;clearInterval(GX.qt);
+ const qn=$('#qn',qa),label=qn?qn.textContent:'';
+ const tickQ=()=>{const spent=base+Date.now()-t0;E.tq[k]=spent;const left=Math.ceil((need-spent)/1000);const nav=$('#nav');
+  if(left>0){qn.disabled=true;qn.classList.add('qn-wait');qn.textContent=`⏳ Think… ${left}s`;nav&&nav.classList.add('lockd')}else{qn.disabled=false;qn.classList.remove('qn-wait');qn.textContent=label;nav&&nav.classList.remove('lockd');clearInterval(GX.qt)}};
+ if(qn&&need>base){tickQ();GX.qt=setInterval(()=>{if(!document.body.contains(qn)){clearInterval(GX.qt);return}tickQ()},250)}
+ $$('.opt',qa).forEach(b=>b.addEventListener('click',()=>{const spent=base+Date.now()-t0;E.fastW=E.fastW||{};if(spent<3500&&!E.fastW[k]){E.fastW[k]=1;E.fast=(E.fast||0)+1;save();
+  slowDown('🐢','Slow down!',E.fast>=3?`You have answered ${E.fast} questions in under 4 seconds. Read the whole question and every option before you choose.`:'You answered in less than 4 seconds. Read the question again and check every option before you decide.',E.fast>=3?10:5)}}));
+ if(it.sec===4&&typeof DEMO!=='undefined'){const w=document.createElement('button');w.className='watch';w.type='button';w.innerHTML='<i>▶</i><span><b>Watch how to solve a task like this</b><small>An animated demo with different example data</small></span>';w.onclick=openDemo;const h=$('.hint',qa);(h||$('h2',qa)).before(w)}}
+function earlyGuard(E,cont){const left=E.startedAt+DUR-Date.now();if(left>10*60000&&!GX.early){GX.early=1;const m=Math.floor(left/60000);slowDown('⏰',`You still have ${m} minutes!`,'Use this time to check every answer, especially the opinion and the practical question. Rushing costs marks.',10,cont);return true}return false}
+const integ=E=>`<p class="integ mut">Full-screen exits: <b>${E.exits||0}</b> · Left the page: <b>${E.away||0}</b> · Very fast answers: <b>${E.fast||0}</b></p>`;
+
+/* ---- animated "how to solve" demo ---- */
+function openDemo(){
+ const m=document.createElement('div');m.className='dmodal';m.innerHTML=`<div class="dbox" role="dialog" aria-label="How to solve"><div class="dhead"><h3>🎬 ${esc(DEMO.title)}</h3><span class="chip">Demo · example data</span></div><div class="dcap"><span id="dcap">Getting ready…</span></div><div class="dprog"><i id="dpr"></i></div><div class="dwrap" id="dwrap"><div class="dcur" id="dcur"></div><div id="darea"></div></div><div class="dfoot"><button class="btn sm" id="dpause">⏸ Pause</button><button class="btn ghost sm" id="dreplay">↻ Replay</button><button class="btn ghost sm" id="dclose">✕ Close</button><span class="mut">The demo uses different data from your task.</span></div></div>`;
+ document.body.append(m);let tok=0,paused=false;const wrap=$('#dwrap',m),cur=$('#dcur',m),area=$('#darea',m);
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const ctx={say:t=>{$('#dcap',m).textContent=t},
+  async wait(ms){const my=tok;let e=0;while(e<ms){await sleep(40);if(my!==tok||!document.body.contains(m))throw 'stop';if(!paused)e+=40}},
+  async to(el){el.scrollIntoView({block:'nearest',inline:'nearest'});const r=el.getBoundingClientRect(),w=wrap.getBoundingClientRect();cur.style.left=(r.left-w.left+wrap.scrollLeft+Math.min(r.width/2,40))+'px';cur.style.top=(r.top-w.top+wrap.scrollTop+r.height/2)+'px';await ctx.wait(700)},
+  async tap(el){await ctx.to(el);cur.classList.remove('clk');void cur.offsetWidth;cur.classList.add('clk');el.click();await ctx.wait(450)},
+  async type(el,text,sp=55){if(el.isContentEditable){const s=getSelection();if(!el.contains(s.anchorNode)){el.focus();const r=document.createRange();r.selectNodeContents(el);r.collapse(false);s.removeAllRanges();s.addRange(r)}}else el.focus();
+   for(const ch of text){if(el.isContentEditable){const s=getSelection();if(!el.contains(s.anchorNode)){el.focus();const r=document.createRange();r.selectNodeContents(el);r.collapse(false);s.removeAllRanges();s.addRange(r)}document.execCommand(ch==='\n'?'insertParagraph':'insertText',false,ch)}else{el.value+=ch;el.dispatchEvent(new Event('input',{bubbles:true}))}await ctx.wait(sp)}},
+  key(el,k){el.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}))}};
+ const run=async()=>{tok++;const my=tok;paused=false;$('#dpause',m).textContent='⏸ Pause';area.textContent='';cur.style.left='30px';cur.style.top='30px';const x=DEMO.setup(area);
+  try{for(let i=0;i<DEMO.steps.length;i++){$('#dpr',m).style.width=(i/DEMO.steps.length*100)+'%';await DEMO.steps[i](ctx,x);await ctx.wait(900)}$('#dpr',m).style.width='100%';ctx.say('✅ Done! Now close the demo and try it yourself.')}catch(e){if(e!=='stop')ctx.say('Demo stopped.')}};
+ $('#dpause',m).onclick=()=>{paused=!paused;$('#dpause',m).textContent=paused?'▶ Play':'⏸ Pause'};
+ $('#dreplay',m).onclick=run;$('#dclose',m).onclick=()=>{tok++;m.remove()};
+ later(run,300)}
+const to20=t=>+(Number(t)*20/16).toFixed(2);
+
+/* ================= teacher results (QR scan + code entry, saved privately) ================= */
+const encName=n=>[...String(n)].map(c=>c.codePointAt(0).toString(36).padStart(4,'0')).join('');
+const decName=s=>{let o='';for(let i=0;i+4<=s.length;i+=4)o+=String.fromCodePoint(parseInt(s.slice(i,i+4),36));return o};
+const rSig=a=>h(a.join('|')+'|ictres').toString(36).slice(-4);
+function resHash(E,g){const f=[V.ex,g.total,g.sm,g.st,g.so,g.sp,E.exits||0,E.away||0,E.fast||0,S.cls.toLowerCase(),encName(S.name)];return 'r-'+f.join('-')+'-'+rSig(f)}
+function parseRes(t){const p=String(t).split('-');if(p.length!==12)return null;const f=p.slice(0,11);if(rSig(f)!==p[11])return null;const n=f.slice(1,9).map(Number);if(!/^[AB]$/.test(f[0])||n.some(isNaN))return null;
+ const cls=CLASSES.find(c=>c.toLowerCase()===f[9]);if(!cls)return null;
+ return{ex:f[0],total:n[0],sm:n[1],st:n[2],so:n[3],sp:n[4],exits:n[5],away:n[6],fast:n[7],cls,name:decName(f[10]),src:'qr'}}
+function qrBox(E,g){return `<div class="qrbox"><div class="qr" id="qr"><span class="mut">Loading QR…</span></div><div><b>📲 Show this to Mr Ghayth</b><p class="mut" style="margin:4px 0 0">He scans it with his phone to save your result. If it does not scan, read him your result code.</p></div></div>`}
+function drawQR(E,g){autoSave(E,g);const url=SELF_URL+'#'+resHash(E,g);let n=0;const go2=()=>{const el=$('#qr');if(!el)return;if(window.qrcode){try{const q=qrcode(0,'M');q.addData(url);q.make();el.innerHTML=q.createSvgTag({cellSize:3,margin:2,scalable:true})}catch(e){el.textContent=''}}else if(++n<40)setTimeout(go2,250);else el.innerHTML='<span class="mut">QR not available. Use the result code.</span>'};go2()}
+let pendingR=null;
+const readHash=()=>{const m=/^#(r-[0-9a-z-]+)$/i.exec(location.hash||'');if(m)pendingR=m[1].slice(2)};
+readHash();addEventListener('hashchange',()=>{readHash();if(pendingR){if(V.teacher&&V.screen==='teacher')mountResults();else go('tlogin')}});
+setTimeout(()=>{if(pendingR&&!V.teacher)go('tlogin')},60);
+let RDB=null,RDBp=null,RUN=null,RROWS=[],RFILT={c:'all',e:'all'};
+const resId=r=>(r.ex+'-'+r.cls+'-'+encName(r.name.trim().toLowerCase())).slice(0,190);
+function getDB(){if(!RDBp)RDBp=(async()=>{try{return await window.claude?.use?.('db')}catch(e){return null}})();return RDBp}
+async function saveRes(r){const db=await getDB();const row={...r,name:r.name.trim(),at:new Date().toLocaleString()};
+ if(!db){let L2=[];try{L2=JSON.parse(localStorage.getItem(LS+'_results')||'[]')}catch(e){}L2=L2.filter(x=>resId(x)!==resId(row));L2.push(row);try{localStorage.setItem(LS+'_results',JSON.stringify(L2))}catch(e){}RROWS=L2;drawRes();return 'local'}
+ try{await db.collection('results').doc(resId(row)).set(row);return 'ok'}catch(e){return e&&e.code||'error'}}
+async function delRes(r){const db=await getDB();if(!db){RROWS=RROWS.filter(x=>resId(x)!==resId(r));try{localStorage.setItem(LS+'_results',JSON.stringify(RROWS))}catch(e){}drawRes();return}try{await db.collection('results').doc(resId(r)).delete()}catch(e){}}
+function renderTeacher(){renderTeacherOld();if(V.teacher)mountResults()}
+async function mountResults(){
+ const tp=$('.tp');if(!tp)return;let sec=$('#rsec');
+ if(!sec){sec=document.createElement('section');sec.className='card rsec';sec.id='rsec';sec.innerHTML=`<div class="rhead"><div><h3 style="font-size:26px">📊 Results</h3><p class="mut" style="margin:2px 0 0">Results arrive here automatically when students submit. <a href="/teacher/" style="font-weight:800">See all grades →</a></p></div><div class="row"><button class="btn sm sun" id="rcsv">⬇ Download CSV</button></div></div>
+  <div class="rmsg msg" id="rmsg" hidden></div><div class="rstats" id="rstats"></div><div class="rbars" id="rbars"></div>
+  <div class="rfil"><div class="seg2" id="rfc"></div><div class="seg2" id="rfe"></div></div><div class="rtbl" id="rtbl"></div>`;
+  tp.prepend(sec);
+  $('#rcsv').onclick=dlCSV;
+  const vf=$('#vf');if(vf){const hh=vf.parentElement.querySelector('h3');if(hh)hh.textContent='Add a result by code';const btn=vf.querySelector('button');if(btn)btn.textContent='Verify & save';
+   vf.onsubmit=async e=>{e.preventDefault();const n=$('#vn').value.trim().replace(/\s+/g,' '),c=$('#vc').value.trim().toUpperCase(),m=$('#vm');const mm=/^([AB])(\d{2})-([0-9A-Z]{4})$/.exec(c);
+    if(!n||!mm){m.className='msg warn';m.textContent='Type the full name and a code like A13-7KQ2.';return}
+    const cls=CLASSES.find(k=>resultCode(n,k,mm[1],+mm[2])===c);
+    if(!cls){m.className='msg bad';m.textContent='✖ Not valid. Check the spelling of the name, or the code may be from another day.';return}
+    const old=RROWS.find(x=>resId(x)===resId({ex:mm[1],cls,name:n}));const r=old&&old.total===+mm[2]?old:{ex:mm[1],total:+mm[2],cls,name:n,src:'code'};
+    const st=await saveRes(r);m.className='msg '+(st==='ok'||st==='local'?'good':'bad');m.textContent=st==='ok'?`✓ Saved: ${n} · ${cls} · Exam ${mm[1]} · ${to20(+mm[2])} / 20`:st==='local'?`✓ Valid and saved on this device only: ${n} · ${cls} · ${to20(+mm[2])} / 20`:'Could not save. Check the internet connection and try again.';if(st==='ok'||st==='local'){$('#vn').value='';$('#vc').value=''}}}
+ }
+ const db=await getDB();const msg=$('#rmsg');
+ if(!db){msg.hidden=false;msg.className='rmsg msg warn';msg.textContent='Results could not be loaded. Check the internet connection.';try{RROWS=JSON.parse(localStorage.getItem(LS+'_results')||'[]')}catch(e){RROWS=[]}drawRes()}
+ else if(!RUN){$('#rtbl').innerHTML='<p class="mut">Loading results…</p>';const t=setTimeout(()=>{const x=$('#rtbl');if(x&&!RROWS.length)x.innerHTML='<p class="mut">Results cannot be reached right now. Check your connection.</p>'},10000);
+  RUN=db.collection('results').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);RROWS=s.docs.map(d=>d.data());drawRes()},e=>{clearTimeout(t);const x=$('#rtbl');if(x)x.innerHTML='<p class="mut">Results are not available in this view.</p>'})}
+ else drawRes();
+ if(pendingR){const r=parseRes(pendingR);pendingR=null;msg.hidden=false;
+  if(!r){msg.className='rmsg msg bad';msg.textContent='✖ This QR code is not valid.'}
+  else{const st=await saveRes(r);msg.className='rmsg msg '+(st==='ok'||st==='local'?'good':'bad');msg.textContent=st==='ok'?`✓ Scanned and saved: ${r.name} · ${r.cls} · Exam ${r.ex} · ${to20(r.total)} / 20`:st==='local'?`✓ Scanned: ${r.name} · ${to20(r.total)} / 20 (saved on this device only)`:'Could not save this result. Check the internet connection and try again.'}}}
+function drawRes(){const box=$('#rtbl');if(!box)return;
+ const fc=$('#rfc'),fe=$('#rfe');fc.innerHTML=['all',...CLASSES].map(c=>`<button data-c="${c}" class="${RFILT.c===c?'on':''}">${c==='all'?'All classes':c}</button>`).join('');fe.innerHTML=['all','A','B'].map(c=>`<button data-e="${c}" class="${RFILT.e===c?'on':''}">${c==='all'?'Both exams':'Exam '+c}</button>`).join('');
+ $$('button',fc).forEach(b=>b.onclick=()=>{RFILT.c=b.dataset.c;drawRes()});$$('button',fe).forEach(b=>b.onclick=()=>{RFILT.e=b.dataset.e;drawRes()});
+ const rows=RROWS.filter(r=>(RFILT.c==='all'||r.cls===RFILT.c)&&(RFILT.e==='all'||r.ex===RFILT.e)).sort((a,b)=>b.total-a.total||String(a.name).localeCompare(b.name));
+ const avg=a=>a.length?Math.round(a.reduce((s,r)=>s+r.total,0)/a.length/16*100):0;
+ $('#rstats').innerHTML=[['Results',rows.length],['Average',rows.length?avg(rows)+'%':'—'],['Best',rows.length?to20(rows[0].total)+' / 20':'—'],['Flags',rows.filter(r=>(r.exits||0)+(r.away||0)>0).length]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ $('#rbars').innerHTML=CLASSES.map(c=>{const a=RROWS.filter(r=>r.cls===c&&(RFILT.e==='all'||r.ex===RFILT.e));const v=avg(a);return `<div class="rbar"><span>${c}</span><div><i style="width:${v}%"></i></div><b>${a.length?v+'%':'—'}</b><small>${a.length} result${a.length===1?'':'s'}</small></div>`}).join('');
+ if(!rows.length){box.innerHTML='<p class="mut" style="text-align:center;padding:18px 0">No results yet. They appear here automatically when students submit.</p>';return}
+ const cell=v=>v==null||v===''?'<span class="mut">–</span>':esc(v);
+ box.innerHTML=`<table><thead><tr><th>Name</th><th>Class</th><th>Exam</th><th>MCQ</th><th>T/F</th><th>Opinion</th><th>Practical</th><th>Total</th><th>Exits</th><th>Left page</th><th>Fast</th><th>Saved</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Class">${esc(r.cls)}</td><td data-l="Exam">${esc(r.ex)}</td><td data-l="MCQ">${cell(r.sm)}</td><td data-l="T/F">${cell(r.st)}</td><td data-l="Opinion">${cell(r.so)}</td><td data-l="Practical">${cell(r.sp)}</td><td data-l="Total"><span class="tot" style="--p:${Math.round(r.total/16*100)}%">${to20(r.total)} / 20</span></td><td data-l="Exits" class="${r.exits?'warnc':''}">${cell(r.exits)}</td><td data-l="Left page" class="${r.away?'warnc':''}">${cell(r.away)}</td><td data-l="Fast" class="${r.fast>=3?'warnc':''}">${cell(r.fast)}</td><td data-l="Saved" class="mut" style="font-size:12.5px">${esc(r.at||'')}</td><td><button class="rdel" data-i="${i}" title="Delete this result">✕</button></td></tr>`).join('')}</tbody></table>`;
+ $$('.rdel',box).forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.i];if(b.dataset.sure){delRes(r)}else{b.dataset.sure=1;b.textContent='Delete?';setTimeout(()=>{if(document.body.contains(b)){delete b.dataset.sure;b.textContent='✕'}},3000)}})}
+async function dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Name','Class','Exam','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (20)','Full-screen exits','Left page','Fast answers','Saved'],...RROWS.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||b.total-a.total).map(r=>[r.name,r.cls,r.ex,r.sm,r.st,r.so,r.sp,to20(r.total),r.exits,r.away,r.fast,r.at])];
+ const csv=rows.map(r=>r.map(q).join(',')).join('\n');let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+ if(dl){try{await dl.save({filename:GRADE_NAME+' ICT results.csv',data:csv});return}catch(e){if(e&&e.code==='declined')return}}
+ const m=document.createElement('div');m.className='slow';m.innerHTML=`<div class="card" style="max-width:640px;text-align:left"><h3 style="font-size:22px">Copy your results</h3><p class="mut">Downloading is not available here. Select all the text below, copy it, and paste it into Excel.</p><textarea class="field" rows="10" style="font:13px ui-monospace,monospace"></textarea><button class="btn" style="margin-top:10px">Close</button></div>`;$('textarea',m).value=csv;$('button',m).onclick=()=>m.remove();document.body.append(m);$('textarea',m).select()}
+
+async function autoSave(E,g){
+ const mark=()=>{const b=$('.qrbox');if(b&&!document.querySelector('.autook')){const d=document.createElement('div');d.className='autook';d.style.cssText='background:#E3F6EC;color:#14594A;font-weight:800;padding:10px 14px;border-radius:12px;margin:12px 0 0';d.textContent='✅ Your result was saved automatically to Mr Ghayth’s table.';b.before(d)}};
+ if(E.autoSaved){mark();return}
+ const db=await getDB();if(!db)return;
+ const r=parseRes(resHash(E,g).slice(2));if(!r)return;r.src='auto';
+ if(await saveRes(r)==='ok'){E.autoSaved=true;save();mark()}
+}
+
+/* ---- copy protection: no copying, no outside pasting, no right-click, no print ---- */
+(function(){
+ const st=document.createElement('style');
+ st.textContent=`body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none;user-drag:none}
+@media print{body *{display:none!important}body::after{content:"Printing is turned off on this site.";display:block;font:20px sans-serif;padding:40px}}
+.nc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1b2350;color:#fff;font:700 14px/1.3 Nunito,system-ui,sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transition:.25s;z-index:99999;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.nc-toast.on{opacity:1;transform:translateX(-50%)}`;
+ document.head.append(st);
+ let tt,el;
+ function toast(m){if(!el){el=document.createElement('div');el.className='nc-toast';el.setAttribute('role','status');document.body.append(el)}el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
+ const editable=n=>{n=n&&n.nodeType===3?n.parentElement:n;return !!(n&&n.closest&&n.closest('input,textarea,[contenteditable]:not([contenteditable="false"])'))};
+ let inside='';                       // text copied from the student's own typing
+ function onCopy(e){
+  const sel=String(window.getSelection()||'');
+  const a=document.activeElement;
+  let txt=sel;
+  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')){try{txt=a.value.substring(a.selectionStart,a.selectionEnd)}catch(_){}}
+  if(editable(e.target)||editable(a)){inside=txt;return}   // own work: allowed, but only inside the site
+  e.preventDefault();toast('🔒 Copying is turned off on this site');
+ }
+ document.addEventListener('copy',onCopy,true);
+ document.addEventListener('cut',onCopy,true);
+ document.addEventListener('paste',e=>{
+  const t=(e.clipboardData&&e.clipboardData.getData('text'))||'';
+  if(t&&t===inside)return;            // pasting something they copied from their own work here
+  e.preventDefault();toast('🔒 Pasting from outside is turned off — type it yourself');
+ },true);
+ document.addEventListener('drop',e=>{if(!e.dataTransfer||!e.dataTransfer.types.includes('Files')){const t=e.dataTransfer&&e.dataTransfer.getData('text');if(t&&t!==inside){e.preventDefault();toast('🔒 Dropping text is turned off')}}},true);
+ document.addEventListener('contextmenu',e=>{e.preventDefault();toast('🔒 Right-click is turned off on this site')},true);
+ document.addEventListener('selectstart',e=>{if(!editable(e.target))e.preventDefault()},true);
+ document.addEventListener('dragstart',e=>{if(!editable(e.target))e.preventDefault()},true);
+ document.addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+  if(m&&(k==='p'||k==='s'||k==='u')){e.preventDefault();toast('🔒 That shortcut is turned off');return}
+  if(m&&k==='a'&&!editable(e.target)){e.preventDefault()}
+  if(e.key==='F12'||(m&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))){e.preventDefault()}
+ },true);
+ window.addEventListener('beforeprint',()=>toast('🔒 Printing is turned off'));
+})();
+
+/* ---------- tolerant marking ---------- */
+const tlz=s=>String(s??'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+const tnumz=v=>{const x=parseFloat(String(v??'').replace(/[$,\s]/g,''));return Number.isFinite(x)?x:null};
+const tokz=(a,b)=>a!==null&&Math.abs(a-b)<=Math.max(1e-6,Math.abs(b)*1e-6);
+const halfz=n=>Math.max(1,Math.ceil(n/2));
+// Opinion: one clear sentence is enough for full marks.
+opinionScore=function(t){t=(t||'').trim();const low=t.toLowerCase();
+ const n=(low.match(/[a-z\u0600-\u06ff0-9']+/g)||[]).length;
+ const word=LESSONWORDS.some(w=>low.includes(w))||/\b(because|so|since|think|believe|agree|disagree|should|shouldn|must|important|better|good|bad|help|helps|protect|protects|safe|unsafe|risk|useful|need)\b/.test(low);
+ const ex=/for example|for instance|e\.g|such as|example|like when|like a|like if/.test(low)||n>=15;
+ const sent=n>=3;
+ const score=n===0?0:n<3?1:(word||ex)?3:2;
+ return{sent,word,ex,score}};
+
+checkSheet=function(D,coins){const g=sheetEval(D);
+ const head=['coin','price','total','market'].filter((k,i)=>tlz(D[COLS[i]+1]).includes(k)).length>=3;
+ const rowsN=coins.filter((c,k)=>{const r=k+2,nm=tlz(D['A'+r]);return nm.length>0&&(nm===tlz(c[0])||nm.startsWith(tlz(c[0]).slice(0,3)))&&tokz(tnumz(g('B'+r)),c[1])&&tokz(tnumz(g('C'+r)),c[2])}).length;
+ const rows=rowsN>=halfz(coins.length);
+ const f=coins.map((c,k)=>{const r=k+2;return String(D['D'+r]??'').trim().startsWith('=')&&tokz(tnumz(g('D'+r)),c[1]*c[2])});
+ const fN=f.filter(Boolean).length;
+ return{head,rows,f,p1:(head?1:0)+(rows?1:0),p2:fN===0?0:fN>=coins.length?2:1}};
+
+
+/* ================= spreadsheet engine ================= */
+const COLS='ABCDEF';
+const isNumStr=s=>/^\s*-?\d+(\.\d+)?\s*$/.test(s);
+function sheetEval(data){
+ const cache={};
+ const val=(ref,seen)=>{if(ref in cache)return cache[ref];if(seen.has(ref))return{err:'#REF!'};
+  const raw=(data[ref]??'').toString();let v;
+  if(raw.startsWith('=')){const s2=new Set(seen);s2.add(ref);v=formula(raw.slice(1),s2)}
+  else if(raw.trim()==='')v='';else if(isNumStr(raw))v=parseFloat(raw);else v=raw;
+  cache[ref]=v;return v};
+ const formula=(src,seen)=>{
+  const t=[];const re=/\s*(?:([A-Za-z]+\d+(?::[A-Za-z]+\d+)?)|(\d+(?:\.\d+)?)|([A-Za-z]+)(?=\s*\()|([-+*/^(),]))/y;let i=0;
+  re.lastIndex=0;while(re.lastIndex<src.length){if(/^\s*$/.test(src.slice(re.lastIndex)))break;const st=re.lastIndex;const m=re.exec(src);if(!m||re.lastIndex===st)return{err:'#NAME?'};
+   if(m[1])t.push({k:'ref',v:m[1].toUpperCase()});else if(m[2])t.push({k:'num',v:parseFloat(m[2])});else if(m[3])t.push({k:'fn',v:m[3].toUpperCase()});else t.push({k:'op',v:m[4]})}
+  const isOp=v=>t[i]&&t[i].k==='op'&&t[i].v===v;
+  const num=x=>{if(x&&x.err)throw x;if(x==='')return 0;if(typeof x==='number')return x;throw{err:'#VALUE!'}};
+  const cells=r=>{const m=/^([A-Z])(\d+):([A-Z])(\d+)$/.exec(r);const out=[];const c1=COLS.indexOf(m[1]),c2=COLS.indexOf(m[3]);if(c1<0||c2<0)throw{err:'#REF!'};for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++)for(let rr=Math.min(+m[2],+m[4]);rr<=Math.max(+m[2],+m[4]);rr++)out.push(COLS[c]+rr);return out};
+  const add=()=>{let a=mul();while(isOp('+')||isOp('-')){const o=t[i++].v;const b=mul();a=o==='+'?num(a)+num(b):num(a)-num(b)}return a};
+  const mul=()=>{let a=pw();while(isOp('*')||isOp('/')){const o=t[i++].v;const b=pw();if(o==='/'&&num(b)===0)throw{err:'#DIV/0!'};a=o==='*'?num(a)*num(b):num(a)/num(b)}return a};
+  const pw=()=>{let a=un();while(isOp('^')){i++;a=num(a)**num(un())}return a};
+  const un=()=>{if(isOp('-')){i++;return-num(un())}if(isOp('+')){i++;return num(un())}return atom()};
+  const atom=()=>{const x=t[i++];if(!x)throw{err:'#VALUE!'};
+   if(x.k==='num')return x.v;
+   if(x.k==='ref'){if(x.v.includes(':'))throw{err:'#VALUE!'};if(!/^[A-F]([1-9]|1\d|20)$/.test(x.v))throw{err:'#REF!'};const v=val(x.v,seen);if(v&&v.err)throw v;return v}
+   if(x.k==='op'&&x.v==='('){const v=add();if(!isOp(')'))throw{err:'#VALUE!'};i++;return v}
+   if(x.k==='fn'){if(!isOp('('))throw{err:'#NAME?'};i++;const args=[];while(!isOp(')')){if(!t[i])throw{err:'#VALUE!'};if(t[i].k==='ref'&&t[i].v.includes(':')){cells(t[i].v).forEach(c=>{const v=val(c,seen);if(v&&v.err)throw v;if(typeof v==='number')args.push(v)});i++}else args.push(num(add()));if(isOp(','))i++}i++;
+    const f={SUM:a=>a.reduce((s,x)=>s+x,0),AVERAGE:a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,MIN:a=>Math.min(...a),MAX:a=>Math.max(...a),PRODUCT:a=>a.reduce((s,x)=>s*x,1)}[x.v];if(!f)throw{err:'#NAME?'};return f(args)}
+   throw{err:'#VALUE!'}};
+  try{const v=add();if(i<t.length)return{err:'#VALUE!'};return v}catch(e){if(e&&e.err)return e;return{err:'#VALUE!'}}};
+ return ref=>val(ref,new Set())}
+const showVal=v=>v&&v.err?v.err:typeof v==='number'?String(+v.toFixed(6)):v;
+const shiftFormula=(raw,dr,dc)=>raw.startsWith('=')?raw.replace(/([A-Za-z])(\d+)/g,(m,c,r)=>{const ci=COLS.indexOf(c.toUpperCase())+dc;const ri2=+r+dr;return ci<0||ri2<1?'#REF!':COLS[ci]+ri2}):raw;
+function mountSheet(el,{data,onChange,file='Book1',rows=6,cols=5}){
+ const D=data;let sel='A1',drag=null;
+ const C=COLS.slice(0,cols).split('');
+ el.innerHTML=`<div class="xl"><div class="xlt">${esc(file)} - Excel</div><div class="fx"><span class="nm">A1</span><span class="fxi">fx</span><input class="fxin" aria-label="Formula bar" spellcheck="false" autocomplete="off"></div><div class="xls"><table class="xg"><tr><th style="width:34px"></th>${C.map((c,i)=>`<th data-ch="${c}" style="min-width:${i===0?120:i===cols-1?70:108}px">${c}</th>`).join('')}</tr>${range(rows).map(r=>`<tr><th>${r+1}</th>${C.map(c=>`<td data-c="${c}${r+1}"><input data-c="${c}${r+1}" aria-label="Cell ${c}${r+1}" spellcheck="false" autocomplete="off"></td>`).join('')}</tr>`).join('')}</table></div></div>`;
+ const fxin=$('.fxin',el),nm=$('.nm',el),inp=c=>$(`input[data-c="${c}"]`,el),td=c=>$(`td[data-c="${c}"]`,el);
+ const paint=()=>{const g=sheetEval(D);$$('td input',el).forEach(x=>{const c=x.dataset.c;if(document.activeElement===x)return;const raw=D[c]??'';const v=raw===''?'':g(c);x.value=raw===''?'':showVal(v);x.classList.toggle('n',typeof v==='number');x.parentElement.classList.toggle('err',!!(v&&v.err))})};
+ const select=c=>{sel=c;$$('td.sel',el).forEach(x=>x.classList.remove('sel'));$$('.fh',el).forEach(x=>x.remove());const t=td(c);t.classList.add('sel');const fh=document.createElement('div');fh.className='fh';fh.title='Drag down to copy';t.append(fh);nm.textContent=c;fxin.value=D[c]??'';$$('th',el).forEach(x=>x.classList.toggle('hc',x.dataset.ch===c[0]||x.textContent===c.slice(1)&&!x.dataset.ch))};
+ const move=(c,dr,dc)=>{const ci=Math.max(0,Math.min(cols-1,C.indexOf(c[0])+dc)),r=Math.max(1,Math.min(rows,+c.slice(1)+dr));return C[ci]+r};
+ const commit=()=>{onChange&&onChange(D);paint()};
+ $$('td input',el).forEach(x=>{
+  x.addEventListener('focus',()=>{select(x.dataset.c);x.value=D[x.dataset.c]??'';x.classList.remove('n')});
+  x.addEventListener('input',()=>{D[x.dataset.c]=x.value;fxin.value=x.value});
+  x.addEventListener('blur',()=>commit());
+  x.addEventListener('keydown',e=>{const k=e.key;if(k==='Enter'||k==='Tab'||k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();const n=k==='Tab'?move(x.dataset.c,0,e.shiftKey?-1:1):move(x.dataset.c,k==='ArrowUp'||(k==='Enter'&&e.shiftKey)?-1:1,0);inp(n).focus()}});
+ });
+ fxin.addEventListener('input',()=>{D[sel]=fxin.value;const x=inp(sel);x.value=fxin.value});
+ fxin.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commit();inp(move(sel,1,0)).focus()}});
+ fxin.addEventListener('blur',commit);
+ el.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('fh'))return;e.preventDefault();drag={from:sel,to:sel};e.target.setPointerCapture?.(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest&&t.closest('td[data-c]');if(!c)return;const f=drag.from,to=c.dataset.c;const sameCol=to[0]===f[0]&&+to.slice(1)>=+f.slice(1),sameRow=to.slice(1)===f.slice(1)&&C.indexOf(to[0])>=C.indexOf(f[0]);if(!sameCol&&!sameRow)return;drag.to=to;$$('td.rng',el).forEach(x=>x.classList.remove('rng'));
+  if(sameCol)for(let r=+f.slice(1);r<=+to.slice(1);r++)td(f[0]+r).classList.add('rng');else for(let ci=C.indexOf(f[0]);ci<=C.indexOf(to[0]);ci++)td(C[ci]+f.slice(1)).classList.add('rng')});
+ const end=()=>{if(!drag)return;const f=drag.from,to=drag.to,raw=D[f]??'';$$('td.rng',el).forEach(x=>x.classList.remove('rng'));
+  if(to[0]===f[0])for(let r=+f.slice(1)+1;r<=+to.slice(1);r++)D[f[0]+r]=shiftFormula(raw,r-+f.slice(1),0);else for(let ci=C.indexOf(f[0])+1;ci<=C.indexOf(to[0]);ci++)D[C[ci]+f.slice(1)]=shiftFormula(raw,0,ci-C.indexOf(f[0]));
+  drag=null;commit();select(f)};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>{drag=null;$$('td.rng',el).forEach(x=>x.classList.remove('rng'))});
+ paint();select('A1');
+ return{paint,select}}
+const norm=s=>String(s??'').toLowerCase().replace(/\s+/g,'');
+function checkSheet(D,coins){
+ const g=sheetEval(D);const H=['Coin','Price ($)','Total Coins','Market Cap ($)'];
+ const head=H.every((x,i)=>norm(D[COLS[i]+1])===norm(x));
+ const rows=coins.every((c,k)=>{const r=k+2;return norm(D['A'+r])===norm(c[0])&&g('B'+r)===c[1]&&g('C'+r)===c[2]});
+ const f=coins.map((c,k)=>{const r=k+2,raw=String(D['D'+r]??'').toUpperCase().replace(/\s+/g,'');return raw.startsWith('=')&&raw.includes('B'+r)&&raw.includes('C'+r)&&g('D'+r)===c[1]*c[2]});
+ return{head,rows,f,p1:(head?1:0)+(rows?1:0),p2:f.length===2?f.filter(Boolean).length:(f.every(Boolean)?2:f.filter(Boolean).length>=Math.ceil(f.length/2)?1:0)}}
+const sheetTable=(coins,withCap)=>`<table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td>Coin</td><td>Price ($)</td><td>Total Coins</td><td>Market Cap ($)</td></tr>${coins.map((c,k)=>`<tr><th>${k+2}</th><td>${esc(c[0])}</td><td>${c[1]}</td><td>${c[2]}</td><td>${withCap?c[1]*c[2]:''}</td></tr>`).join('')}</table>`;
+
+/* ================= question banks (new questions, not the real exam) ================= */
+const MCQ=[
+ {q:'In a centralized system (CeFi), who can refuse a transaction?',a:['A bank','Every user','The blockchain','A coin'],ex:'In CeFi, banks manage transactions and can refuse them.'},
+ {q:'What is a blockchain?',a:['A database of blocks of records linked in a chain','A paper notebook in a bank','A type of coin','A bank account'],ex:'Each block records information and is linked to other blocks.'},
+ {q:'Which was the first cryptocurrency?',a:['Bitcoin','Ethereum','Festival Coin','Binance'],ex:'Bitcoin changed the idea of who is in charge of money.'},
+ {q:'Computers solving complex math problems to create new coins is called…',a:['mining','trading','volume','market cap'],ex:'Mining creates coins and confirms transactions.'},
+ {q:'A coin is worth $7 and there are 400 coins. What is the market cap?',a:['$2,800','$407','$28,000','$57'],ex:'Market cap = price × coins = 7 × 400 = $2,800.'},
+ {q:'A coin is worth $12 and there are 250 coins. What is the market cap?',a:['$3,000','$262','$1,200','$30,000'],ex:'12 × 250 = $3,000.'},
+ {q:'The price when trading STARTS on a new day is the…',a:['opening price','closing price','volume','market cap'],ex:'Opening = start of the day, closing = end of the day.'},
+ {q:'Which website is an online platform for buying and selling crypto?',a:['www.binance.com','www.coinmarketcap.com','www.python.org','www.wikipedia.org'],ex:'Binance is for buying and selling; CoinMarketCap shows prices and history.'},
+ {q:'1,000 Festival Coins are worth $20 each. What is the market cap?',a:['$20,000','$1,020','$2,000','$200,000'],ex:'20 × 1,000 = $20,000.'},
+ {q:'300 Festival Coins were bought and sold in one day. This number is the…',a:['volume','market cap','closing price','supply'],ex:'Volume = number of coins traded in a period.'},
+ {q:'In a decentralized system (DeFi), transaction fees are…',a:['fewer or none','always higher than banks','paid only to banks','doubled every day'],ex:'DeFi usually has fewer or no fees.'},
+ {q:'Why can investors lose money with cryptocurrency?',a:['Prices change regularly and rapidly','Coins never change price','Banks fix the price','Mining deletes coins'],ex:'Fast price changes can lead to losses.'},
+ {q:'In the afternoon, fewer people want Festival Coin. What usually happens to the price?',a:['It stabilizes or falls','It doubles','It rises fast','It becomes zero'],ex:'When demand falls, prices stabilize or fall.'},
+ {q:'All cryptocurrencies are built on…',a:['decentralization, cryptography and blockchain','paper money and banks','printers and receipts','one central computer'],ex:'These three ideas are shared by every cryptocurrency.'},
+ {q:'A coin opens at $10 and closes at $15. During the day the price…',a:['went up by $5','went down by $5','stayed the same','went up by $15'],ex:'Closing − opening = 15 − 10 = +$5.'},
+ {q:'Before currency existed, people met their needs by…',a:['trading objects','using cryptocurrency','mining coins','online banking'],ex:'People traded, then currency replaced trading objects.'},
+ {q:'On a blockchain, a transaction is confirmed by…',a:['the network of users','one bank manager','a single website','nobody'],ex:'Everyone in the network can see and confirm it.'},
+ {q:'Which formula gives the market cap in cell D2 if B2 is the price and C2 is the number of coins?',a:['=B2*C2','=B2+C2','B2*C2','=D2*C2'],ex:'A formula starts with = and multiplies price by coins.'}
+];
+const TF=[
+ {q:'In a centralized system, banks keep the records.',a:true,ex:'Banks manage transactions and records in CeFi.'},
+ {q:'Anyone can use and see the blockchain.',a:true,ex:'It is open to everyone in the network.'},
+ {q:'It is easy to change or delete a block in the chain.',a:false,ex:'Linked blocks make it hard to change.'},
+ {q:'Each cryptocurrency, like Bitcoin or Ethereum, has its own coin.',a:true,ex:'Every cryptocurrency has its own coin.'},
+ {q:'Volume is the price at the end of the day.',a:false,ex:'That is the closing price. Volume = coins traded.'},
+ {q:'If supply is higher than demand, the price usually falls.',a:true,ex:'More coins than buyers → price falls.'},
+ {q:'High volume means lots of activity and interest.',a:true,ex:'Low volume means less interest.'},
+ {q:'Market cap = coin price + number of coins.',a:false,ex:'It is price × number of coins.'},
+ {q:'Cryptocurrency is kept safe by banks.',a:false,ex:'Crypto does not use banks to keep it safe.'},
+ {q:'coinmarketcap.com shows historical price data.',a:true,ex:'It helps track price changes over time.'},
+ {q:'Bitcoin is built on a mathematical formula.',a:true,ex:'Each solved mining problem creates new coins.'},
+ {q:'The opening price is the price when trading stops.',a:false,ex:'Opening = when trading starts.'}
+];
+const OPN=[
+ 'In your opinion, is cryptocurrency a good way to pay for things online? Explain why.',
+ 'In your opinion, should a school festival create its own coin like Festival Coin? Explain why.',
+ 'In your opinion, is it a good idea to put all your savings into one cryptocurrency? Explain why.',
+ 'In your opinion, why do people trust the blockchain even without a bank? Explain why.'
+];
+const LESSONWORDS=['decentral','centraliz','bank','fee','blockchain','price','supply','demand','volume','market cap','coin','mining','personal information','record','risk','invest','transaction'];
+const COINNAMES=['PalmCoin','OasisCoin','FalconCoin','PearlCoin','DuneCoin','ReefCoin','CedarCoin','LotusCoin','CometCoin'];
+
+/* ================= lessons ================= */
+const L=[
+{t:'From Trading to Cryptocurrency',c:'#F2A10F',
+ txt:`<p>People could not meet all their needs alone, so they <b>traded</b> objects. Over time, <b>currency (money)</b> replaced trading. Some money is physical, like a paper bill, but <b>cryptocurrency</b> is a <b>digital</b> form of money.</p>
+ <p><b>Bitcoin</b>, the first cryptocurrency, changed the idea of money, mainly by changing <b>who is in charge</b> of it.</p>
+ <p>Tap each word to reveal its meaning:</p>
+ <div class="terms">${[['Cryptocurrency','Digital money that does not use banks to keep it safe.','#F2A10F'],['Centralized system','A few organizations (mainly banks) manage transactions, keep records, and can refuse transactions or accounts.','#FF6B6B'],['Blockchain','A database that records information in a block, linked to other blocks to form a chain.','#3D9BF5'],['Decentralized system','No central authority: everyone in the network can see and confirm transactions.','#1F8A6A'],['Coin','Represents a cryptocurrency’s value; used to buy goods, pay for services or trade.','#8B6CFF'],['Mining','Computers solve complex math problems to create new coins and confirm transactions.','#E2558F']].map(x=>`<button class="term" style="background:${x[2]}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>`,
+ demo:`<h3>How money changed</h3><div class="stages"><button data-s="0" aria-pressed="true">1 · Trading</button><button data-s="1" aria-pressed="false">2 · Currency</button><button data-s="2" aria-pressed="false">3 · Crypto</button></div>
+ <div class="lane"><div class="boss" id="boss"></div><div class="av" style="left:3%"><i style="background:#E2558F">S</i>Sara</div><div class="av" style="right:3%"><i style="background:#3D9BF5">O</i>Omar</div>
+ <div class="item" id="it1" style="left:18%"></div><div class="item" id="it2" style="left:72%"></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn sun" id="d1p">▶ Play</button></div><div class="cap" id="d1c"></div>`,
+ mount(r){let s=0;const it1=$('#it1',r),it2=$('#it2',r),boss=$('#boss',r),cap=$('#d1c',r);
+  const D=[{a:'🍎',b:'🐟',boss:'In charge: nobody',cap:'Sara has apples, Omar has fish. They swap. But what if Omar does not want apples?'},
+   {a:'💵',b:'🧺',boss:'🏦 In charge: banks',cap:'Currency replaced trading. Sara pays with a paper bill. Banks keep the money safe and keep the records.'},
+   {a:'🪙',b:'🎧',boss:'🌐 In charge: everyone in the network',cap:'Sara pays with a digital coin. No bank: the whole network records the payment and confirms it.'}];
+  const reset=()=>{clearTimers();const d=D[s];it1.style.transition='none';it2.style.transition='none';it1.style.left='18%';it2.style.left='72%';it1.textContent=d.a;it2.textContent=d.b;void it1.offsetWidth;it1.style.transition='';it2.style.transition='';boss.textContent=d.boss;cap.textContent=d.cap};
+  $('#d1p',r).onclick=()=>{reset();later(()=>{it1.style.left='72%';it2.style.left='18%'},100);later(()=>{cap.textContent=D[s].cap+' ✓ Done!'},1400)};
+  $$('.stages button',r).forEach(b=>b.onclick=()=>{s=+b.dataset.s;$$('.stages button',r).forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+  $$('.term',r.parentElement.parentElement).forEach(b=>b.onclick=()=>b.classList.toggle('open'));reset()},
+ qc:{q:'Cryptocurrency is…',o:['a digital form of money','paper money kept in banks','a kind of trading object'],ex:'It is digital money that does not use banks to keep it safe.'}},
+
+{t:'Blockchain: CeFi vs DeFi',c:'#3D9BF5',
+ txt:`<ul><li>Each <b>block</b> is linked to others to form a <b>chain</b>, so it is <b>hard to change or delete</b> anything in it.</li><li>This makes blockchain <b>safe and reliable</b>. Anyone can use and see it.</li><li>When you send crypto to a friend, the transaction is recorded on the network. <b>Everyone</b> can see and confirm it, so <b>no bank is needed</b>.</li></ul>
+ <div class="tbl"><table><tr><th>Feature</th><th>Centralized (CeFi)</th><th>Decentralized (DeFi)</th></tr>
+ <tr><td><b>Control</b></td><td>Banks</td><td>Shared among users</td></tr>
+ <tr><td><b>Transactions</b></td><td>Managed by banks</td><td>Recorded by all users</td></tr>
+ <tr><td><b>Personal info</b></td><td>Required</td><td>Not needed</td></tr>
+ <tr><td><b>Fees</b></td><td>Fees for transactions</td><td>Fewer or no fees</td></tr></table></div>`,
+ demo:`<h3>Build a blockchain</h3><div class="row"><input class="field" id="tx" value="Sara → Omar: 5 coins" maxlength="26" style="flex:1;padding:10px 12px;min-width:180px"><button class="btn sky sm" id="add">+ Add block</button><button class="btn coral sm" id="hack">😈 Change block 2</button></div>
+ <div class="chain" id="ch"></div><div class="cap" id="d2c">Each block keeps a code made from its data and the block before it.</div>
+ <h3 style="margin-top:16px">Who confirms a payment?</h3><div class="tabs"><button aria-pressed="true" data-m="c">Centralized (bank)</button><button aria-pressed="false" data-m="d">Decentralized (network)</button></div>
+ <div class="net" id="net"></div><div class="row"><button class="btn sm" id="send">▶ Send a payment</button></div><div class="cap" id="d2n"></div>`,
+ mount(r){const code=(d,p)=>(h(d+'|'+p)%65536).toString(16).toUpperCase().padStart(4,'0');let B=[{d:'Start of the chain'},{d:'Lina → Adam: 3 coins'},{d:'Adam → Sara: 1 coin'}];let hacked=false;
+  const draw=()=>{let prev='0000';const real=[];let p0='0000';B.forEach(b=>{b.code=b.code||code(b.d,p0);p0=b.code});
+   $('#ch',r).innerHTML=B.map((b,i)=>{const now=code(b.d,prev);const bad=now!==b.code||(i>0&&B[i-1].bad);b.bad=bad;const html=`${i?`<div class="lnk ${bad?'bad':''}"></div>`:''}<div class="blk ${bad?'bad':''}"><b>Block ${i+1}</b><div class="d">${esc(b.d)}</div><div class="hs">code ${bad?now:b.code}</div><div class="hs">prev ${prev}</div></div>`;prev=b.code;return html}).join('');$('#ch',r).scrollLeft=1e4};
+  $('#add',r).onclick=()=>{if(hacked){B.forEach(b=>{b.bad=false});B=B.map(b=>({d:b.d}));B[1].d='Lina → Adam: 3 coins';hacked=false}const v=$('#tx',r).value.trim()||'Payment';B.push({d:v});if(B.length>6)B.splice(1,1),B.forEach(b=>delete b.code);draw();$('#d2c',r).textContent='New block added and linked to the one before it.'};
+  $('#hack',r).onclick=()=>{B[1].d='Lina → Hacker: 500 coins';hacked=true;draw();$('#d2c',r).textContent='The data changed, so its code changed, and every link after it broke! The network sees it does not match and rejects the change.'};
+  draw();
+  let mode='c';const pts=[[200,40],[340,95],[300,200],[100,200],[60,95]];
+  const drawNet=()=>{let lines='';if(mode==='c')pts.forEach((p,i)=>lines+=`<line data-a="${i}" x1="${p[0]}" y1="${p[1]}" x2="200" y2="125"/>`);else pts.forEach((p,i)=>pts.forEach((q,j)=>{if(j>i)lines+=`<line data-a="${i}" data-b="${j}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}));
+   $('#net',r).innerHTML=`<svg viewBox="0 0 400 240">${lines}${mode==='c'?'<g><rect x="168" y="98" width="64" height="54" rx="10" fill="#FF6B6B"/><path d="M170 108 L200 88 L230 108Z" fill="#E04848"/><text x="200" y="134" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">BANK</text></g>':''}${pts.map((p,i)=>`<g><circle class="nd" data-n="${i}" cx="${p[0]}" cy="${p[1]}" r="22" fill="${i===4?'#E2558F':i===1?'#3D9BF5':'#9FB4AD'}"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${['Lina','Omar','Adam','Yara','Sara'][i]}</text></g>`).join('')}</svg>`;
+   $('#d2n',r).textContent=mode==='c'?'Sara sends money to Omar. Only the bank sees it, keeps the record and can refuse it.':'Sara sends a coin to Omar. Every user records it and confirms it is real.'};
+  $('#send',r).onclick=()=>{drawNet();clearTimers();const L2=$$('#net line',r);
+   if(mode==='c'){L2.forEach(l=>{if(l.dataset.a==='4')l.classList.add('on')});later(()=>{L2.forEach(l=>{if(l.dataset.a==='1')l.classList.add('on')});$('#d2n',r).textContent='✓ The bank approved it and kept the record. You needed to share personal information and pay a fee.'},900)}
+   else{L2.forEach((l,k)=>later(()=>l.classList.add('on'),k*120));later(()=>{$$('#net .nd',r).forEach(n=>n.setAttribute('fill','#2AA36B'));$('#d2n',r).textContent='✓ All users recorded and confirmed it. No bank, no personal information, fewer or no fees.'},L2.length*120+200)}};
+  $$('.tabs button',r).forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.tabs button',r).forEach(x=>x.setAttribute('aria-pressed',x===b));drawNet()});drawNet()},
+ qc:{q:'What makes a blockchain hard to change?',o:['Blocks are linked together in a chain','Only one bank can see it','It is printed on paper'],ex:'Changing one block breaks every link after it.'}},
+
+{t:'Coins, Mining & Price Websites',c:'#8B6CFF',
+ txt:`<ul><li>Each cryptocurrency (e.g. <b>Bitcoin</b>, <b>Ethereum</b>) has its <b>own coin</b>. If an online store accepts crypto, you can buy goods with it.</li><li><b>Bitcoin</b> is built on a mathematical formula: each solved <b>mining</b> problem creates <b>new coins</b>.</li><li>Every cryptocurrency is unique, but all are built on <b>decentralization</b>, <b>cryptography</b> and <b>blockchain</b>.</li></ul>
+ <div class="tbl"><table><tr><th>Website</th><th>Used for</th></tr><tr><td><b>www.binance.com</b></td><td>Buying and selling crypto</td></tr><tr><td><b>www.coinmarketcap.com</b></td><td>Prices and historical price data</td></tr></table></div>`,
+ demo:`<h3>Mining race</h3><p class="mut" style="margin:0">Three computers race to solve the puzzle. The winner creates a new coin and confirms the transactions.</p>
+ <div class="puz" id="pz" style="margin-top:10px"></div>
+ <div class="miners">${['Lina','Omar','Adam'].map((n,i)=>`<div class="miner" data-m="${i}"><svg viewBox="0 0 44 40"><rect x="2" y="2" width="40" height="26" rx="4" fill="${['#3D9BF5','#8B6CFF','#E2558F'][i]}"/><rect x="16" y="30" width="12" height="4" fill="#566B65"/><rect x="10" y="34" width="24" height="4" rx="2" fill="#566B65"/></svg><div class="bar"><i></i></div><span>${n}</span></div>`).join('')}</div>
+ <div class="row"><button class="btn plum" id="mine">⛏ Mine!</button><b>New coins created: <span id="mc">0</span></b></div><div class="wallet" id="wal"></div>
+ <div class="cap" id="d3c">Press Mine to start the race.</div>
+ <h3 style="margin-top:16px">Where would you go?</h3><div class="sites"><button class="site" style="background:#F2A10F;border:0;text-align:left" data-s="b">www.binance.com<small>Tap: what is it for?</small></button><button class="site" style="background:#1F8A6A;border:0;text-align:left" data-s="c">www.coinmarketcap.com<small>Tap: what is it for?</small></button></div>`,
+ mount(r){let coins=0,iv;const pz=$('#pz',r);let a,b;
+  const newP=()=>{a=3+Math.floor(Math.random()*9);b=4+Math.floor(Math.random()*9);pz.textContent=`? × ${b} = ${a*b}`};newP();
+  $('#mine',r).onclick=()=>{clearInterval(iv);const ms=$$('.miner',r);ms.forEach(m=>{m.classList.remove('win');$('i',m).style.width='0'});const p=[0,0,0];$('#d3c',r).textContent='Mining… the computers are trying number after number.';
+   iv=setInterval(()=>{if(!document.body.contains(r)){clearInterval(iv);return}p.forEach((x,i)=>{p[i]=Math.min(100,x+Math.random()*9);$('i',ms[i]).style.width=p[i]+'%'});const w=p.findIndex(x=>x>=100);if(w>=0){clearInterval(iv);ms[w].classList.add('win');coins++;$('#mc',r).textContent=coins;const c=document.createElement('span');c.className='coin';c.textContent='C';$('#wal',r).append(c);pz.textContent=`${a} × ${b} = ${a*b} ✓`;$('#d3c',r).textContent=`${['Lina','Omar','Adam'][w]}'s computer solved it first (the answer is ${a})! A new coin is created and the transactions are confirmed.`;later(newP,2200)}},120)};
+  $$('.site',r).forEach(s=>s.onclick=()=>{$('small',s).textContent=s.dataset.s==='b'?'✓ Buying and selling crypto':'✓ Prices and historical price data'})},
+ qc:{q:'Which website shows cryptocurrency prices and historical price data?',o:['www.coinmarketcap.com','www.binance.com','www.wikipedia.org'],ex:'CoinMarketCap tracks prices over time; Binance is for buying and selling.'}},
+
+{t:'Factors Affecting Crypto Prices',c:'#FF6B6B',
+ txt:`<p>Crypto values change <b>regularly and rapidly</b>, which can lead to financial losses for investors.</p>
+ <div class="tbl"><table><tr><th>Factor</th><th>Meaning</th></tr>
+ <tr><td><b>Supply &amp; demand</b></td><td>Low supply + high demand = price <b>rises</b>. More supply than demand = price <b>falls</b>.</td></tr>
+ <tr><td><b>Market cap</b></td><td>Total value of all coins = <b>price × number of coins</b>. $10 × 100 = $1,000</td></tr>
+ <tr><td><b>Opening price</b></td><td>Price when trading <b>starts</b> on a new day</td></tr>
+ <tr><td><b>Closing price</b></td><td>Price when trading <b>stops</b> at the end of the day</td></tr>
+ <tr><td><b>Volume</b></td><td>Total number of coins <b>traded</b> in a period (a day or an hour)</td></tr></table></div>
+ <p class="note"><b>Careful!</b> High volume = lots of activity and interest. But high volume does <b>not</b> mean the price goes up. It can happen when the price rises, falls or stays the same.</p>`,
+ demo:`<h3>Supply &amp; demand market</h3>
+ <div class="sl"><span>🪙 Supply</span><input type="range" id="su" min="20" max="200" value="100"><b id="suv">100</b></div>
+ <div class="sl"><span>🙋 Buyers</span><input type="range" id="de" min="20" max="200" value="100"><b id="dev">100</b></div>
+ <div class="price"><div class="pbox"><span>Price per coin</span><b id="pr">$10</b><span id="ar">—</span></div><div><div class="crowd" id="cw"></div><p class="mut" id="d4c" style="margin:6px 0 0;font-weight:700"></p></div></div>
+ <h3 style="margin-top:16px">Market cap calculator</h3>
+ <div class="calc"><input id="mp" value="10" inputmode="decimal" aria-label="Price"><span>×</span><input id="mn" value="100" inputmode="numeric" aria-label="Number of coins"><span>=</span><span class="eq" id="mr">$1,000</span></div>
+ <h3 style="margin-top:16px">High volume does NOT mean price up</h3><div class="mini" id="vol"></div>`,
+ mount(r){const su=$('#su',r),de=$('#de',r);
+  const upd=()=>{const s=+su.value,d=+de.value;$('#suv',r).textContent=s;$('#dev',r).textContent=d;const p=Math.max(1,Math.round(10*d/s*10)/10);$('#pr',r).textContent='$'+p;const ar=$('#ar',r);
+   ar.textContent=p>10.5?'▲ price rises':p<9.5?'▼ price falls':'● stable';$('#pr',r).style.color=p>10.5?'#7FE0B5':p<9.5?'#FF8A8A':'#fff';
+   $('#cw',r).innerHTML=range(Math.round(s/5)).map(()=>'<i style="background:#FFC23D"></i>').join('')+'<span style="width:100%"></span>'+range(Math.round(d/5)).map(()=>'<i style="background:#3D9BF5"></i>').join('');
+   $('#d4c',r).textContent=d>s?'More buyers than coins: people compete, so the price goes up.':d<s?'More coins than buyers: sellers lower the price, so it goes down.':'Supply and demand are balanced.'};
+  su.oninput=de.oninput=upd;upd();
+  const mc=()=>{const p=parseFloat($('#mp',r).value),n=parseFloat($('#mn',r).value);$('#mr',r).textContent=isNaN(p)||isNaN(n)?'?':money(p*n)};$('#mp',r).oninput=$('#mn',r).oninput=mc;
+  const ch=(pts,vol,t,c)=>`<div><b style="font-size:13px">${t}</b><svg viewBox="0 0 160 80"><polyline points="${pts.map((y,i)=>`${10+i*35},${60-y}`).join(' ')}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>${vol.map((v,i)=>`<rect x="${4+i*35}" y="${80-v}" width="12" height="${v}" fill="#C9D6D1"/>`).join('')}</svg><small class="mut" style="font-weight:700">Grey bars = volume (high both days)</small></div>`;
+  $('#vol',r).innerHTML=ch([10,20,30,45,50],[16,18,17,19,18],'Day 1: price went UP','#2AA36B')+ch([50,40,28,18,10],[17,19,18,16,18],'Day 2: price went DOWN','#E04848')},
+ qc:{q:'A coin is worth $8 and there are 300 coins. What is the market cap?',o:['$2,400','$308','$240'],ex:'8 × 300 = $2,400.'}},
+
+{t:'Worked Example: Festival Coin',c:'#1F8A6A',
+ txt:`<p>Only <b>1,000 Festival Coins (FC)</b> exist for a city festival, offering perks like backstage passes and free food.</p>
+ <div class="tbl"><table><tr><th>Time</th><th>What happens</th><th>Lesson</th></tr>
+ <tr><td><b>Morning</b></td><td>High demand, fixed supply: price rises from $10 to $20. Market cap at $10 = $10 × 1,000 = $10,000.</td><td>High demand + low supply = price up</td></tr>
+ <tr><td><b>Afternoon</b></td><td>Fewer buyers left; price stabilizes around $18. At $20 the cap was $20,000.</td><td>When demand falls, prices stabilize or fall</td></tr>
+ <tr><td><b>Open / Close</b></td><td>Opening price = $10; closing price = $18.</td><td>Snapshot of the day’s start and end</td></tr>
+ <tr><td><b>End of day</b></td><td>300 FC coins were bought and sold.</td><td>Volume shows how active the coin is</td></tr></table></div>`,
+ demo:`<h3>Festival Coin's day</h3><div class="stages" style="grid-template-columns:repeat(4,1fr)">${['Morning','Afternoon','Open/Close','Volume'].map((x,i)=>`<button data-s="${i}" aria-pressed="${i===0}">${x}</button>`).join('')}</div>
+ <div class="fc" id="fc"></div><div class="fcpanel" id="fp"></div><div class="cap" id="d5c"></div>`,
+ mount(r){const P=[[9,10],[10,13],[11,17],[12,20],[13,20],[14,19],[15,18],[16,18],[17,18]];const W=400,H=200,x=t=>66+(t-9)/8*310,y=v=>170-(v-6)/16*150;let tok=0;
+  const draw=s=>{tok++;const my=tok;const cut=s===0?4:9;const pts=P.slice(0,cut);
+   const grid=[10,15,20].map(v=>`<line x1="52" x2="380" y1="${y(v)}" y2="${y(v)}" stroke="#E3ECE8"/><text x="34" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#566B65" font-weight="700">$${v}</text>`).join('')+[9,11,13,15,17].map(t=>`<text x="${x(t)}" y="190" text-anchor="middle" font-size="11" fill="#566B65" font-weight="700">${t>12?t-12+'pm':t+'am'}</text>`).join('');
+   const line=`<polyline id="pl" points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}" fill="none" stroke="#1F8A6A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+   let extra='';if(s===2)extra=`<circle cx="${x(9)}" cy="${y(10)}" r="9" fill="#3D9BF5"/><text x="${x(9)+14}" y="${y(10)+24}" font-size="13" font-weight="800" fill="#2370BA">Open $10</text><circle cx="${x(17)}" cy="${y(18)}" r="9" fill="#FF6B6B"/><text x="${x(17)-8}" y="${y(18)-14}" text-anchor="end" font-size="13" font-weight="800" fill="#E04848">Close $18</text>`;
+   if(s===3)extra=P.map((p,i)=>`<rect x="${x(p[0])-9}" y="${170-[10,40,60,55,35,30,25,25,20][i]}" width="18" height="${[10,40,60,55,35,30,25,25,20][i]}" fill="#8B6CFF" opacity=".55"/>`).join('');
+   if(s===0||s===1)extra=`<circle cx="${x(pts[pts.length-1][0])}" cy="${y(pts[pts.length-1][1])}" r="8" fill="#F2A10F"/>`;
+   $('#fc',r).innerHTML=`<svg viewBox="0 0 ${W} ${H}">${grid}${line}${extra}</svg>`;
+   const pl=$('#pl',r);const len=pl.getTotalLength?pl.getTotalLength():600;pl.style.strokeDasharray=len;pl.style.strokeDashoffset=len;pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset 1.4s ease';pl.style.strokeDashoffset=0;
+   const panels=[[['Supply','1,000 FC','#566B65'],['Price','$10 → $20','#1F8A6A'],['Cap at $10','$10,000','#F2A10F']],[['Demand','slowing','#566B65'],['Price','≈ $18','#1F8A6A'],['Cap at $20','$20,000','#F2A10F']],[['Opening','$10','#3D9BF5'],['Closing','$18','#FF6B6B'],['Change','+ $8','#1F8A6A']],[['Volume','0','#8B6CFF'],['Meaning','very active','#1F8A6A'],['Coins exist','1,000','#566B65']]][s];
+   $('#fp',r).innerHTML=panels.map(p=>`<div style="background:${p[2]}">${p[0]}<b>${p[1]}</b></div>`).join('');
+   $('#d5c',r).textContent=['Morning: everyone wants FC and supply is fixed at 1,000, so the price climbs from $10 to $20.','Afternoon: fewer buyers are left, demand slows, and the price stabilizes around $18.','Opening price $10 (start of the day) and closing price $18 (end of the day).','300 FC were bought and sold today. That is the volume: it shows how popular the coin is.'][s];
+   if(s===3){let n=0;const b=$('#fp b',r);const iv=setInterval(()=>{if(my!==tok||!document.body.contains(r)){clearInterval(iv);return}n=Math.min(300,n+12);b.textContent=n;if(n>=300)clearInterval(iv)},30)}};
+  $$('.stages button',r).forEach(b=>b.onclick=()=>{$$('.stages button',r).forEach(x=>x.setAttribute('aria-pressed',x===b));draw(+b.dataset.s)});draw(0)},
+ qc:{q:'Festival Coin opens at $10 and closes at $18. What is the closing price?',o:['$18','$10','$28'],ex:'Closing price = the price when trading stops.'}},
+
+{t:'On the Computer: Excel Market Cap',c:'#14594A',
+ txt:`<p>In the exam you build a small table in <b>Microsoft Excel</b> and calculate the market cap with a <b>formula</b>.</p>
+ <div class="tbl"><table><tr><th>Skill</th><th>How to do it</th></tr>
+ <tr><td><b>Enter data</b></td><td>Click a cell, type the value, press <b>Enter</b>. Start your table at cell <b>A1</b>.</td></tr>
+ <tr><td><b>Write a formula</b></td><td>Market cap = price × coins. Click D2 and type <code>=B2*C2</code>, then Enter.</td></tr>
+ <tr><td><b>Copy a formula down</b></td><td>Drag the <b>small square</b> at the bottom-right corner of the cell down.</td></tr>
+ <tr><td><b>Check your work</b></td><td>Click the result cell: the formula bar must show <code>=B2*C2</code>, not a typed number.</td></tr></table></div>
+ <p><b>Try it yourself:</b></p><ol style="margin:0 0 12px;padding-left:22px"><li>Type: Coin | Price ($) | Total Coins | Market Cap ($) in row 1, then SunCoin 4 | 1000 and DesertCoin 50 | 80.</li><li>In D2 write <code>=B2*C2</code> and drag the small square down to D3.</li><li>Check the results: 4000 and 4000.</li></ol>`,
+ demo:`<h3>Your spreadsheet</h3><p class="mut" style="margin:0">Click a cell and type. Press Enter to go down. Drag the small green square to copy a formula.</p><div id="sh"></div><div class="chk" id="shk"></div><div class="row" style="margin-top:10px"><button class="btn ghost sm" id="shr">Clear sheet</button></div>`,
+ mount(r){const coins=[['SunCoin',4,1000],['DesertCoin',50,80]];let D={};
+  const chk=()=>{const c=checkSheet(D,coins);const raw=String(D.D2||'');$('#shk',r).innerHTML=[[c.head,'Headers in row 1'],[c.rows,'SunCoin & DesertCoin data'],[c.f[0],'D2 formula = 4000'],[c.f[1],'D3 formula = 4000'],[raw.startsWith('=')||!raw,'D2 is a formula, not a typed number']].map(([ok,l])=>`<span class="${ok?'y':''}">${ok?'✓':'✗'} ${esc(l)}</span>`).join('')};
+  const m=()=>{mountSheet($('#sh',r),{data:D,onChange:chk,file:'Market Cap'});chk()};$('#shr',r).onclick=()=>{D={};m()};m()},
+ qc:{q:'Which shows that D2 contains a formula?',o:['The formula bar shows =B2*C2','The cell shows 4000','The cell is green'],ex:'A typed number would show 4000 in the formula bar too.'}}
+];
+
+
+const dcell=(x,ref)=>$(`input[data-c="${ref}"]`,x.a);
+async function dfill(c,x,ref,val){const el=dcell(x,ref);await c.to(el);el.focus();await c.type(el,String(val),45);c.key(el,'Enter');await c.wait(250)}
+async function ddrag(c,x,from,to,col){const el=dcell(x,from);el.focus();await c.wait(300);const fh=$('.fh',x.a);await c.to(fh);const r1=+from.slice(1),r2=+to.slice(1);for(let r=r1;r<=r2;r++)$(`td[data-c="${col}${r}"]`,x.a).classList.add('rng');await c.to($(`td[data-c="${to}"]`,x.a));for(let r=r1+1;r<=r2;r++)x.D[col+r]=shiftFormula(x.D[from],r-r1,0);$$('td.rng',x.a).forEach(t=>t.classList.remove('rng'));x.api.paint();await c.wait(300)}
+
+const DEMO={title:'How to solve: market cap with a formula in Excel',
+ setup(a){const D={};const api=mountSheet(a,{data:D,file:'Book1'});return{D,api,a}},
+ steps:[
+  async(c,x)=>{c.say('1. Click cell A1 and type the four headers across row 1.');for(const[r,v]of[['A1','Coin'],['B1','Price ($)'],['C1','Total Coins'],['D1','Market Cap ($)']])await dfill(c,x,r,v)},
+  async(c,x)=>{c.say('2. Type each coin with its price and its number of coins.');for(const[r,v]of[['A2','SunCoin'],['B2',4],['C2',1000],['A3','DesertCoin'],['B3',50],['C3',80]])await dfill(c,x,r,v)},
+  async(c,x)=>{c.say('3. Market cap = price × coins. Click D2, type =B2*C2 and press Enter. Never type the answer as a number!');await dfill(c,x,'D2','=B2*C2')},
+  async(c,x)=>{c.say('4. Click D2, then drag the small green square down to copy the formula to the next row.');await ddrag(c,x,'D2','D3','D')},
+  async(c,x)=>{c.say('5. Click D3: the formula bar shows =B3*C3. Excel changed the row number for you.');const el=dcell(x,'D3');await c.to(el);el.focus();await c.to($('.fxin',x.a));el.blur()}
+ ]};
+
+/* ================= exams ================= */
+function buildExams(){
+ if(S.exams&&S.exams.A)return;if(!S.salt)S.salt=Math.floor(Math.random()*1e9);
+ const r=rng(h(S.name+'|'+S.cls+'|'+S.salt));
+ const m=shuf(range(MCQ.length),r),t=shuf(range(TF.length),r),o=shuf(range(OPN.length),r),nm=shuf(COINNAMES,r);
+ const coin=n=>[n,ri(r,2,60),ri(r,2,40)*50];
+ const mk=(ms,ts,op,coins)=>({mcq:ms.map(i=>({i,perm:shuf([0,1,2,3],r)})),tf:ts,op,pr:{coins},ans:{sheet:{}},flags:{},startedAt:null,submittedAt:null});
+ S.exams={A:mk(m.slice(0,5),t.slice(0,4),o[0],[coin(nm[0]),coin(nm[1])]),B:mk(m.slice(5,10),t.slice(4,8),o[1],[coin(nm[2]),coin(nm[3]),coin(nm[4])])};save();
+}
+const items=E=>[...E.mcq.map((_,i)=>({k:'m'+i,sec:1,n:i+1})),...E.tf.map((_,i)=>({k:'t'+i,sec:2,n:i+1})),{k:'op',sec:3,n:1},{k:'pr',sec:4,n:1}];
+const answered=(E,k)=>k==='op'?((E.ans.op||'').trim().split(/\s+/).filter(Boolean).length>=8):k==='pr'?Object.values(E.ans.sheet||{}).filter(v=>String(v).trim()).length>=4:E.ans[k]!=null;
+const SECC={1:'#3D9BF5',2:'#8B6CFF',3:'#F2A10F',4:'#1F8A6A'};
+const SECN={1:'Question 1 · Multiple choice',2:'Question 2 · True or False',3:'Question 3 · Your opinion',4:'Question 4 · On the computer (Excel)'};
+function opinionScore(t){t=(t||'').trim();const low=t.toLowerCase();
+ const sent=t.split(/[.!?]+/).filter(s=>s.trim().split(/\s+/).length>=3).length>=2;
+ const word=LESSONWORDS.some(w=>low.includes(w));
+ const ex=/for example|for instance|e\.g|such as|example|like when|like a|like if/.test(low);
+ return{sent,word,ex,score:(sent?1:0)+(word?1:0)+(ex?1:0)}}
+function grade(E){
+ const m=E.mcq.map((x,i)=>E.ans['m'+i]===0),t=E.tf.map((x,i)=>E.ans['t'+i]===TF[x].a),o=opinionScore(E.ans.op),pr=checkSheet(E.ans.sheet||{},E.pr.coins);
+ const sm=m.filter(Boolean).length,st=t.filter(Boolean).length;
+ return{m,t,o,pr,sm,st,so:o.score,sp:pr.p1+pr.p2,total:sm+st+o.score+pr.p1+pr.p2,max:16}}
+const resultCode=(name,cls,ex,score)=>ex+String(score).padStart(2,'0')+'-'+h(name.trim().toLowerCase()+'|'+cls+'|'+ex+'|'+score+'|'+today()).toString(36).toUpperCase().slice(-4).padStart(4,'0');
+
+/* ================= screens ================= */
+const app=$('#app');
+function go(screen,extra={}){clearTimers();clearInterval(tick);V={...V,screen,...extra};render();window.scrollTo(0,0)}
+function render(){({join:renderJoin,tlogin:renderTLogin,teacher:renderTeacher,lesson:renderLesson,gate:renderGate,cover:renderCover,exam:renderExam,result:renderResult})[V.screen]()}
+function heroSvg(){const r=rng(11);let dots='';for(let i=0;i<40;i++)dots+=`<circle cx="${(r()*100).toFixed(1)}%" cy="${(r()*100).toFixed(1)}%" r="${2+r()*4}" fill="${['#FF6B6B','#FFC23D','#7CC4FF','#B9A6FF','#7FE0B5'][i%5]}" opacity=".5"/>`;
+ const blk=(x,y,c,t)=>`<g transform="translate(${x} ${y})"><rect width="120" height="86" rx="16" fill="${c}"/><rect x="12" y="14" width="70" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="12" y="32" width="96" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="12" y="48" width="56" height="8" rx="4" fill="#fff" opacity=".5"/><text x="12" y="76" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#fff">${t}</text></g>`;
+ return `<svg preserveAspectRatio="xMidYMin slice" viewBox="0 0 600 700">${dots}
+ <path d="M150 150 H300 M300 150 V250 M300 250 H450" stroke="#7FE0B5" stroke-width="8" stroke-dasharray="4 10" stroke-linecap="round" fill="none"/>
+ ${blk(70,107,'#3D9BF5','#1 7F3A')}${blk(240,207,'#8B6CFF','#2 C91B')}${blk(400,107,'#E2558F','#3 04DE')}
+ <g transform="translate(300 90)"><circle r="52" fill="#F2A10F"/><circle r="40" fill="#FFC23D"/><text y="16" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="48" fill="#7A5200">C</text></g>
+ <g class="ct"><g transform="translate(120 400)"><circle r="30" fill="#F2A10F"/><circle r="22" fill="#FFC23D"/></g><g transform="translate(500 380)"><circle r="24" fill="#F2A10F"/><circle r="17" fill="#FFC23D"/></g>
+ <polyline points="380,470 420,440 460,455 520,400" fill="none" stroke="#7FE0B5" stroke-width="6" stroke-linecap="round"/></g></svg>`}
+function renderJoin(){
+ app.innerHTML=`<div class="join"><div class="hero">${heroSvg()}<h1>Welcome Grade 10 to<br>ICT Exam Revision</h1><p>with <b>Mr Ghayth KHEZAMI</b> · Introduction to Cryptocurrency</p></div>
+ <form class="jform" id="jf"><h2 style="font-size:34px;color:var(--g)">Join the revision</h2><p class="mut" style="margin:6px 0 0">6 animated lessons, then two 25-minute practice exams with a real spreadsheet.</p>
+ <div class="lbl">1 · Choose your class</div><div class="cls">${CLASSES.map(c=>`<button type="button" data-c="${c}" aria-pressed="${S.cls===c}">${c}</button>`).join('')}</div>
+ <div class="lbl">2 · Your full name</div><input class="field" id="jn" maxlength="40" placeholder="e.g. Ali Ahmed" autocomplete="off">
+ <p id="je" style="color:#C62828;font-weight:700;min-height:24px;margin:8px 0"></p><button class="btn" style="width:100%;font-size:18px">Join →</button>
+ <p class="mut" style="text-align:center;margin-top:18px;font-size:14px">Teacher? <button type="button" class="link" id="tl">Open teacher panel</button></p></form></div>`;
+ let cls=S.cls||'';
+ $$('.cls button').forEach(b=>b.onclick=()=>{cls=b.dataset.c;$$('.cls button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#jn').value=S.name||'';$('#tl').onclick=()=>go('tlogin');
+ $('#jf').onsubmit=e=>{e.preventDefault();const n=$('#jn').value.trim().replace(/\s+/g,' ');
+  if(!cls){$('#je').textContent='Choose your class first.';$('.cls').classList.add('shake');later(()=>$('.cls').classList.remove('shake'),400);return}
+  if(n.length<2){$('#je').textContent='Type your full name.';return}
+  if(S.name!==n||S.cls!==cls)S={name:n,cls,salt:Math.floor(Math.random()*1e9),exams:{},seen:{}};save();resume()};
+}
+function resume(){
+ for(const k of['A','B']){const E=S.exams&&S.exams[k];if(E&&E.startedAt&&!E.submittedAt){V.ex=k;V.q=0;return go(Date.now()-E.startedAt>=DUR?'result':'exam')}}
+ if(S.exams&&S.exams.B&&S.exams.B.submittedAt)return go('result',{ex:'B'});
+ if(S.exams&&S.exams.A&&S.exams.A.submittedAt)return go('result',{ex:'A'});
+ go('lesson',{li:S.li||0,presenter:false});
+}
+function topBar(){const seen=S.seen||{};
+ return `<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Exam Revision<div class="mut" style="font-size:13px;font-weight:600">Grade 10 · Mr Ghayth KHEZAMI</div></div></div>
+ ${pracChip()}<nav class="steps" aria-label="Lessons">${L.map((l,i)=>`<button data-l="${i}" class="${V.screen==='lesson'&&V.li===i?'on':seen[i]?'done':''}" title="${esc(l.t)}">${i+1}</button>`).join('')}<button data-x="1" class="${V.screen==='gate'?'on':''}" style="padding:0 12px">📝 Exam</button></nav>
+ ${V.presenter?`<button class="btn sm ghost" id="exitp">Exit presenter</button>`:`<div class="who">Signed in as <b>${esc(S.name)}</b> · ${esc(S.cls)} · <button class="link" id="chg" style="font-size:13px">Not you?</button></div>`}</div>`}
+function wireTop(){
+ $$('.steps [data-l]').forEach(b=>b.onclick=()=>go('lesson',{li:+b.dataset.l}));
+ const x=$('.steps [data-x]');if(x)x.onclick=()=>V.presenter?go('teacher'):go('gate');
+ const c=$('#chg');if(c)c.onclick=()=>{S={};save();go('join')};
+ const e=$('#exitp');if(e)e.onclick=()=>go('teacher');
+}
+function renderLesson(){
+ const i=V.li,l=L[i];document.documentElement.style.setProperty('--ac',l.c);
+ if(!V.presenter){S.li=i;S.seen=S.seen||{};S.seen[i]=1;save()}
+ app.innerHTML=topBar()+`<main class="lesson wrap"><div class="lhead"><div class="lnum">Lesson ${i+1} of ${L.length}</div><h2>${l.t}</h2></div>
+ <div class="lgrid"><div class="card txt">${l.txt}
+ <div class="qc"><b>⚡ Quick check: ${esc(l.qc.q)}</b><div class="row">${shuf(l.qc.o.map((o,j)=>({o,j})),rng(i+3)).map(x=>`<button data-j="${x.j}">${esc(x.o)}</button>`).join('')}</div><div class="fb"></div></div></div>
+ <div class="card stage">${l.demo}</div></div>
+ <div class="lnav"><button class="btn ghost" id="pv" ${i===0?'disabled':''}>← Previous lesson</button>${i<L.length-1?`<button class="btn" id="nx">Next lesson →</button>`:V.presenter?`<button class="btn" id="nx">Back to teacher panel</button>`:`<button class="btn sun" id="nx">📝 Go to exam preparation</button>`}</div></main>`;
+ wireTop();enhanceLesson();l.mount($('.stage'));afterMount();
+ $$('.qc .row button').forEach(b=>b.onclick=()=>{const ok=b.dataset.j==='0';$$('.qc .row button').forEach(x=>x.className='');b.className=ok?'ok':'no';const fb=$('.qc .fb');fb.textContent=(ok?'✅ Correct! ':'❌ Not quite. ')+l.qc.ex;fb.style.color=ok?'#13603D':'#A32A2A'});
+ $('#pv').onclick=()=>go('lesson',{li:i-1});
+ $('#nx').onclick=()=>i<L.length-1?go('lesson',{li:i+1}):V.presenter?go('teacher'):go('gate');
+}
+function wirePin(form,cb){const ins=$$(form+' .pin input');
+ ins.forEach((inp,i)=>{inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);if(inp.value&&ins[i+1])ins[i+1].focus();if(ins.every(x=>x.value))cb(ins.map(x=>x.value).join(''))};inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&ins[i-1])ins[i-1].focus()}});
+ ins[0].focus();$(form).onsubmit=e=>{e.preventDefault();cb(ins.map(x=>x.value).join(''))}}
+function renderGateOld(){
+ document.documentElement.style.setProperty('--ac','#F2A10F');const A=S.exams&&S.exams.A;
+ app.innerHTML=topBar()+`<div class="center"><form class="card" id="gf" style="max-width:460px;width:100%;padding:32px;text-align:center">
+ <div style="font-size:54px">📝</div><h2 style="font-size:32px;color:var(--g)">Exam preparation</h2>
+ <p class="mut">Ask Mr Ghayth for today's <b>exam code</b>, then type it here to start <b>Exam A</b> (25 minutes).</p>
+ <div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div>
+ <p id="ge" style="color:#C62828;font-weight:700;min-height:24px;margin:0 0 10px"></p><button class="btn sun" style="width:100%">Unlock exam</button>
+ ${A&&A.submittedAt?`<button type="button" class="btn ghost" id="seer" style="width:100%;margin-top:10px">See my results</button>`:''}</form></div>`;
+ wireTop();wirePin('#gf',code=>{if(code===examCode()){buildExams();go('cover',{ex:'A'})}else{$('#ge').textContent='Wrong code. Ask your teacher.';$('#gf .pin').classList.add('shake');later(()=>$('#gf .pin').classList.remove('shake'),400)}});
+ const r=$('#seer');if(r)r.onclick=()=>go('result',{ex:S.exams.B&&S.exams.B.submittedAt?'B':'A'});
+}
+function renderTLogin(){
+ app.innerHTML=`<div class="center"><form class="card" id="tf" style="max-width:420px;width:100%;padding:34px;text-align:center"><div class="logo" style="margin:0 auto 12px;width:56px;height:56px;font-size:24px">🔒</div>
+ <h2 style="font-size:30px;color:var(--g)">Teacher access</h2><p class="mut">Enter your 4-digit code</p><div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" type="password" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div>
+ <p id="te" style="color:#C62828;font-weight:700;min-height:24px;margin:0 0 10px"></p><button class="btn" style="width:100%">Unlock panel</button>
+ <p style="margin-top:14px"><button type="button" class="link" id="bk">← Back to student join</button></p></form></div>`;
+ $('#bk').onclick=()=>go('join');
+ wirePin('#tf',async c=>{if(await tOK(c)){TC=c;V.teacher=true;go('teacher')}else{$('#te').textContent='Incorrect code';$$('#tf .pin input').forEach(x=>x.value='');$('#tf .pin').classList.add('shake');later(()=>$('#tf .pin').classList.remove('shake'),400);$('#tf .pin input').focus()}});
+}
+function renderTeacherOld(){
+ if(!V.teacher)return go('tlogin');document.documentElement.style.setProperty('--ac','#14594A');
+ app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Teacher Panel<div class="mut" style="font-size:13px;font-weight:600">Grade 10 · Introduction to Cryptocurrency</div></div></div><div style="margin-left:auto" class="row"><span class="chip">Mr Ghayth</span><button class="btn sm ghost" id="lo">Lock panel</button></div></div>
+ <main class="tp wrap">
+ <section class="card"><h3 style="font-size:24px">Teacher unlock code</h3><p class="mut" style="margin:4px 0 12px">Exam A unlocks after a student practises for <b>10 minutes</b>. To unlock it early, type this code on the student’s exam screen (Teacher: unlock now). It changes every day.</p>
+ <div class="code4" id="ec">••••</div><div class="row" style="margin-top:14px"><button class="btn sun" id="rv">👁 Show code</button></div>
+ <div class="hint" style="margin-top:16px">Each exam lasts <b>25 minutes</b> and keeps running even if a student refreshes. Exam B unlocks after Exam A. Every student gets different questions, a different order, and different coins and numbers in the spreadsheet task.</div></section>
+ <section class="card"><h3 style="font-size:24px">Check a result</h3><p class="mut" style="margin:4px 0 12px">Each student's results screen shows a result code. Type their name and code to confirm the score is real.</p>
+ <form id="vf"><input class="field" id="vn" placeholder="Student full name" autocomplete="off" style="margin-bottom:10px"><input class="field mono" id="vc" placeholder="Result code, e.g. A13-7KQ2" autocomplete="off" style="margin-bottom:10px;text-transform:uppercase"><button class="btn" style="width:100%">Verify</button></form>
+ <div class="msg" id="vm" style="margin-top:12px">Codes are valid on the day of the exam.</div></section>
+ <section class="card" style="grid-column:1/-1"><h3 style="font-size:24px">Present a lesson on the projector</h3><p class="mut" style="margin:4px 0 0">Opens the lesson in presenter mode with all the animations. Use “Exit presenter” to come back.</p>
+ <div class="lbtns">${L.map((l,i)=>`<button data-l="${i}" style="background:${l.c}"><small>Lesson ${i+1}</small>${l.t}</button>`).join('')}</div></section></main>`;
+ $('#lo').onclick=()=>{V.teacher=false;go('join')};
+ $('#rv').onclick=()=>{const ec=$('#ec');const on=ec.textContent!=='••••';ec.textContent=on?'••••':examCode();$('#rv').textContent=on?'👁 Show code':'🙈 Hide code'};
+ $$('.lbtns button').forEach(b=>b.onclick=()=>go('lesson',{li:+b.dataset.l,presenter:true}));
+ $('#vf').onsubmit=e=>{e.preventDefault();const n=$('#vn').value.trim().replace(/\s+/g,' '),c=$('#vc').value.trim().toUpperCase(),m=$('#vm');const mm=/^([AB])(\d{2})-([0-9A-Z]{4})$/.exec(c);
+  if(!n||!mm){m.className='msg warn';m.textContent='Type the full name and a code like A13-7KQ2.';return}
+  const cls=CLASSES.find(k=>resultCode(n,k,mm[1],+mm[2])===c);
+  if(cls){m.className='msg good';m.textContent=`✓ Valid: ${n} · ${cls} · Exam ${mm[1]} · ${+(+mm[2]*20/16).toFixed(2)} / 20`}else{m.className='msg bad';m.textContent='✖ Not valid. Check the spelling of the name, or the code may be from another day.'}};
+}
+function renderCover(){
+ const ex=V.ex,E=S.exams[ex];document.documentElement.style.setProperty('--ac','#F2A10F');
+ app.innerHTML=topBar()+`<main class="wrap"><div class="card cover"><div class="hd"><div>Student name<b>${esc(S.name)}</b></div><div>Grade / Class<b>10 · ${esc(S.cls)}</b></div><div>Subject<b>ICT · Exam ${ex}</b></div><div>Duration<b>25 minutes</b></div><div>Total mark<b>20</b></div><div>Practice paper<b>${ex==='A'?'1 of 2':'2 of 2'}</b></div></div>
+ <div class="bd"><h2 style="font-size:32px;color:var(--g)">Exam ${ex}: Introduction to Cryptocurrency</h2>
+ <div class="qs"><div style="background:${SECC[1]}">Question 1 · Multiple choice<small>5 questions · 5 marks</small></div><div style="background:${SECC[2]}">Question 2 · True or False<small>4 questions · 4 marks</small></div><div style="background:${SECC[3]}">Question 3 · Your opinion<small>2–3 sentences · 3 marks</small></div><div style="background:${SECC[4]}">Question 4 · On the computer (Excel)<small>2 parts · 4 marks</small></div></div>
+ <h3 style="font-size:20px;margin-top:6px">Instructions</h3><ul><li>The exam opens in <b>full screen</b>. Leaving full screen or switching tabs pauses the exam and is recorded.</li><li>Each question has a short thinking time before you can move on. Read every question carefully.</li><li>In Question 1, choose only one answer for each question.</li><li>You can flag a question and come back to it.</li><li>In Question 4, type in the spreadsheet. Market cap must be a <b>formula</b>, not a typed number.</li><li>Your answers save automatically. When the timer reaches 0, the exam is submitted.</li><li>Your questions and coins are different from your classmates', so keep your eyes on your own screen.</li></ul>
+ <button class="btn sun" id="st" style="width:100%;font-size:19px;margin-top:10px">▶ Start Exam ${ex} · 25:00</button></div></div></main>`;
+ wireTop();$('#st').onclick=()=>{enterFS();if(!E.startedAt){E.startedAt=Date.now();save()}go('exam',{q:0})};
+}
+function renderExam(){
+ const ex=V.ex,E=S.exams[ex],its=items(E);if(E.submittedAt)return go('result');E.ans.sheet=E.ans.sheet||{};
+ app.innerHTML=`<div class="xtop wrap"><div class="logo">ICT</div><div><b style="font-size:17px">Exam ${ex} · Grade 10</b><div style="font-size:13px;opacity:.85">${esc(S.name)} · ${esc(S.cls)}</div></div>
+ <div class="timer" id="tm"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#E2F4EA" stroke-width="7"/><circle id="tr" cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="157.1"/></svg><b id="tt">25:00</b></div></div>
+ <div class="prog"><i id="pg"></i></div><main class="xw wrap"><aside class="card nav" id="nav"></aside><section class="card qcard" id="qa"></section></main>`;
+ const nav=()=>{let html='',sec=0;its.forEach((it,i)=>{if(it.sec!==sec){if(sec)html+='</div></div>';sec=it.sec;html+=`<div><h4>${['','Q1 · Multiple choice','Q2 · True / False','Q3 · Opinion','Q4 · Excel'][sec]}</h4><div class="ng">`}
+   html+=`<button data-i="${i}" class="${answered(E,it.k)?'a':''} ${E.flags[it.k]?'f':''} ${i===V.q?'c':''}" aria-label="Question ${i+1}">${it.sec>2?(it.sec===3?'Op':'Xl'):it.n}</button>`});
+  html+='</div></div><div class="legend">🟩 answered · 🟨 flagged · ⬜ not yet</div><button class="btn coral sm" id="sub" style="width:100%;margin-top:12px">Submit exam</button>';
+  $('#nav').innerHTML=html;$$('#nav [data-i]').forEach(b=>b.onclick=()=>{V.q=+b.dataset.i;showQ()});$('#sub').onclick=confirmSubmit;
+  $('#pg').style.width=(its.filter(it=>answered(E,it.k)).length/its.length*100)+'%'};
+ const showQ=()=>{const it=its[V.q];document.documentElement.style.setProperty('--ac',SECC[it.sec]);const qa=$('#qa');let body='';
+  if(it.sec===1){const x=E.mcq[it.n-1],Q=MCQ[x.i];body=`<h2>${it.n}. ${esc(Q.q)}</h2>`+x.perm.map((oi,j)=>`<button class="opt ${E.ans[it.k]===oi?'sel':''}" data-v="${oi}"><i>${'ABCD'[j]}</i>${esc(Q.a[oi])}</button>`).join('')}
+  if(it.sec===2){const Q=TF[E.tf[it.n-1]];body=`<h2>${it.n}. ${esc(Q.q)}</h2><div class="tf"><button class="opt ${E.ans[it.k]===true?'sel':''}" data-v="t"><i>T</i>True</button><button class="opt ${E.ans[it.k]===false?'sel':''}" data-v="f"><i>F</i>False</button></div>`}
+  if(it.sec===3)body=`<h2>${esc(OPN[E.op])}</h2><div class="hint"><b>How to write a good answer:</b> choose a side, explain <b>why</b> using a word from the lesson (decentralized, fees, blockchain, price changes), and give <b>one example</b>.</div><textarea class="field" id="opt" rows="6" placeholder="In my opinion…" style="resize:vertical"></textarea><p class="mut" id="wc" style="margin:6px 0 0;font-weight:700"></p>`;
+  if(it.sec===4){const c=E.pr.coins;body=`<h2 style="margin-bottom:10px">Market cap in Excel</h2><div class="hint"><b>1.</b> Enter this table starting at cell <b>A1</b>. Click a cell, type the value, then press Enter.${sheetTable(c,false)}<b style="display:block;margin-top:8px">2.</b> Market cap = coin price × number of total coins. Click <b>D2</b>, type <code>=B2*C2</code> and press Enter. Then drag the small square at the bottom-right corner of D2 down to D${c.length+1} to copy the formula.</div><div id="sx"></div>`}
+  qa.innerHTML=`<span class="sec" style="background:${SECC[it.sec]}">${SECN[it.sec]}${it.sec<3?` · ${it.n} of ${it.sec===1?5:4}`:''}</span>${body}
+  <div class="qfoot"><button class="btn ghost" id="qp" ${V.q===0?'disabled':''}>← Previous</button><div class="row"><button class="btn ghost" id="qf">${E.flags[it.k]?'⚑ Unflag':'⚑ Flag'}</button>${V.q<its.length-1?`<button class="btn" id="qn">Next →</button>`:`<button class="btn coral" id="qn">Finish ✓</button>`}</div></div>`;
+  $$('.opt',qa).forEach(b=>b.onclick=()=>{const v=b.dataset.v;E.ans[it.k]=v==='t'?true:v==='f'?false:+v;save();$$('.opt',qa).forEach(x=>x.classList.toggle('sel',x===b));nav()});
+  if(it.sec===3){const ta=$('#opt'),wc=$('#wc');ta.value=E.ans.op||'';const upd=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;wc.textContent=n+' words'+(n<20?' · aim for about 25–60 words':' ✓')};upd();ta.oninput=()=>{E.ans.op=ta.value;save();upd();nav()}}
+  if(it.sec===4)mountSheet($('#sx'),{data:E.ans.sheet,onChange:()=>{save();nav()},file:'Book1'});
+  $('#qp').onclick=()=>{V.q--;showQ()};$('#qf').onclick=()=>{E.flags[it.k]=!E.flags[it.k];save();showQ()};
+  $('#qn').onclick=()=>{if(V.q<its.length-1){V.q++;showQ()}else confirmSubmit()};nav();window.scrollTo({top:0,behavior:'smooth'});qHook(E,it,qa)};
+ const confirmSubmit=()=>{if(earlyGuard(E,()=>confirmSubmit0()))return;confirmSubmit0()};const confirmSubmit0=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();save();const miss=its.filter(it=>!answered(E,it.k)).map(it=>it.sec>2?(it.sec===3?'Opinion':'Excel'):'Q'+it.sec+'.'+it.n);
+  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h3 style="font-size:26px">Submit Exam ${ex}?</h3><p>${miss.length?`You have <b>${miss.length}</b> unanswered: ${esc(miss.join(', '))}.`:'All questions answered. Well done!'}</p><p class="mut">You cannot change your answers after submitting.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mc">Keep working</button><button class="btn coral" id="mo">Submit</button></div></div>`;
+  document.body.append(m);$('#mc',m).onclick=()=>m.remove();$('#mo',m).onclick=()=>{m.remove();submit()}};
+ const submit=()=>{E.submittedAt=E.submittedAt||Date.now();save();clearInterval(tick);examGuardsOff();exitFS();go('result')};
+ const t=()=>{const left=Math.max(0,E.startedAt+DUR-Date.now()),s=Math.ceil(left/1000),tt=$('#tt');if(!tt)return;tt.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#tr').style.strokeDashoffset=157.1*(1-left/DUR);$('#tm').className='timer'+(s<=60?' dead':s<=300?' warn':'');if(left<=0)submit()};
+ t();tick=setInterval(t,1000);examGuards(E);showQ();
+}
+function confetti(){for(let i=0;i<90;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=COLORS[i%COLORS.length];d.style.animationDelay=Math.random()*.8+'s';d.style.animationDuration=2+Math.random()*1.5+'s';document.body.append(d);setTimeout(()=>d.remove(),4000)}}
+function renderResult(){
+ const ex=V.ex,E=S.exams[ex];if(!E.submittedAt){E.submittedAt=Date.now();save()}
+ const g=grade(E),pct=Math.round(g.total/g.max*100),code=resultCode(S.name,S.cls,ex,g.total);document.documentElement.style.setProperty('--ac','#1F8A6A');
+ const msg=pct>=80?["Excellent! You're exam ready! 🎉",'#13603D']:pct>=50?['Good work! Review the questions you missed.','#7A5200']:['Keep practising! Go back to the lessons.','#A32A2A'];
+ const pr=g.pr,coins=E.pr.coins,D=E.ans.sheet||{},ev=sheetEval(D);
+ const yours=`<table>${[1,...coins.map((_,k)=>k+2)].map(r=>`<tr><th>${r}</th>${'ABCD'.split('').map(c=>{const raw=D[c+r]??'';return`<td>${esc(raw===''?'':(String(raw).startsWith('=')?showVal(ev(c+r))+'  ('+raw+')':raw))}</td>`}).join('')}</tr>`).join('')}</table>`;
+ const rows=[...E.mcq.map((x,i)=>{const Q=MCQ[x.i],a=E.ans['m'+i];return[g.m[i],`Q1.${i+1} ${esc(Q.q)}`,`Your answer: ${a==null?'—':esc(Q.a[a])}${g.m[i]?'':` · <b style="color:#13603D">Correct: ${esc(Q.a[0])}</b>`}. ${esc(Q.ex)}`]}),
+  ...E.tf.map((x,i)=>{const Q=TF[x],a=E.ans['t'+i];return[g.t[i],`Q2.${i+1} ${esc(Q.q)}`,`Your answer: ${a==null?'—':a?'True':'False'}${g.t[i]?'':` · <b style="color:#13603D">Correct: ${Q.a?'True':'False'}</b>`}. ${esc(Q.ex)}`]}),
+  [g.o.score===3,`Q3 Opinion: ${g.o.score} / 3 (auto-estimated)`,`${g.o.sent?'✓':'✗'} a clear opinion (one sentence is enough) · ${g.o.word?'✓':'✗'} a reason or a lesson word · ${g.o.ex?'✓':'✗'} an example or more detail. Mr Ghayth may change this mark.`],
+  [g.sp===4,`Q4 Excel: ${g.sp} / 4`,`Part 1: ${pr.head?'✓':'✗'} headers in row 1 · ${pr.rows?'✓':'✗'} coin data correct<br>Part 2: ${pr.f.map((ok,k)=>`${ok?'✓':'✗'} D${k+2} = formula giving ${coins[k][1]*coins[k][2]}`).join(' · ')}<br><b>Expected:</b>${sheetTable(coins,true)}<b>Your sheet:</b>${yours}`]];
+ const B=S.exams.B;
+ app.innerHTML=`<div class="top wrap"><div class="brand"><div class="logo">ICT</div><div>Exam ${ex} results<div class="mut" style="font-size:13px;font-weight:600">${esc(S.name)} · ${esc(S.cls)}</div></div></div></div>
+ <main class="rs2 wrap"><div class="card rtop"><div class="ring"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="none" stroke="#E2F4EA" stroke-width="16"/><circle cx="85" cy="85" r="72" fill="none" stroke="${pct>=80?'#1F8A6A':pct>=50?'#F2A10F':'#FF6B6B'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="${452.4*(1-pct/100)}"/></svg><div><div><b>${pct}%</b><span class="mut" style="font-weight:800">${+(g.total*20/g.max).toFixed(2)} / 20</span></div></div></div>
+ <div><span class="chip">Exam ${ex} submitted</span><h2 style="font-size:clamp(26px,3vw,36px);margin-top:8px;color:${msg[1]}">${msg[0]}</h2>
+ <div class="secs"><div style="background:${SECC[1]}">Multiple choice<b>${g.sm} / 5</b></div><div style="background:${SECC[2]}">True / False<b>${g.st} / 4</b></div><div style="background:${SECC[3]}">Opinion<b>${g.so} / 3</b></div><div style="background:${SECC[4]}">Excel<b>${g.sp} / 4</b></div></div>
+ <p class="mut" style="margin:14px 0 0;font-weight:700">Your result code:</p><span class="rcode">${code}</span>${integ(E)}<div class="savebox"></div>
+ <div class="row" style="margin-top:16px">${ex==='A'?(B&&B.submittedAt?`<button class="btn sun" id="vb">See Exam B results</button>`:`<button class="btn sun" id="sb">▶ Start Exam B</button>`):`<button class="btn ghost" id="va">See Exam A results</button>`}<button class="btn ghost" id="bl">Back to lessons</button></div></div></div>
+ <h3 style="font-size:24px;margin:26px 0 10px">Review your answers</h3><div class="card">${rows.map(r=>`<div class="rv"><span class="${r[0]?'ok':'ko'}">${r[0]?'✓':'✗'}</span><div><b>${r[1]}</b><div class="mut" style="font-size:14.5px;margin-top:3px;overflow-x:auto">${r[2]}</div></div></div>`).join('')}</div></main>`;
+ const sb=$('#sb');if(sb)sb.onclick=()=>go('cover',{ex:'B'});const vb=$('#vb');if(vb)vb.onclick=()=>go('result',{ex:'B'});const va=$('#va');if(va)va.onclick=()=>go('result',{ex:'A'});
+ $('#bl').onclick=()=>go('lesson',{li:0,presenter:false});
+ autoSave(E,g);if(pct>=80&&!E.confetti){E.confetti=1;save();confetti()}
+}
+function start(data){
+ try{S=data&&data.S?data.S:JSON.parse(localStorage.getItem(LS)||'null')||{}}catch(e){S={}}
+ try{window.claude?.hot?.snapshot?.(()=>({S}))}catch(e){}
+ if(S.name&&S.cls)resume();else go('join');
+}
+/* ================= web build: results are saved to /api (Vercel + Neon) ================= */
+const API='';const GNUM=+GRADE_NAME.replace(/\D/g,'');let TC='';
+const PENDING=LS+'_pending';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function tOK(c){try{const r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c})});return (await r.json()).ok===true}catch(e){return false}}
+async function apiPost(body,teacher,tries){for(let i=0;i<tries;i++){try{const r=await fetch(API+'/api/results',{method:'POST',headers:{'Content-Type':'application/json',...(teacher?{'x-teacher-code':TC}:{})},body:JSON.stringify(body)});if(r.ok)return 'ok';if(r.status>=400&&r.status<500&&r.status!==429)return 'rejected'}catch(e){}if(i<tries-1)await wait(Math.min(2000+i*1500,10000))}return 'error'}
+const pendGet=()=>{try{return JSON.parse(localStorage.getItem(PENDING)||'[]')}catch(e){return []}};
+const pendSet=a=>{try{a.length?localStorage.setItem(PENDING,JSON.stringify(a)):localStorage.removeItem(PENDING)}catch(e){}};
+async function flushPending(){const a=pendGet();if(!a.length)return;const left=[];for(const b of a){if(await apiPost(b,false,2)!=='ok')left.push(b)}pendSet(left)}
+setTimeout(flushPending,1500);window.addEventListener('online',flushPending);
+function web_getDB(){return Promise.resolve({collection:()=>({
+ doc:id=>({set:async row=>{const s=await apiPost({grade:GNUM,row},true,3);if(s!=='ok')throw{code:s}},
+  delete:async()=>{await fetch(API+'/api/results?id='+encodeURIComponent(GNUM+'|'+id),{method:'DELETE',headers:{'x-teacher-code':TC}})}}),
+ onSnapshot(cb){let on=true;const tick=async()=>{if(!on)return;try{const r=await fetch(API+'/api/results?grade='+GNUM,{headers:{'x-teacher-code':TC},cache:'no-store'});if(!r.ok)return;const rows=await r.json();if(on)cb({metadata:{fromCache:false},docs:rows.map(x=>({data:()=>x}))})}catch(e){}};tick();const iv=setInterval(tick,5000);return()=>{on=false;clearInterval(iv)}}
+})})}
+async function web_delRes(r){const db=await getDB();await db.collection('results').doc(resId(r)).delete();RROWS=RROWS.filter(x=>resId(x)!==resId(r));drawRes()}
+async function web_autoSave(E,g){
+ const mark=k=>{const b=$('.savebox');if(!b)return;
+  const S2={wait:['#FFF6E0','#8A5A00','⏳ Sending your result to Mr Ghayth… keep this page open.'],ok:['#E3F6EC','#14594A','✅ Your result was sent to Mr Ghayth. You can close this page.'],bad:['#FDECEC','#B3261E','⚠ No internet: your result is kept on this computer and will be sent automatically when the connection comes back. Keep this page open, or tell Mr Ghayth your result code.']}[k];
+  b.style.cssText=`background:${S2[0]};color:${S2[1]};font-weight:800;padding:12px 16px;border-radius:12px;margin:14px 0 0`;b.textContent=S2[2]};
+ if(E.autoSaved){mark('ok');return}
+ if(web_autoSave.busy===E)return;web_autoSave.busy=E;mark('wait');
+ const body={grade:GNUM,hash:resHash(E,g).slice(2)};
+ let s=await apiPost(body,false,6);
+ if(s==='error'){const a=pendGet();if(!a.some(x=>x.hash===body.hash))pendSet([...a,body]);mark('bad');
+  for(let i=0;i<60&&s!=='ok';i++){await wait(10000);s=await apiPost(body,false,1)}
+  if(s==='ok')pendSet(pendGet().filter(x=>x.hash!==body.hash))}
+ web_autoSave.busy=null;
+ if(s==='ok'){E.autoSaved=true;save();mark('ok')}else if(s==='rejected')mark('bad')}
+async function web_dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Name','Class','Exam','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (20)','Full-screen exits','Left page','Fast answers','Saved'],...RROWS.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||b.total-a.total).map(r=>[r.name,r.cls,r.ex,r.sm,r.st,r.so,r.sp,to20(r.total),r.exits,r.away,r.fast,r.at])];
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=GRADE_NAME+' ICT results.csv';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+getDB=web_getDB;delRes=web_delRes;autoSave=web_autoSave;dlCSV=web_dlCSV;
+
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body>
+</html>

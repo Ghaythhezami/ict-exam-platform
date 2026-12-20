@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher results</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+<style>
+:root{--bg:#EEF6F1;--card:#fff;--ink:#12302A;--mut:#5C7A72;--g:#14594A;--g2:#1F8A6E;--line:#D9E8E1;--soft:#F3F8F5;--warn:#B3261E;--amb:#F2A10F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Nunito,system-ui,sans-serif}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px max(16px,3vw);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.top h1{font-size:20px}.top small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}
+.top .sp{flex:1}
+.live{font-size:12.5px;font-weight:800;color:var(--g2);display:flex;align-items:center;gap:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:#3BC98A;box-shadow:0 0 0 4px rgba(59,201,138,.2)}
+.live.off{color:var(--warn)}.live.off i{background:var(--warn);box-shadow:none}
+.btn{border:0;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer;background:var(--g);color:#fff}
+.btn.y{background:#FFC23D;color:#3A2A00}.btn.l{background:#fff;color:var(--g);border:2px solid var(--line)}
+main{max-width:1280px;margin:0 auto;padding:20px max(16px,3vw) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.login{max-width:380px;margin:12vh auto;text-align:center}
+.login h2{font-size:28px;margin-bottom:6px}.login p{color:var(--mut);margin:0 0 16px}
+.login input{width:100%;text-align:center;font-size:26px;letter-spacing:.4em;padding:12px;border:2px solid var(--line);border-radius:14px;margin-bottom:12px}
+.err{color:var(--warn);font-weight:800;min-height:1.4em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:16px;padding:12px 14px}.stat b{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--g)}.stat span{color:var(--mut);font-weight:700;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 11px;font-weight:800;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bar input{border:2px solid var(--line);border-radius:12px;padding:7px 12px;min-width:180px}
+.bar .sp{flex:1}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--g);color:#fff;text-align:left;padding:10px;font-weight:800;white-space:nowrap;cursor:pointer;user-select:none}
+td{padding:9px 10px;border-top:1px solid var(--line);white-space:nowrap}
+tr:nth-child(even) td{background:var(--soft)}
+td.n{font-weight:800}
+.tot{display:inline-block;background:#E3F6EC;color:var(--g);font-weight:800;border-radius:999px;padding:2px 10px}
+.tot.low{background:#FDECEC;color:var(--warn)}.tot.mid{background:#FFF6E0;color:#8A5A00}
+.flag{color:var(--warn);font-weight:800}
+.del{border:1px solid var(--line);background:#fff;color:var(--warn);border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:800}
+.empty{padding:30px;text-align:center;color:var(--mut);font-weight:700}
+.ed{border:1px solid var(--line);background:#fff;color:var(--g);border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:800;margin-right:4px}
+.etag{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;color:#8A5A00;background:#FFF6E0;border-radius:6px;padding:1px 6px}
+.modal{position:fixed;inset:0;background:rgba(10,30,25,.45);display:grid;place-items:center;z-index:20;padding:16px}
+.mbox{background:#fff;border-radius:20px;padding:22px;width:min(440px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mbox h2{font-size:22px}.mbox p{color:var(--mut);margin:4px 0 14px;font-weight:700}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.mrow label{font-weight:800}.mrow small{color:var(--mut);font-weight:700}
+.mrow input{width:96px;border:2px solid var(--line);border-radius:10px;padding:7px 10px;font-weight:800;text-align:center}
+.mtot{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:800}
+.mtot b{font:800 24px "Baloo 2",sans-serif;color:var(--g)}
+.mact{display:flex;gap:8px;justify-content:flex-end}
+.gp{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:1px 6px;font-weight:800;color:#fff}
+@media(max-width:640px){.top h1{font-size:17px}.bar input{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">ICT</div><div><h1>Teacher results</h1><small>Mr Ghayth Khezami · all grades</small></div><span class="sp"></span><span class="live" id="live" hidden><i></i><span id="lt">Live</span></span><button class="btn l" id="out" hidden>Lock</button></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const GC={8:'#0B8A86',9:'#6A3FD9',10:'#E8730C',11:'#0A7FC2',12:'#C72A86'};
+const CLS={8:['8A','8B'],9:['9A','9B','9C'],10:['10A','10B'],11:['11A','11B'],12:['12A','12B']};
+const T20=r=>r.total20!=null?r.total20:Math.round(r.total/16*2000)/100;
+const fx=v=>v==null?'–':String(+(+v).toFixed(2));
+let EDITING=false;
+let CODE='',ROWS=[],F={g:'all',c:'all',e:'all',q:''},SORT={k:'ts',d:-1},timer=null;
+try{CODE=sessionStorage.getItem('ict_tc')||''}catch(e){}
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a==='text')e.textContent=v;else if(a.startsWith('on'))e[a]=v;else e.setAttribute(a,v)}k.forEach(x=>x!=null&&e.append(x));return e};
+
+function loginView(msg=''){
+ $('#live').hidden=true;$('#out').hidden=true;clearInterval(timer);
+ const app=$('#app');app.textContent='';
+ const inp=el('input',{type:'password',inputmode:'numeric',maxlength:'12',autocomplete:'off','aria-label':'Teacher code',placeholder:'••••'});
+ const err=el('div',{class:'err',text:msg});
+ const go=async()=>{err.textContent='Checking…';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:inp.value})});const j=await r.json();if(j.ok){CODE=inp.value;try{sessionStorage.setItem('ict_tc',CODE)}catch(e){}dash()}else{err.textContent='Incorrect code';inp.select()}}catch(e){err.textContent='No connection to the server'}};
+ inp.onkeydown=e=>{if(e.key==='Enter')go()};
+ app.append(el('div',{class:'card login'},el('h2',{text:'🔒 Teacher panel'}),el('p',{text:'Enter your teacher code to see every student’s results.'}),inp,el('button',{class:'btn',onclick:go,text:'Open results'}),err));
+ inp.focus();
+}
+async function load(){
+ try{const r=await fetch('/api/results?grade=all',{headers:{'x-teacher-code':CODE},cache:'no-store'});
+  if(r.status===401){CODE='';try{sessionStorage.removeItem('ict_tc')}catch(e){}return loginView('Please enter the code again')}
+  if(!r.ok)throw 0;const nr=await r.json();if(!EDITING)ROWS=nr;$('#live').classList.remove('off');$('#lt').textContent='Live · updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});if(!EDITING)draw()}
+ catch(e){$('#live').classList.add('off');$('#lt').textContent='Offline, retrying…'}
+}
+function dash(){
+ $('#live').hidden=false;$('#out').hidden=false;
+ const app=$('#app');app.textContent='';
+ app.append(el('div',{class:'stats',id:'stats'}),el('div',{class:'card'},el('div',{class:'bar',id:'bar'}),el('div',{class:'tw'},el('table',{id:'tbl'}))));
+ load();clearInterval(timer);timer=setInterval(load,5000);
+}
+function seg(items,cur,on){const s=el('div',{class:'seg'});items.forEach(([v,l])=>s.append(el('button',{class:v===cur?'on':'',text:l,onclick:()=>on(v)})));return s}
+function filtered(){const q=F.q.trim().toLowerCase();return ROWS.filter(r=>(F.g==='all'||r.grade===+F.g)&&(F.c==='all'||r.cls===F.c)&&(F.e==='all'||r.ex===F.e)&&(!q||r.name.toLowerCase().includes(q)))}
+function draw(){
+ const rows=filtered().sort((a,b)=>{const x=a[SORT.k],y=b[SORT.k];return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*SORT.d});
+ // stats
+ const st=$('#stats');st.textContent='';
+ const avg=rows.length?Math.round(rows.reduce((s,r)=>s+T20(r),0)/rows.length*100)/100:0;
+ const best=rows.length?Math.max(...rows.map(T20)):0;
+ const flags=rows.filter(r=>(r.exits||0)+(r.away||0)>0).length;
+ [[rows.length,'Results'],[avg+' / 20','Average'],[best+' / 20','Best'],[flags,'Left full screen / page']].forEach(([b,s])=>st.append(el('div',{class:'stat'},el('b',{text:String(b)}),el('span',{text:s}))));
+ // bar
+ const bar=$('#bar');const focus=document.activeElement&&document.activeElement.id==='q';bar.textContent='';
+ bar.append(seg([['all','All grades'],...[8,9,10,11,12].map(g=>[String(g),'Grade '+g])],F.g,v=>{F.g=v;F.c='all';draw()}));
+ const cl=F.g==='all'?[]:CLS[F.g];if(cl.length)bar.append(seg([['all','All classes'],...cl.map(c=>[c,c])],F.c,v=>{F.c=v;draw()}));
+ bar.append(seg([['all','Both exams'],['A','Exam A'],['B','Exam B']],F.e,v=>{F.e=v;draw()}));
+ const q=el('input',{id:'q',type:'search',placeholder:'Search a name…',value:F.q});q.oninput=()=>{F.q=q.value;draw()};bar.append(q,el('span',{class:'sp'}),el('button',{class:'btn',text:'📄 Download PDF',onclick:()=>pdf(rows)}),el('button',{class:'btn y',text:'⬇ CSV',onclick:()=>csv(rows)}));
+ if(focus){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+ // table
+ const t=$('#tbl');t.textContent='';
+ const H=[['grade','Grade'],['cls','Class'],['name','Name'],['ex','Exam'],['sm','MCQ /5'],['st','T/F /4'],['so','Opinion /3'],['sp','Practical /4'],['total','Total /20'],['exits','Exits'],['away','Left page'],['fast','Fast'],['ts','Saved'],['','']];
+ const tr=el('tr');H.forEach(([k,l])=>tr.append(el('th',{text:l+(SORT.k===k&&k?(SORT.d>0?' ▲':' ▼'):''),onclick:()=>{if(!k)return;SORT={k,d:SORT.k===k?-SORT.d:(k==='ts'||k==='total'?-1:1)};draw()}})));t.append(tr);
+ if(!rows.length){const e=el('tr');e.append(el('td',{colspan:String(H.length),class:'empty',text:ROWS.length?'No results match these filters.':'No results yet. They appear here automatically when students submit.'}));t.append(e);return}
+ rows.forEach(r=>{const x=el('tr');const pct=T20(r)/20;
+  const gp=el('span',{class:'gp',text:String(r.grade)});gp.style.background=GC[r.grade]||'#555';
+  x.append(el('td',{},gp),el('td',{text:r.cls}),el('td',{class:'n'},r.name,r.edited?el('span',{class:'etag',text:'edited'}):null),el('td',{text:r.ex}),
+   ...['sm','st','so','sp'].map(k=>el('td',{text:fx(r[k])})),
+   el('td',{},el('span',{class:'tot'+(pct<.5?' low':pct<.75?' mid':''),text:fx(T20(r))+' / 20'})),
+   el('td',{class:r.exits?'flag':'',text:String(r.exits??0)}),el('td',{class:r.away?'flag':'',text:String(r.away??0)}),el('td',{text:String(r.fast??0)}),
+   el('td',{text:r.at}),el('td',{},el('button',{class:'ed',title:'Edit marks',text:'✎',onclick:()=>edit(r)}),el('button',{class:'del',title:'Delete',text:'✕',onclick:()=>del(r)})));t.append(x)});
+}
+async function del(r){if(!confirm('Delete the result of '+r.name+' ('+r.cls+', Exam '+r.ex+')?'))return;
+ await fetch('/api/results?id='+encodeURIComponent(r.id),{method:'DELETE',headers:{'x-teacher-code':CODE}});ROWS=ROWS.filter(x=>x.id!==r.id);draw()}
+function csv(rows){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+ const out=[['Grade','Class','Name','Exam','MCQ (5)','True/False (4)','Opinion (3)','Practical (4)','Total (16)','Total (20)','Edited','Full-screen exits','Left page','Fast answers','Saved'],...rows.map(r=>[r.grade,r.cls,r.name,r.ex,r.sm,r.st,r.so,r.sp,r.total,T20(r),r.edited?'yes':'',r.exits,r.away,r.fast,r.at])];
+ const b=new Blob(['\ufeff'+out.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const a=el('a',{href:URL.createObjectURL(b),download:'ICT results'+(F.g==='all'?'':' grade '+F.g)+'.csv'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function edit(r){
+ const MAX={sm:['Multiple choice',5],st:['True / False',4],so:['Opinion',3],sp:['Practical',4]};
+ const m=el('div',{class:'modal'});const box=el('div',{class:'mbox'});m.append(box);
+ box.append(el('h2',{text:'✎ Edit marks'}),el('p',{text:r.name+' · Grade '+r.grade+' · '+r.cls+' · Exam '+r.ex}));
+ const ins={};
+ for(const[k,[l,mx]]of Object.entries(MAX)){const i=el('input',{type:'number',min:'0',max:String(mx),step:'0.25',value:String(+(r[k]??0)),'aria-label':l});ins[k]=i;
+  box.append(el('div',{class:'mrow'},el('div',{},el('label',{text:l}),el('br'),el('small',{text:'out of '+mx})),i))}
+ const tot=el('b');const err=el('div',{class:'err'});
+ const calc=()=>{let s=0,ok=true;for(const[k,[,mx]]of Object.entries(MAX)){const v=+ins[k].value;if(!(v>=0&&v<=mx)||!Number.isInteger(v*4)){ok=false;ins[k].style.borderColor='#B3261E'}else ins[k].style.borderColor='';s+=v||0}tot.textContent=(+(s/16*20).toFixed(2))+' / 20';err.textContent=ok?'':'Marks must be between 0 and the maximum (steps of 0.25).';return ok};
+ Object.values(ins).forEach(i=>i.oninput=calc);
+ box.append(el('div',{class:'mtot'},el('span',{text:'New total'}),tot),err);
+ const close=()=>{m.remove();EDITING=false};
+ const saveB=el('button',{class:'btn',text:'Save marks',onclick:async()=>{if(!calc())return;saveB.disabled=true;saveB.textContent='Saving…';
+  const b={};for(const k in ins)b[k]=+ins[k].value;
+  try{const res=await fetch('/api/results?id='+encodeURIComponent(r.id),{method:'PATCH',headers:{'Content-Type':'application/json','x-teacher-code':CODE},body:JSON.stringify(b)});const j=await res.json();
+   if(!res.ok)throw j;Object.assign(r,b,{total:j.total,total20:j.total20,edited:true});close();draw()}catch(e){err.textContent='Could not save. Check the internet connection.';saveB.disabled=false;saveB.textContent='Save marks'}}});
+ box.append(el('div',{class:'mact'},el('button',{class:'btn l',text:'Cancel',onclick:close}),saveB));
+ m.onclick=e=>{if(e.target===m)close()};m.onkeydown=e=>{if(e.key==='Escape')close()};
+ document.body.append(m);EDITING=true;calc();ins.sm.focus();ins.sm.select();
+}
+function filterLabel(){return (F.g==='all'?'All grades':'Grade '+F.g)+(F.c!=='all'?' · '+F.c:'')+(F.e!=='all'?' · Exam '+F.e:' · Exams A and B')+(F.q?' · "'+F.q+'"':'')}
+function pdfRows(rows){return rows.slice().sort((a,b)=>a.grade-b.grade||a.cls.localeCompare(b.cls)||a.name.localeCompare(b.name)||a.ex.localeCompare(b.ex))}
+function pdf(rows){
+ rows=pdfRows(rows);if(!rows.length){alertBox('There are no results to put in the PDF.');return}
+ const latin=rows.every(r=>/^[\x20-\x7E\u00A0-\u00FF]*$/.test(r.name));
+ if(!window.jspdf||!latin)return printPDF(rows);
+ const {jsPDF}=window.jspdf;const d=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+ const W=d.internal.pageSize.getWidth();
+ d.setFillColor(20,89,74);d.rect(0,0,W,24,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(16);d.text('ICT Exam results',14,11);
+ d.setFont('helvetica','normal');d.setFontSize(10);d.text('Mr Ghayth Khezami  ·  '+filterLabel(),14,18);
+ d.text(new Date().toLocaleString('en-GB'),W-14,18,{align:'right'});
+ const avg=Math.round(rows.reduce((s,r)=>s+T20(r),0)/rows.length*100)/100;
+ d.setTextColor(18,48,42);d.setFontSize(10);d.text(rows.length+' results  ·  average '+avg+' / 20  ·  best '+Math.max(...rows.map(T20))+' / 20',14,31);
+ d.autoTable({startY:35,head:[['#','Name','Grade','Class','Exam','MCQ /5','T/F /4','Opinion /3','Practical /4','Total /20','Exits','Left page']],
+  body:rows.map((r,i)=>[i+1,r.name+(r.edited?' *':''),r.grade,r.cls,r.ex,fx(r.sm),fx(r.st),fx(r.so),fx(r.sp),fx(T20(r)),r.exits??0,r.away??0]),
+  styles:{fontSize:9,cellPadding:2.2,textColor:[18,48,42]},headStyles:{fillColor:[20,89,74],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[243,248,245]},
+  columnStyles:{0:{cellWidth:10},1:{cellWidth:62,fontStyle:'bold'},9:{fontStyle:'bold'}},margin:{left:14,right:14},
+  didDrawPage:()=>{d.setFontSize(8);d.setTextColor(92,122,114);d.text('* mark changed by the teacher',14,d.internal.pageSize.getHeight()-7);d.text('Page '+d.internal.getNumberOfPages(),W-14,d.internal.pageSize.getHeight()-7,{align:'right'})}});
+ d.save('ICT results '+filterLabel().replace(/[^A-Za-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf');
+}
+function printPDF(rows){
+ const w=window.open('','_blank');if(!w){alertBox('Allow pop-ups to make the PDF.');return}
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const avg=Math.round(rows.reduce((s,r)=>s+T20(r),0)/rows.length*100)/100;
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>ICT results</title><style>body{font:12px Arial,sans-serif;color:#12302A;margin:24px}h1{font-size:20px;margin:0}p{margin:4px 0 12px;color:#5C7A72}table{width:100%;border-collapse:collapse}th{background:#14594A;color:#fff;text-align:left;padding:6px}td{padding:5px 6px;border-bottom:1px solid #D9E8E1}tr:nth-child(even) td{background:#F3F8F5}@page{size:A4 landscape;margin:12mm}</style></head><body><h1>ICT Exam results</h1><p>Mr Ghayth Khezami · ${esc(filterLabel())} · ${rows.length} results · average ${avg} / 20 · ${esc(new Date().toLocaleString('en-GB'))}</p><table><tr><th>#</th><th>Name</th><th>Grade</th><th>Class</th><th>Exam</th><th>MCQ /5</th><th>T/F /4</th><th>Opinion /3</th><th>Practical /4</th><th>Total /20</th><th>Exits</th><th>Left page</th></tr>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.name)}</b>${r.edited?' *':''}</td><td>${r.grade}</td><td>${esc(r.cls)}</td><td>${esc(r.ex)}</td><td>${fx(r.sm)}</td><td>${fx(r.st)}</td><td>${fx(r.so)}</td><td>${fx(r.sp)}</td><td><b>${fx(T20(r))}</b></td><td>${r.exits??0}</td><td>${r.away??0}</td></tr>`).join('')}</table><p>* mark changed by the teacher. Choose “Save as PDF” in the print window.</p></body></html>`);
+ w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
+function alertBox(msg){const m=el('div',{class:'modal'},el('div',{class:'mbox'},el('h2',{text:'ICT results'}),el('p',{text:msg}),el('div',{class:'mact'},el('button',{class:'btn',text:'OK',onclick:()=>m.remove()}))));document.body.append(m)}
+$('#out').onclick=()=>{CODE='';try{sessionStorage.removeItem('ict_tc')}catch(e){}loginView()};
+CODE?dash():loginView();
+</script>
+</body>
+</html>
